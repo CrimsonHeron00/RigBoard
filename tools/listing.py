@@ -95,7 +95,7 @@ a {{ color: #8fc7ff }} code {{ background: #1b212b; padding: 4px 8px; border-rad
 <p><a class="add" href="{html.escape(add)}">ALCOM / VCC に追加</a></p>
 <p>ボタンで開かないときは、ALCOM の「パッケージ」のリポジトリの追加に、この URL を入れてください。</p>
 <p><code>{html.escape(url)}</code></p>
-<p>最新版 {html.escape(info['version'])}・開発中・MIT ライセンス<br><a href="https://github.com/{owner}/{name}">使い方・更新履歴・不具合の報告（GitHub）</a></p>
+<p>最新版 {html.escape(info['version'])}・開発中・MIT / Ruby License<br><a href="https://github.com/{owner}/{name}">使い方・更新履歴・不具合の報告（GitHub）</a></p>
 </html>
 """, encoding="utf-8")
 
