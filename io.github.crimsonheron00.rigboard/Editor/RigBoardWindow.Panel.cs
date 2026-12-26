@@ -65,6 +65,7 @@ namespace RigBoard
             var id = _selectedBlock ?? "";
             if (node.Id == "motion") DrawMotionPanel();
             else if (node.Id == "faces") DrawFacePanel();
+            else if (node.Id == "triggers") DrawTriggerPanel(id);
             else if (node.Id == "wear") DrawWearPanel(id);
             else if (node.Id == "perf") DrawPerfPanel(id);
             else if (node.Id == "avatar") DrawHumanPanel();

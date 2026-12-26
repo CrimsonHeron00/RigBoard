@@ -81,6 +81,7 @@ namespace RigBoard
             foreach (var f in _faces) node.Blocks.Add(new Block { Id = FaceId(f), Title = f.name, Detail = TriggerText(f), Color = new Color(0.66f, 0.30f, 0.46f), Parts = BodyPart.Head });
             _nodes.Add(node);
             _wires.Add(new Wire { From = node.Id, To = "avatar", In = 5, Color = FaceColor });
+            BuildTriggerNode();
         }
 
         private static string TriggerText(RigBoardFace f)

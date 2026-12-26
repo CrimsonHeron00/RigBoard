@@ -158,6 +158,7 @@ namespace RigBoard
             }
             var panel = _panelOpen ? new Rect(position.width - PanelWidth - 8f, TopBar + 8f, PanelWidth, position.height - TopBar - 16f) : Rect.zero;
             HandleInput(panel);
+            HandleLinkKeys();
             if (Event.current.type == EventType.Repaint) DrawBoard();
             DrawTopBar();
             if (_avatar == null)
@@ -343,12 +344,14 @@ namespace RigBoard
                 return;
             }
             // 後から出たノードは、同じ列の一番下に置く
-            foreach (var n in missing)
+            foreach (var n in missing.ToList())
             {
-                var bottom = _nodes.Where(o => !missing.Contains(o)).Select(NodeRect).DefaultIfEmpty(Rect.zero).Max(r => r.yMax);
+                var x = ColumnX(n.Column);
+                var bottom = _nodes.Where(o => !missing.Contains(o)).Select(NodeRect).Where(r => r.xMax > x && r.x < x + WidthOf(n)).Select(r => r.yMax + NodeGap).DefaultIfEmpty(0f).Max();
                 var l = Layout(n);
-                l.X = ColumnX(n.Column);
-                l.Y = bottom + NodeGap;
+                l.X = x;
+                l.Y = bottom;
+                missing.Remove(n);
             }
         }
 
@@ -431,8 +434,14 @@ namespace RigBoard
                     break;
                 case EventType.MouseDown when !blocked:
                     GUI.FocusControl(null);
-                    if (e.button == 0) Click(p);
-                    if (_drag == null && (e.button != 0 || !_nodes.Any(n => NodeRect(n).Contains(p)))) _panning = true;
+                    _linkFrom = null;
+                    if (e.button == 0 && !StartLink(p)) Click(p);
+                    if (_linkFrom == null && _drag == null && (e.button != 0 || !_nodes.Any(n => NodeRect(n).Contains(p)))) _panning = true;
+                    e.Use();
+                    break;
+                case EventType.MouseDrag when _linkFrom != null:
+                    _linkMouse = p;
+                    Repaint();
                     e.Use();
                     break;
                 case EventType.MouseDrag when _drag != null:
@@ -449,6 +458,7 @@ namespace RigBoard
                     e.Use();
                     break;
             }
+            if (e.rawType == EventType.MouseUp && _linkFrom != null) EndLink(p, blocked);
             // 窓の外で離しても、つかんだままにならないように
             if (e.rawType == EventType.MouseUp && (_drag != null || _panning))
             {
@@ -501,7 +511,7 @@ namespace RigBoard
                 if (p.y < rect.y + (Layout(n).State == 2 ? MiniHeight : HeaderHeight)) _drag = n.Id;
                 return;
             }
-            Select(null, null);
+            if (!ClickLink(p)) Select(null, null);
         }
 
         private void Select(string node, string block)
@@ -543,12 +553,14 @@ namespace RigBoard
             for (var x = Mathf.Repeat(_pan.x, step); x < position.width; x += step) Fill(new Rect(x, 0f, 1f, position.height), grid);
             for (var y = Mathf.Repeat(_pan.y, step); y < position.height; y += step) Fill(new Rect(0f, y, position.width, 1f), grid);
             foreach (var w in _wires.Where(w => w.To != "avatar")) DrawWire(w);
+            DrawLinks();
             // 部位への線は、全身の絵の上・ほかのノードの下に描く
             var human = Human;
             if (human != null) DrawNode(human);
             DrawPartWires();
             if (human != null) DrawPartLabels(human);
             foreach (var n in _nodes.Where(n => n != human)) DrawNode(n);
+            DrawPendingLink();
         }
 
         private Vector2 PortPosition(Node n, int index, bool output)
@@ -614,7 +626,11 @@ namespace RigBoard
                 DrawPort(p, n.Color);
                 if (state != 2) Label(new Rect(OutputsLeft(n) ? r.x + 14f : r.center.x, p.y - 10f, r.width * 0.5f - 14f, 20f), n.Outputs[i], OutputsLeft(n) ? _text : _right, TextColor);
             }
-            if (state != 0) return;
+            if (state != 0)
+            {
+                DrawLinkPorts(n);
+                return;
+            }
             var y = r.y + HeaderHeight + 8f + PortRows(n) * RowHeight;
             if (n.Id == "avatar")
             {
@@ -627,6 +643,7 @@ namespace RigBoard
                 y += LineHeight;
             }
             foreach (var (block, row, sw) in BlockRects(n)) DrawBlock(block, row, sw);
+            DrawLinkPorts(n);
         }
 
         private void DrawPort(Vector2 p, Color color)
