@@ -1,0 +1,51 @@
+# 「Actions」の画面で「Run workflow」を押したときだけ動く。
+# package.json の版で Release を作り、ALCOM / VCC 用の配布ページを新しくする。
+name: 公開
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: release
+
+jobs:
+  release:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: 調べて、まとめる
+        run: |
+          version=$(python3 tools/listing.py check)
+          echo "version=$version" >> "$GITHUB_ENV"
+          python3 tools/listing.py pack dist
+      - name: Release を作る（同じ版がもうあれば、配布ページだけ新しくする）
+        run: |
+          if gh release view "v$version" > /dev/null 2>&1; then
+            echo "::notice::v$version は公開済みです。新しく出すときは package.json の版を上げてください"
+          else
+            awk -v v="## $version" '$0 == v { on = 1; next } /^## / { on = 0 } on' CHANGELOG.md > notes.md
+            gh release create "v$version" dist/*.zip dist/package.json --target "$GITHUB_SHA" --title "v$version" --notes-file notes.md
+          fi
+      - name: 配布ページを作る
+        run: |
+          mkdir released
+          gh release list --exclude-drafts --limit 1000 --json tagName --jq '.[].tagName' | while read -r tag; do
+            gh release download "$tag" --pattern package.json --dir "released/$tag"
+          done
+          python3 tools/listing.py page released site
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v5

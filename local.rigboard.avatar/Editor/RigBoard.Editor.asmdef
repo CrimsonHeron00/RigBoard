@@ -1,0 +1,24 @@
+{
+    "name": "RigBoard.Editor",
+    "rootNamespace": "RigBoard",
+    "references": [
+        "nadena.dev.modular-avatar.core",
+        "nadena.dev.modular-avatar.core.editor",
+        "com.hhotatea.avatar-pose-library.Runtime"
+    ],
+    "includePlatforms": ["Editor"],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [
+        {
+            "name": "com.hhotatea.avatar-pose-library",
+            "expression": "1.0.0",
+            "define": "RIGBOARD_APL"
+        }
+    ],
+    "noEngineReferences": false
+}

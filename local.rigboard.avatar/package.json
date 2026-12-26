@@ -1,0 +1,16 @@
+{
+  "name": "local.rigboard.avatar",
+  "displayName": "リグボード（VRChat アバター用）",
+  "version": "0.1.0",
+  "unity": "2022.3",
+  "description": "アバターの揺れ物・見た目・体型・骨・モーション・表情・衣装・軽さを、全身の絵とノードで見ながら調整するエディタ拡張。",
+  "license": "MIT",
+  "author": {
+    "name": "翡翠之紅鷺"
+  },
+  "vpmDependencies": {
+    "com.vrchat.avatars": ">=3.10.4 <3.11.0",
+    "nadena.dev.modular-avatar": ">=1.19.0-beta.0 <2.0.0-a",
+    "jp.lilxyzw.liltoon": ">=2.0.0"
+  }
+}
