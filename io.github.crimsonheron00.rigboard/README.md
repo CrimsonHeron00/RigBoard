@@ -5,7 +5,7 @@
 
 ## 入れ方（ALCOM）
 
-1. [配布ページ](https://@OWNER@.github.io/RigBoard/) を開き、「ALCOM / VCC に追加」を押す（初回だけ）
+1. [配布ページ](https://crimsonheron00.github.io/RigBoard/) を開き、「ALCOM / VCC に追加」を押す（初回だけ）
 2. プロジェクトの管理画面で「リグボード（VRChat アバター用）」の「＋」を押す
 
 VRChat SDK・Modular Avatar・lilToon も、入っていなければ一緒に入ります。アバターが使うシェーダーは、アバターの説明に従って入れてください（K02 なら UzumoreShader。ないと体がピンク色になります）。Avatar Pose Library（作ったモーションをメニューに登録する）と Avatar Optimizer（自動で軽くする）は、使うときだけ足してください。

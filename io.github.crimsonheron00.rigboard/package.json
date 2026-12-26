@@ -1,5 +1,5 @@
 {
-  "name": "local.rigboard.avatar",
+  "name": "io.github.crimsonheron00.rigboard",
   "displayName": "リグボード（VRChat アバター用）",
   "version": "0.1.0",
   "unity": "2022.3",
