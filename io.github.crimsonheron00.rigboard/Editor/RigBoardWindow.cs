@@ -318,6 +318,7 @@ namespace RigBoard
             BuildPerfNode();
             BuildMenuNode();
             BuildToolNodes();
+            BuildDeskNode();
             BuildPlayNode();
 
             if (_nodes.All(n => n.Id != _selectedNode))
@@ -406,8 +407,8 @@ namespace RigBoard
             for (int c = 0; c < 8; c++)
             {
                 var y = 0f;
-                // 表情と条件は、操作と並ぶように列の一番上に置く（線が短くなる）
-                foreach (var n in _nodes.Where(n => n.Column == c).OrderBy(n => IsLinkNode(n) ? 0 : 1))
+                // 表情と条件は、操作と並ぶように列の一番上に置く（線が短くなる）。受付は左上
+                foreach (var n in _nodes.Where(n => n.Column == c).OrderBy(n => IsLinkNode(n) || n.Id == DeskId ? 0 : 1))
                 {
                     var l = Layout(n);
                     l.X = ColumnX(c);

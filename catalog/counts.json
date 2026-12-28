@@ -1,0 +1,3006 @@
+{
+"00b7ce/vrc-git-manager": {
+"stars": 0
+},
+"32ba/liltoon2nontoon": {
+"stars": 3
+},
+"32ba/mesh-uv-mask-generator": {
+"stars": 2
+},
+"32ba/unity-booth-library-manager-viewer": {
+"stars": 0
+},
+"32ba/unity-easy-ao-baker": {
+"stars": 1
+},
+"32ba/vrc-anim-synth": {
+"stars": 0
+},
+"32ba/vrc-git-tool": {
+"stars": 0
+},
+"32ba/vrc-lattice-deformation-tool": {
+"stars": 3
+},
+"32ba/vrc-light-limit-changer-extended": {
+"stars": 0
+},
+"32ba/vrc-reload-uploaded-avatar": {
+"stars": 0
+},
+"32ba/vrc-soft-deform-pb": {
+"stars": 1
+},
+"32ba/vrc-upload-notifier": {
+"stars": 0
+},
+"853lab/vrchat-world-blacklist": {
+"stars": 1
+},
+"aariyjp/vpm-repos": {
+"stars": 0
+},
+"acchosen/vr-stage-lighting": {
+"stars": 475
+},
+"adjerry91/vrcfacetracking-templates": {
+"stars": 307,
+"downloads": 589501
+},
+"afriendlypug/vrchat-packages": {
+"stars": 0
+},
+"aiko-it-systems/aitsys.vrchat.discordrpc": {
+"stars": 3
+},
+"ainoobmanpg/avatar-fork": {
+"stars": 0
+},
+"akanecoo/avatarbuildobfuscator": {
+"stars": 4
+},
+"akiiray/vrc-avatar-litekit-plus": {
+"stars": 0
+},
+"akiiray/vrc-avatar-toolkit-plus": {
+"stars": 0
+},
+"alakipaca/vpm": {
+"stars": 0
+},
+"alanbacker/assetsmanagerforvrchat": {
+"stars": 3
+},
+"alanbacker/unity-batch-processor": {
+"stars": 1
+},
+"alrauna/amuse": {
+"stars": 0
+},
+"alrons/fuwakie-vrcradialmenustudio": {
+"stars": 0
+},
+"amarinoa/blm-integration-core": {
+"stars": 2
+},
+"amarinoa/materilune": {
+"stars": 0
+},
+"amarinoa/sqlite-net-for-vpm": {
+"stars": 0
+},
+"amarinoa/unity-editor-localization-core": {
+"stars": 0
+},
+"amarinoa/unitypackage-pipeline-core": {
+"stars": 0
+},
+"amehuri/amehuri_tools": {
+"stars": 5
+},
+"an-labo/an-labo-nailtool": {
+"stars": 2
+},
+"anatawa12/avataroptimizer": {
+"downloads": 1302170,
+"stars": 392
+},
+"anatawa12/customlocalization4editorextension": {
+"stars": 11
+},
+"andrey04o/chess04o-vpm": {
+"stars": 0
+},
+"andrey04o/tetr04o-vpm": {
+"stars": 0
+},
+"angelware-net/animationkit": {
+"stars": 0
+},
+"angelware-net/avatarfx": {
+"stars": 0
+},
+"anosionv/matcapgenerator": {
+"stars": 0
+},
+"anosionv/materialreplacer": {
+"stars": 0
+},
+"aonodensetsu/stitch": {
+"stars": 1
+},
+"aoyonn/aoyon.gameobject-menu-managaer": {
+"stars": 0
+},
+"aoyonn/autoconfiguretexture": {
+"stars": 20
+},
+"aoyonn/duplicateasvariant": {
+"stars": 0
+},
+"aoyonn/facetune-release": {
+"stars": 0
+},
+"aoyonn/gitautomation": {
+"stars": 3
+},
+"aoyonn/modulecreator": {
+"stars": 25
+},
+"aoyonn/overallndmfmeshsimplifier": {
+"stars": 5
+},
+"apol-starlight/vrc-unity-essentials": {
+"stars": 0
+},
+"aramaa-vr/dakochite-gimmick": {
+"stars": 1
+},
+"aramaa-vr/ochibi-chans-converter-tool": {
+"stars": 0
+},
+"arcaia-net/mojihairpinmaker-kun-vpm": {
+"stars": 0
+},
+"argentumdesigns/vpm": {
+"stars": 0
+},
+"aurorakai/sps-tools": {
+"stars": 0
+},
+"aurycat/minimalgesturegenerator": {
+"stars": 2
+},
+"autch/vrc_populatescaleadjusters": {
+"stars": 0
+},
+"avistry/avistry": {
+"stars": 3
+},
+"awa-vr/animation-property-finder": {
+"stars": 0
+},
+"awa-vr/controller-cleaner": {
+"stars": 0
+},
+"awa-vr/copy-cut-paste": {
+"stars": 0
+},
+"awa-vr/core": {
+"stars": 0
+},
+"awa-vr/hierarchy-plus": {
+"stars": 0
+},
+"awa-vr/no-auto-game": {
+"stars": 0
+},
+"awa-vr/parameter-renamer": {
+"stars": 0
+},
+"awa-vr/preset-creator": {
+"stars": 0
+},
+"awa-vr/savable-presets-creator": {
+"stars": 0
+},
+"awa-vr/sitting-fix": {
+"stars": 0
+},
+"awa-vr/vrc-sdk-plus": {
+"stars": 0
+},
+"awakenginexe/avatartuner": {
+"stars": 0
+},
+"axtuki1/facialanimationeditor": {
+"stars": 0
+},
+"azukimochi/bonerenamer": {
+"stars": 9
+},
+"azukimochi/lightlimitchangerforma": {
+"stars": 45,
+"downloads": 219724
+},
+"azukitiger/vrc-prefabs": {
+"stars": 15
+},
+"azuritelab/vrchierarchyhighlighter": {
+"stars": 32
+},
+"azzmurr/vpm-avatar-utils": {
+"stars": 0
+},
+"bdunderscore/misc-vrc-tools": {
+"stars": 1
+},
+"bdunderscore/modular-avatar": {
+"stars": 854,
+"downloads": 2629039
+},
+"bdunderscore/modular-avatar-resonite": {
+"stars": 50
+},
+"bdunderscore/ndmf": {
+"stars": 162
+},
+"befuddledlabs/linuxvrchatsdkpatch": {
+"stars": 41
+},
+"befuddledlabs/opensyncdance": {
+"stars": 16
+},
+"bekosantux/vrc-heart-rate": {
+"stars": 1
+},
+"blackstartx/vrc-gesture-manager": {
+"stars": 422,
+"downloads": 2509374
+},
+"blancrenard/nolatools": {
+"stars": 0
+},
+"bluwizard10/blu-hierarchy": {
+"stars": 25
+},
+"bluwizard10/blusource": {
+"stars": 0
+},
+"bluwizard10/dynamic-floor": {
+"stars": 9
+},
+"bluwizard10/editor-utilities": {
+"stars": 0
+},
+"bluwizard10/poiyomi-presets": {
+"stars": 15
+},
+"bluwizard10/preview": {
+"stars": 0
+},
+"buddyworks-vr/avatar-dynamics": {
+"stars": 0
+},
+"buddyworks-vr/avatar-scene": {
+"stars": 4
+},
+"buddyworks-vr/editortools": {
+"stars": 1
+},
+"buddyworks-vr/expressions-extension": {
+"stars": 0
+},
+"buddyworks-vr/framework": {
+"stars": 1
+},
+"buddyworks-vr/ndm": {
+"stars": 0
+},
+"buddyworks-vr/poses-extension": {
+"stars": 6
+},
+"buddyworks-vr/toolbox": {
+"stars": 3
+},
+"c-colloid/pbreplacer-vpm": {
+"stars": 1
+},
+"c-colloid/uitkfontfix": {
+"stars": 0
+},
+"cascadianvr/unityshapekeysearch": {
+"stars": 5
+},
+"ccvrc/modularkit": {
+"stars": 0
+},
+"centauri2442/vrcmasterfailurecheck": {
+"stars": 0
+},
+"ch4rindo/assetfinder-release": {
+"stars": 0
+},
+"ch4rindo/materialswitcher-release": {
+"stars": 0
+},
+"chemicalcrux/vrc-animator-dynamics": {
+"stars": 0
+},
+"chemicalcrux/vrc-avatar-sensing": {
+"stars": 0
+},
+"chemicalcrux/vrc-bone-link": {
+"stars": 0
+},
+"chemicalcrux/vrc-buffer-viewer": {
+"stars": 0
+},
+"chemicalcrux/vrc-crux-core": {
+"stars": 0
+},
+"chemicalcrux/vrc-physbone-calibrator": {
+"stars": 0
+},
+"chemicalcrux/vrc-procedural-controller": {
+"stars": 0
+},
+"club-maul/staff-scanner-v2": {
+"stars": 0
+},
+"codec-xyz/photo_frame_manager": {
+"stars": 11
+},
+"cqmhv/vrc-mobile-expression-converter": {
+"stars": 1
+},
+"cucumberworks/vpm": {
+"stars": 3
+},
+"cuebitt/reflectionemissionbaker": {
+"stars": 0
+},
+"cyanlaser/cyantrigger-sdk2migrator": {
+"stars": 0
+},
+"cympfh/vpm": {
+"stars": 0
+},
+"d4rkc0d3r/d4rkavataroptimizer": {
+"stars": 626,
+"downloads": 934093
+},
+"d9speed/unity_editor_tools": {
+"stars": 0
+},
+"dennoko/com.dennokoworks.tool-importer": {
+"stars": 0
+},
+"dine-png/di_ne_tool": {
+"stars": 1
+},
+"docmevr/avatardoc": {
+"stars": 0
+},
+"docmevr/eye-installer": {
+"stars": 0
+},
+"docmevr/hide-islands": {
+"stars": 0
+},
+"docmevr/mask-painter": {
+"stars": 0
+},
+"docmevr/simpleshadergui": {
+"stars": 0
+},
+"dolphiiiin/particlesystemdenyroll": {
+"stars": 0
+},
+"dolphiiiin/qvpen-exporter": {
+"stars": 1
+},
+"dolphiiiin/qvpen-importer": {
+"stars": 0
+},
+"dolphiiiin/uvexporter": {
+"stars": 1
+},
+"dolphiiiin/viewportmeasure": {
+"stars": 1
+},
+"dragonboivrc/auto-fx-to-menu": {
+"stars": 0
+},
+"dragonboivrc/preset-generator": {
+"stars": 0
+},
+"dreaminko/unitext": {
+"stars": 7
+},
+"duinrahaic/duin-vpm": {
+"stars": 0
+},
+"eauploader/eauploader-for-vrchat": {
+"stars": 16
+},
+"eekebin/kebinimports": {
+"stars": 1
+},
+"elmoha943/com.valenvrc.editortools": {
+"stars": 0
+},
+"elmoha943/mpbapplier": {
+"stars": 0
+},
+"emerytheec/menuradial": {
+"stars": 0
+},
+"enitimeago/make-it-mmd": {
+"stars": 54,
+"downloads": 76375
+},
+"esperecyan/univrmextensions": {
+"stars": 47
+},
+"esperecyan/vrmconverterforvrchat": {
+"stars": 248,
+"downloads": 43998
+},
+"euan142/lazyoptimiser": {
+"stars": 122,
+"downloads": 5957
+},
+"exor455/kaido": {
+"stars": 0
+},
+"eyemono-moe/vpm": {
+"stars": 0
+},
+"facs01-01/facs_utilities": {
+"stars": 263,
+"downloads": 148252
+},
+"fkrisi11/animatortohtml": {
+"stars": 0
+},
+"fkrisi11/animatorwithkeyboard": {
+"stars": 0
+},
+"fkrisi11/avatarfork": {
+"stars": 2
+},
+"fkrisi11/bettersmr": {
+"stars": 1
+},
+"fkrisi11/materialinspector": {
+"stars": 0
+},
+"fkrisi11/meshboundstool": {
+"stars": 0
+},
+"fkrisi11/mirrortransformcomponent": {
+"stars": 0
+},
+"fkrisi11/nameplate-preview": {
+"stars": 5
+},
+"fkrisi11/preferenceeditor": {
+"stars": 0
+},
+"fkrisi11/savereminder": {
+"stars": 0
+},
+"fkrisi11/sceneassets": {
+"stars": 0
+},
+"fkrisi11/sdkathome": {
+"stars": 1
+},
+"fkrisi11/viewballfix": {
+"stars": 0
+},
+"foxscore/easy-login": {
+"stars": 21
+},
+"fuka-vr/shadercore-modules": {
+"stars": 0
+},
+"fuka-vr/shadercore-simpletoon": {
+"stars": 0
+},
+"fuka-vr/shadercore-utility": {
+"stars": 0
+},
+"furality/vcc-furality-somna-shader": {
+"stars": 4
+},
+"furality/vcc-furality-sylva-shader": {
+"stars": 2
+},
+"furality/vcc-furality-umbra-shader": {
+"stars": 3
+},
+"gabsith/workflow-tools": {
+"stars": 0
+},
+"gargrimm/gargrimm-vpm": {
+"stars": 0
+},
+"gatosyocora/meshdeleterwithtexture": {
+"stars": 57,
+"downloads": 9977
+},
+"gatosyocora/vrcavatareditor": {
+"stars": 37
+},
+"gatosyocora/vrcavatars3tools": {
+"stars": 39
+},
+"gfool6/fztoolsautoexpressioncreator": {
+"stars": 0
+},
+"gfool6/fztoolsblendshapetransfer": {
+"stars": 0
+},
+"gfool6/fztoolsbulkmenucreator": {
+"stars": 0
+},
+"gfool6/fztoolschimeracreatehelper": {
+"stars": 0
+},
+"gfool6/fztoolscore": {
+"stars": 0
+},
+"gfool6/fztoolsdresupbodycreator": {
+"stars": 0
+},
+"gfool6/fztoolseasyboneproxy": {
+"stars": 0
+},
+"gfool6/fztoolsfaceanimationcreator": {
+"stars": 0
+},
+"gfool6/fztoolsfacefxseparator": {
+"stars": 0
+},
+"gfool6/fztoolsminimumtools": {
+"stars": 0
+},
+"gfool6/fztoolsmmdmeshcreator": {
+"stars": 0
+},
+"gfool6/fztoolsoneclicksetup": {
+"stars": 0
+},
+"gfool6/fztoolsphysbonesseparator": {
+"stars": 0
+},
+"gfool6/fztoolstransformtransfer": {
+"stars": 0
+},
+"glintfraulein/palasolu": {
+"stars": 6
+},
+"gnimrodg/unity-vrc-mcp": {
+"stars": 1
+},
+"gokoukotori/fbxuvtexturetransferforunity": {
+"stars": 3
+},
+"gokoukotori/materialpreview": {
+"stars": 0
+},
+"gokoukotori/posetune": {
+"stars": 0
+},
+"gokoukotori/positionscalecorrection": {
+"stars": 0
+},
+"gokoukotori/sdfautogeneratorforndmf": {
+"stars": 0
+},
+"gokoukotori/setupoutfitcomponent": {
+"stars": 0
+},
+"gokoukotori/takephotoavatar": {
+"stars": 0
+},
+"gokoukotori/tttislandtypeexpand": {
+"stars": 0
+},
+"gokoukotori/tttmaterialmodifiertoaomaterialeditor": {
+"stars": 0
+},
+"gokoukotori/tttmipmapstreamingfix": {
+"stars": 0
+},
+"gokoukotori/tttpaletterecolor": {
+"stars": 0
+},
+"gotofinal/gotoscriptsvrc": {
+"stars": 4
+},
+"gravinium-vr/unifiedraytracing": {
+"stars": 1
+},
+"grimreaper35487/poi-cross-editor-compare": {
+"stars": 0
+},
+"grimreaper35487/synframedebugger": {
+"stars": 0
+},
+"grimreaper35487/vrc-icon-override-generator": {
+"stars": 0
+},
+"gryphprime/avatar-wardrobe-vpm": {
+"stars": 0
+},
+"gryphprime/vrc-fpv-drone": {
+"stars": 0
+},
+"guiltycrownsa/kuraactionmanager": {
+"stars": 0
+},
+"gummidot/vrcworlddrop": {
+"stars": 31
+},
+"guribo/udonavltree": {
+"stars": 0
+},
+"guribo/udonprofiling": {
+"stars": 9
+},
+"guribo/udonvehiclesync": {
+"stars": 11
+},
+"guribo/udonvehiclesyncsaccflightadapter": {
+"stars": 0
+},
+"guribo/udonvoiceutils": {
+"stars": 224
+},
+"gyokute/fdmi": {
+"stars": 21
+},
+"hackebein/hackebein.dependency-finder": {
+"stars": 0
+},
+"hackebein/hackebein.vpm.packager": {
+"stars": 0
+},
+"hackebein/vpm.hackebein.dev": {
+"stars": 0
+},
+"hai-vr/animation-viewer-vcc": {
+"stars": 5
+},
+"hai-vr/animator-as-code-ndmf-processor": {
+"stars": 0
+},
+"hai-vr/animator-as-code-vrchat": {
+"stars": 4
+},
+"hai-vr/animator-as-code-vrchat-destructive-workflow": {
+"stars": 0
+},
+"hai-vr/av3-animator-as-code": {
+"stars": 233
+},
+"hai-vr/blendshape-viewer": {
+"stars": 11
+},
+"hai-vr/blendtree-viewer": {
+"stars": 3
+},
+"hai-vr/chillaxins": {
+"stars": 1
+},
+"hai-vr/combo-gesture-expressions-av3": {
+"stars": 312
+},
+"hai-vr/constraint-tools": {
+"stars": 6
+},
+"hai-vr/convert-combogesture-to-faceemo": {
+"stars": 0
+},
+"hai-vr/denormalized-avatar-exporter": {
+"stars": 26
+},
+"hai-vr/fuck-osc-config": {
+"stars": 3
+},
+"hai-vr/h-view": {
+"stars": 25
+},
+"hai-vr/let-me-see": {
+"stars": 4
+},
+"hai-vr/lightbox-viewer": {
+"stars": 133,
+"downloads": 70650
+},
+"hai-vr/modular-avatar-as-code": {
+"stars": 7
+},
+"hai-vr/position-system-to-external-program": {
+"stars": 8
+},
+"hai-vr/prefabulous-avatar": {
+"stars": 5
+},
+"hai-vr/prefabulous-for-conversions": {
+"stars": 1
+},
+"hai-vr/prefabulous-for-vrm": {
+"stars": 2
+},
+"hai-vr/prefabulous-universal": {
+"stars": 4
+},
+"hai-vr/property-finder": {
+"stars": 1
+},
+"hai-vr/resilience-toolkit": {
+"stars": 0
+},
+"hai-vr/transfer-assistant": {
+"stars": 6
+},
+"hai-vr/vcc-dependencies-for-vixen": {
+"stars": 1
+},
+"hai-vr/visual-expressions-editor-vcc": {
+"stars": 7
+},
+"hakari-lab/atodoredake": {
+"stars": 0
+},
+"happyrobot33/happys-vrc-tools": {
+"stars": 27
+},
+"happyrobot33/physboneconstraints": {
+"stars": 3
+},
+"hellcat-m18/lace": {
+"stars": 0
+},
+"hellcat-m18/lazytex": {
+"stars": 0
+},
+"helpinghandsvr/helpinghands-vrchat-avatar-packages": {
+"stars": 0
+},
+"hfcred/animation-repathing": {
+"stars": 197,
+"downloads": 21648
+},
+"hfcred/shader-to-animator-bridge": {
+"stars": 2
+},
+"hhotatea/avatarposelibrary": {
+"stars": 39,
+"downloads": 215514
+},
+"highalte/vpm-repository": {
+"stars": 0
+},
+"hinzka/nk-installer": {
+"stars": 23
+},
+"hisacat/unity-assetpatcher": {
+"stars": 2
+},
+"hisacat/unity-numbercountershader": {
+"stars": 6
+},
+"hisacat/unity-packagedevelopmenttools": {
+"stars": 0
+},
+"hkrn/ndmf-vrm-exporter": {
+"stars": 82,
+"downloads": 28453
+},
+"hoke946/trigger2to3_vpm": {
+"stars": 4
+},
+"honomin3/armature-scale-sync": {
+"stars": 0
+},
+"honomin3/prefabvariantparentreplacer": {
+"stars": 0
+},
+"horicraft/texslim": {
+"stars": 1
+},
+"horicraft/vpm": {
+"stars": 0
+},
+"hotakacchi/texture-parts-editor-vpm": {
+"stars": 1
+},
+"hotaru86/hotaruinventrysystem": {
+"stars": 3
+},
+"hugphiluu/philsort": {
+"stars": 0
+},
+"illusive-isc/aaotemporarilyoff": {
+"stars": 0
+},
+"illusive-isc/easyscreenshot": {
+"stars": 0
+},
+"illusive-isc/fxlayercleaner": {
+"stars": 0
+},
+"illusive-isc/maooptimizer": {
+"stars": 0
+},
+"illusive-isc/mizukioptimizer": {
+"stars": 0
+},
+"illusive-isc/reframecore": {
+"stars": 1
+},
+"illusive-isc/reframeforchiyu": {
+"stars": 0
+},
+"illusive-isc/reframeforkaguya": {
+"stars": 1
+},
+"illusive-isc/reframeforrurune": {
+"stars": 1
+},
+"illusive-isc/ririkaoptimizer": {
+"stars": 0
+},
+"illusive-isc/ruruneoptimizer": {
+"stars": 5
+},
+"illusive-isc/scaleadjustermanager": {
+"stars": 1
+},
+"illusive-isc/setupblendshapesync": {
+"stars": 0
+},
+"illusive-isc/splitmesh4bonegroups": {
+"stars": 0
+},
+"imifun256/vpm-repo": {
+"stars": 0
+},
+"itoha-noctlab/avatar-parameters-auto-prefix": {
+"stars": 0
+},
+"itoha-noctlab/avatar-switcher": {
+"stars": 0
+},
+"itsrenjiii/conduit": {
+"stars": 3
+},
+"itsrenjiii/materialswapper": {
+"stars": 0
+},
+"jansharp/vrceditortools": {
+"stars": 0
+},
+"jazjasmine/jazzy-tools": {
+"stars": 0
+},
+"jetees/memoryoptimizer": {
+"stars": 67,
+"downloads": 20298
+},
+"jlchntoz/avatargimmickmodularizer": {
+"stars": 0
+},
+"jlchntoz/avautils": {
+"stars": 51
+},
+"jlchntoz/ndextensions": {
+"stars": 31
+},
+"jlchntoz/unimsdf": {
+"stars": 3
+},
+"jlchntoz/unityscripttester": {
+"stars": 5
+},
+"jlchntoz/vrchybridgi": {
+"stars": 3
+},
+"jlchntoz/vrctzhologram": {
+"stars": 31
+},
+"justbuddy/unitypackage-icon-tool": {
+"stars": 2
+},
+"justsleightly/clipfocus": {
+"stars": 1
+},
+"justsleightly/cliptidy": {
+"stars": 0
+},
+"justyaz/mobile-avatar-studio": {
+"stars": 1
+},
+"k4584587/modular-auto-toggle": {
+"stars": 2
+},
+"kaefibot/vrc-controller": {
+"stars": 0
+},
+"kaikoga/adlib-unity": {
+"stars": 0
+},
+"kaikoga/ativsuite-unity": {
+"stars": 0
+},
+"kaikoga/avatarrankervista-unity": {
+"stars": 0
+},
+"kaikoga/avatartinkervista-unity": {
+"stars": 0
+},
+"kaikoga/avatartinkervista-unity-applyonplayhack": {
+"stars": 0
+},
+"kaikoga/avatartinkervista-unity-extension": {
+"stars": 0
+},
+"kakunpc/manaco": {
+"stars": 2
+},
+"kakunpc/vrc_decorationtogglesystem": {
+"stars": 1
+},
+"kakunpc/vrc_facial_lock_generator": {
+"stars": 3
+},
+"kakunpc/vrc_perfect_sync_tool_public": {
+"stars": 0
+},
+"kama-boko-vrc/vrchattools": {
+"stars": 1
+},
+"kat-software/jetsim-common": {
+"stars": 0
+},
+"kat-software/jetsim-radios": {
+"stars": 3
+},
+"kawaiistudio/ksunitytools": {
+"stars": 12
+},
+"kb10uy/declavatar-attachments": {
+"stars": 0
+},
+"kb10uy/declavatar2-vrchat": {
+"stars": 0
+},
+"kb10uy/eye-pointer-installer": {
+"stars": 4
+},
+"kb10uy/kb10uy-zatools": {
+"stars": 24
+},
+"kb10uy/liltoon-msdfmask": {
+"stars": 9
+},
+"kb10uy/modular-declavatar": {
+"stars": 0
+},
+"kein5/astarot-avatar-link": {
+"stars": 1
+},
+"kemocade/kemocade.vrc.data.extensions": {
+"stars": 6
+},
+"kesera2/avatar-dynamics-extractor": {
+"stars": 0
+},
+"kesera2/fbx-configurator": {
+"stars": 0
+},
+"kesera2/transition-helper": {
+"stars": 0
+},
+"kibalab/animationhighlighter": {
+"stars": 0
+},
+"kibalab/animationpropertysearch": {
+"stars": 0
+},
+"kibalab/guielement": {
+"stars": 0
+},
+"kibalab/kiba-materialgui": {
+"stars": 4
+},
+"kibalab/material-merger": {
+"stars": 4
+},
+"kie610/kie-apl-menu-target": {
+"stars": 0
+},
+"kie610/kie-aps-gate": {
+"stars": 0
+},
+"kie610/kie-aps-scale-link": {
+"stars": 0
+},
+"kie610/kie-koi-menu-target": {
+"stars": 0
+},
+"kisaragieffective/resoniteimporthelper": {
+"stars": 31
+},
+"kitkat4191/jetsim-floatingorigin": {
+"stars": 34
+},
+"kittynxr/comfi-hierarchy": {
+"stars": 0
+},
+"kittynxr/copy-cut-paste": {
+"stars": 0
+},
+"kittynxr/enhanced-dynamics": {
+"stars": 1
+},
+"kittynxr/imscaler": {
+"stars": 12
+},
+"kittynxr/no-auto-game": {
+"stars": 0
+},
+"kittynxr/package-processor": {
+"stars": 0
+},
+"kittynxr/reset-humanoid": {
+"stars": 0
+},
+"kittynxr/selection-helper": {
+"stars": 0
+},
+"kittynxr/vrc-processor": {
+"stars": 0
+},
+"kittynxr/vrcsdk-plus": {
+"stars": 0
+},
+"kmnk/vrchat_facetrackinggenerator": {
+"stars": 0
+},
+"kohchaaa/avatar-hierarchy-formatter": {
+"stars": 0
+},
+"kohchaaa/kohcha-ui": {
+"stars": 0
+},
+"kohchaaa/window-locker": {
+"stars": 0
+},
+"koyashiro/generic-data-container": {
+"stars": 17
+},
+"koyashiro/udon-encoding": {
+"stars": 14
+},
+"koyashiro/udon-sha2": {
+"stars": 5
+},
+"koyashiro/udon-test": {
+"stars": 6
+},
+"koz39/elbow-fixer": {
+"stars": 1
+},
+"koz39/icon-generator": {
+"stars": 2
+},
+"koz39/knee-fixer": {
+"stars": 2
+},
+"koz39/setup-hair-for-ma": {
+"stars": 0
+},
+"kureh4/nn-quest-converter": {
+"stars": 0
+},
+"kurodan47-crypto/kaihen-vpm": {
+"stars": 0
+},
+"kurone-kito/launchpad-icons": {
+"stars": 54
+},
+"kurotu/krt-material-tools": {
+"stars": 13
+},
+"kurotu/materialreplacer": {
+"stars": 9
+},
+"kurotu/vrcquesttools": {
+"stars": 389,
+"downloads": 1073409
+},
+"kxn4t/color-variant-prefab-generator": {
+"stars": 0
+},
+"kxn4t/kanameliser-editor-plus": {
+"stars": 6
+},
+"kyure-a/avatartools": {
+"stars": 0
+},
+"kyure-a/hideinactiveobjects": {
+"stars": 0
+},
+"kyure-a/ttt-xcfimporter": {
+"stars": 1
+},
+"kyure-a/unixcf": {
+"stars": 1
+},
+"laurarozier/config-ifacialmocap-blend-shapes": {
+"stars": 4
+},
+"laurarozier/lauraeditor": {
+"stars": 2
+},
+"laurarozier/lauraeditortools": {
+"stars": 1
+},
+"laurarozier/lauraparamcompressor": {
+"stars": 6
+},
+"laurarozier/vrcwritedefaultstool": {
+"stars": 1
+},
+"lemoneru/vpm-repos": {
+"stars": 1
+},
+"lereldarion/card-system": {
+"stars": 0
+},
+"lereldarion/unity-shaders": {
+"stars": 11
+},
+"leuflatworm/unity-mcp-for-vrchat": {
+"stars": 0
+},
+"lgcchina/actionanimatorbuilderma": {
+"stars": 0
+},
+"lgcchina/animationconverterwindow": {
+"stars": 0
+},
+"lgcchina/blendshapecapreducer": {
+"stars": 0
+},
+"lgcchina/blendshapeeditor": {
+"stars": 0
+},
+"lgcchina/disablechildanimatortool": {
+"stars": 0
+},
+"lgcchina/fixskinnedmeshtool": {
+"stars": 0
+},
+"lgcchina/lgc-material-transfer-tool": {
+"stars": 0
+},
+"lgcchina/lgc_localizationhub": {
+"stars": 0
+},
+"lgcchina/meshuvpainter": {
+"stars": 0
+},
+"lgcchina/vrc_trenametool": {
+"stars": 0
+},
+"lgcchina/vrcquicklogin": {
+"stars": 0
+},
+"lighfu/unity-agent": {
+"stars": 52
+},
+"lighfu/unity-md3sdk": {
+"stars": 5
+},
+"lighfu/vpm": {
+"stars": 3
+},
+"lightbulb4/lightbulb-world-tools": {
+"stars": 1
+},
+"lilxyzw/avatarlightmodifier": {
+"stars": 21
+},
+"lilxyzw/lilanythingreplacer": {
+"stars": 6
+},
+"lilxyzw/lilavatarutils": {
+"stars": 144,
+"downloads": 475356
+},
+"lilxyzw/lileditortoolbox": {
+"stars": 38
+},
+"lilxyzw/lilemo": {
+"stars": 4
+},
+"lilxyzw/lilndmfmeshsimplifier": {
+"stars": 54,
+"downloads": 97026
+},
+"lilxyzw/liloutlinesmoother": {
+"stars": 5
+},
+"lilxyzw/lilpbr": {
+"stars": 12
+},
+"lilxyzw/liltoon": {
+"stars": 1652,
+"downloads": 3583526
+},
+"lilxyzw/lilycalinventory": {
+"stars": 86,
+"downloads": 174133
+},
+"lilxyzw/ltcgimodule": {
+"stars": 4
+},
+"lilxyzw/nontoon": {
+"stars": 226,
+"downloads": 32236
+},
+"lilxyzw/shader-core": {
+"stars": 90
+},
+"lilxyzw/vrchatmodule": {
+"stars": 2
+},
+"lilxyzw/vrclvmodule": {
+"stars": 6
+},
+"limit7412/vrcarkitblendshapegenerator": {
+"stars": 3
+},
+"limit7412/vrcfe-jstbridge": {
+"stars": 0
+},
+"limit7412/vrcnativeftmanager": {
+"stars": 2
+},
+"limitex/avatar-compressor": {
+"stars": 198,
+"downloads": 420797
+},
+"livedimensions/vrrefassist": {
+"stars": 33
+},
+"llealloo/audiolink": {
+"stars": 488
+},
+"logiccuteguy/blendproperty": {
+"stars": 0
+},
+"logiccuteguy/unityhelptools": {
+"stars": 0
+},
+"logicmachine/avatar-parameter-smoother": {
+"stars": 19
+},
+"logicmachine/cahppe-adapter": {
+"stars": 1
+},
+"logicmachine/camera-path-adapter": {
+"stars": 5
+},
+"logicmachine/constraint-debugger": {
+"stars": 10
+},
+"logicmachine/eye-tracking-animation": {
+"stars": 0
+},
+"luistudio/vrc-blend-shape-clamper": {
+"stars": 0
+},
+"luistudio/vrc-force-write-defaults": {
+"stars": 0
+},
+"lumakroma/sps2-setup-assistant": {
+"stars": 5
+},
+"luna-gelmini/avatarpsxify": {
+"stars": 0
+},
+"luna-gelmini/questkit": {
+"stars": 1
+},
+"luna-gelmini/source2vrchat": {
+"stars": 1
+},
+"lyrastellate/lyramenumanager": {
+"stars": 0
+},
+"lyuma/av3emulator": {
+"stars": 585,
+"downloads": 1211050
+},
+"m-hayabusa/nsweatherpanel": {
+"stars": 4
+},
+"m-hayabusa/udonxmlparser": {
+"stars": 7
+},
+"m-hayabusa/vrc-feedreader": {
+"stars": 1
+},
+"m-hayabusa/vrc_get_text_from_video": {
+"stars": 20
+},
+"magmavrc/shaders": {
+"stars": 0
+},
+"malaybaku/materialoverridevrm": {
+"stars": 1
+},
+"malaybaku/materialoverridevrmvrc": {
+"stars": 1
+},
+"mametsubu8/animatorcontroller_context": {
+"stars": 1
+},
+"mametsubu8/animatorcontroller_ma_context": {
+"stars": 0
+},
+"mametsubu8/sentiment": {
+"stars": 0
+},
+"marble810/marbleavatartoolbox": {
+"stars": 0
+},
+"marble810/neckmaskmaker": {
+"stars": 0
+},
+"mcase28/vcc-mcp": {
+"stars": 0
+},
+"meatwo310/hide-on-upload": {
+"stars": 0
+},
+"meowvelyn/toolbox": {
+"stars": 0
+},
+"merciagrimauge/aao-auto-attach": {
+"stars": 0
+},
+"merciagrimauge/legweaver": {
+"stars": 0
+},
+"merciagrimauge/unity-editor-event-handlers": {
+"stars": 0
+},
+"meronmks/addpresuffixwindow": {
+"stars": 0
+},
+"meronmks/simpleobjectspawn": {
+"stars": 0
+},
+"metrazero/metlab-ava": {
+"stars": 0
+},
+"mi-0698/anim_default": {
+"stars": 0
+},
+"mi-0698/animationcutter": {
+"stars": 0
+},
+"mi-0698/animator_parameters": {
+"stars": 0
+},
+"mi-0698/animswap": {
+"stars": 0
+},
+"mi-0698/animtester": {
+"stars": 0
+},
+"mi-0698/autowritedefaultsdisabler": {
+"stars": 0
+},
+"mi-0698/avatarperformanceanalyzer": {
+"stars": 0
+},
+"mi-0698/avatarposemaker": {
+"stars": 0
+},
+"mi-0698/avcleaner": {
+"stars": 0
+},
+"mi-0698/batchassetrenamer": {
+"stars": 0
+},
+"mi-0698/component_linker": {
+"stars": 0
+},
+"mi-0698/materialbatchreplacer": {
+"stars": 0
+},
+"mi-0698/memo": {
+"stars": 0
+},
+"mi-0698/nameoverride": {
+"stars": 0
+},
+"mi-0698/penetration_prevention_tool": {
+"stars": 0
+},
+"mi-0698/renamer": {
+"stars": 0
+},
+"mi-0698/tooldock_manager": {
+"stars": 0
+},
+"mi-0698/unitydiary": {
+"stars": 0
+},
+"mia2viw/net.vviw.face-emo-preview-bridge": {
+"stars": 0
+},
+"mia2viw/net.vviw.scene-changer": {
+"stars": 0
+},
+"migimaru/clothingscale": {
+"stars": 0
+},
+"migimaru/fadedistanceforliltoon": {
+"stars": 0
+},
+"migimaru/onoffmenuitemsetupsupporter": {
+"stars": 0
+},
+"miner28/networkedeventcaller": {
+"stars": 31
+},
+"minetake01/vpm-repos": {
+"stars": 0
+},
+"mini32stray/vpm": {
+"stars": 0
+},
+"minminmean/avatarvariantselector": {
+"stars": 0
+},
+"minminmean/platformmeshcompressor": {
+"stars": 0
+},
+"minminmean/supine": {
+"stars": 1
+},
+"minminmean/supine-ex": {
+"stars": 0
+},
+"minty-labs/openinimageeditor": {
+"stars": 0
+},
+"minty-labs/sceneviewstatisticdisplay": {
+"stars": 0
+},
+"mitarashidango/avatar-catalog": {
+"stars": 1
+},
+"mitarashidango/mitarashi-dango-avatar-utils": {
+"stars": 2
+},
+"mitarashidango/physbones-switcher": {
+"stars": 1
+},
+"mitarashidango/road-asset-generator": {
+"stars": 1
+},
+"mitubasina/mittoon": {
+"stars": 0
+},
+"mochiescode/mochies-unity-shaders": {
+"stars": 573,
+"downloads": 237868
+},
+"moffox/mof-tools-mesh-join": {
+"stars": 0
+},
+"moruton1119/com.morulab.unity-tools": {
+"stars": 0
+},
+"moyokurumi/moyoyasan-vpm": {
+"stars": 0
+},
+"n1ades/blenderroundtrip": {
+"stars": 1
+},
+"n1ades/screencast-keys": {
+"stars": 0
+},
+"n1ades/unity-tools": {
+"stars": 0
+},
+"naari3/mesh-dent": {
+"stars": 0
+},
+"narazaka/aapma": {
+"stars": 3
+},
+"narazaka/addmaterialslots": {
+"stars": 2
+},
+"narazaka/addpbcollider": {
+"stars": 0
+},
+"narazaka/anim-to-facetune-data": {
+"stars": 0
+},
+"narazaka/animatorlayerfilter": {
+"stars": 0
+},
+"narazaka/areapartition": {
+"stars": 0
+},
+"narazaka/avatarmenucreaterforma": {
+"stars": 61,
+"downloads": 750779
+},
+"narazaka/avataronlyme": {
+"stars": 7
+},
+"narazaka/avatarparametersdriver": {
+"stars": 14
+},
+"narazaka/avatarparametersexclusivegroup": {
+"stars": 0
+},
+"narazaka/avatarparameterssaver": {
+"stars": 1
+},
+"narazaka/avatarparametersutil": {
+"stars": 0
+},
+"narazaka/avatarstatuswindowmaker": {
+"stars": 0
+},
+"narazaka/bodyadjustmatcher": {
+"stars": 0
+},
+"narazaka/boneselector": {
+"stars": 0
+},
+"narazaka/boneselecttool": {
+"stars": 1
+},
+"narazaka/breastpbadjuster": {
+"stars": 4
+},
+"narazaka/bulk-setup-blendshape-sync": {
+"stars": 1
+},
+"narazaka/changerenderqueue": {
+"stars": 0
+},
+"narazaka/checkmissingscripts": {
+"stars": 0
+},
+"narazaka/compressedintparameters": {
+"stars": 2
+},
+"narazaka/connectline": {
+"stars": 0
+},
+"narazaka/convenientmodels": {
+"stars": 0
+},
+"narazaka/copyassetswithdependency": {
+"stars": 3
+},
+"narazaka/costume-clipping-checker": {
+"stars": 0
+},
+"narazaka/deleteeditoronly": {
+"stars": 1
+},
+"narazaka/excludechildbones": {
+"stars": 0
+},
+"narazaka/exportpackageadvanced": {
+"stars": 4
+},
+"narazaka/findcomponentinprefabs": {
+"stars": 0
+},
+"narazaka/flooradjuster": {
+"stars": 57,
+"downloads": 267349
+},
+"narazaka/infoviewshader": {
+"stars": 0
+},
+"narazaka/large-file-warning": {
+"stars": 0
+},
+"narazaka/magicaldresserinventorysystemmodularavatarextension": {
+"stars": 0
+},
+"narazaka/makeupmpackage": {
+"stars": 0
+},
+"narazaka/manualbaker": {
+"stars": 2
+},
+"narazaka/masyncparametersequencebyid": {
+"stars": 0
+},
+"narazaka/materialvariantcreator": {
+"stars": 1
+},
+"narazaka/mergedanimationclip": {
+"stars": 0
+},
+"narazaka/meshcombinestudioonbuild": {
+"stars": 1
+},
+"narazaka/meshsubdivider": {
+"stars": 8
+},
+"narazaka/mirror4avatar": {
+"stars": 0
+},
+"narazaka/nopshader": {
+"stars": 1
+},
+"narazaka/oneshotparameter": {
+"stars": 0
+},
+"narazaka/onlyvrcfallbackshader": {
+"stars": 0
+},
+"narazaka/override-values-on-build": {
+"stars": 2
+},
+"narazaka/parametericongenerator": {
+"stars": 0
+},
+"narazaka/physboneselector": {
+"stars": 0
+},
+"narazaka/pickupbroom": {
+"stars": 2
+},
+"narazaka/reflectionprobescaleadjuster": {
+"stars": 0
+},
+"narazaka/set-active-on-build": {
+"stars": 0
+},
+"narazaka/shaderdxt": {
+"stars": 0
+},
+"narazaka/shadervalueio": {
+"stars": 0
+},
+"narazaka/tiled-number-shader": {
+"stars": 1
+},
+"narazaka/tmp-fallback-fonts-jp": {
+"stars": 32
+},
+"narazaka/unusedbonesbyreferencestool": {
+"stars": 0
+},
+"narazaka/vrcchimerahelper": {
+"stars": 1
+},
+"narazaka/vrcrenderqueuedebug": {
+"stars": 2
+},
+"natane010/natane_toon_shader": {
+"stars": 2
+},
+"natuki53/booth_import_assistant": {
+"stars": 2
+},
+"natuki53/natuavatarchecker": {
+"stars": 1
+},
+"natuki53/natupresence": {
+"stars": 1
+},
+"nekoare-vpm/chimera-hair-master": {
+"stars": 0
+},
+"nekoare-vpm/mask-creation-tool": {
+"stars": 0
+},
+"nekobako/blendshapemodifier": {
+"stars": 13
+},
+"nekobako/blinksuppressor": {
+"stars": 2
+},
+"nekobako/boneweightmodifier": {
+"stars": 5
+},
+"nekobako/editorpatcher": {
+"stars": 111
+},
+"nekobako/gestureweightsmoothing": {
+"stars": 2
+},
+"nekobako/masktextureeditor": {
+"stars": 14
+},
+"nekochanfood/avatarchanger": {
+"stars": 1
+},
+"nekochanfood/osc_clock": {
+"stars": 4
+},
+"nerdrx/nxclone": {
+"stars": 0
+},
+"neuru5278/assetorganizer": {
+"stars": 0
+},
+"nexrushvr/echo-easy": {
+"stars": 6
+},
+"nexrushvr/echo-portals": {
+"stars": 41
+},
+"nexrushvr/vr-dance-mirror": {
+"stars": 3
+},
+"nidonocu/vrc-unity-toolbar": {
+"stars": 1
+},
+"nitda-lab/vpm": {
+"stars": 0
+},
+"niwaniwa/kinelvideoplayer": {
+"stars": 45
+},
+"njsgdd10086/liltonontoonswitcher": {
+"stars": 13
+},
+"njsgdd10086/nontoonlightlimit": {
+"stars": 5
+},
+"njsgdd10086/nontoonmodules": {
+"stars": 1
+},
+"noshirannegi/vpm": {
+"stars": 0
+},
+"notzoeydev/zoeyaddons": {
+"stars": 0
+},
+"nuko6925/bodyfit": {
+"stars": 2
+},
+"null-k/avatar-name-obfuscator": {
+"stars": 1
+},
+"null-k/ma-radial-control": {
+"stars": 1
+},
+"null-k/ma2bt": {
+"stars": 9
+},
+"nullclone/magicaclothcolliderbuilder": {
+"stars": 28
+},
+"nyakomechan/modularlegandarm": {
+"stars": 0
+},
+"nyaohtech/nyaohtech-vpm": {
+"stars": 0
+},
+"nymmh/vrc-avatar-controller-cleaner": {
+"stars": 2
+},
+"nymmh/vrc-unity-network-preview": {
+"stars": 0
+},
+"omeletteak/vrcloth-declipper": {
+"stars": 2
+},
+"onevr/vrworldtoolkit": {
+"stars": 471
+},
+"orange3134/meishi-pop-exporter": {
+"stars": 0
+},
+"orange3134/vrmtoresonitepackage": {
+"stars": 10
+},
+"orbiters-cc/com.vrmc.gltf": {
+"stars": 0
+},
+"orbiters-cc/com.vrmc.univrm": {
+"stars": 0
+},
+"orbiters-cc/com.vrmc.vrm": {
+"stars": 0
+},
+"orbiters-cc/logger": {
+"stars": 0
+},
+"orbiters-cc/mixer": {
+"stars": 0
+},
+"orbiters-cc/myavatar": {
+"stars": 0
+},
+"orbiters-cc/refit": {
+"stars": 0
+},
+"orbiters-cc/toolkit": {
+"stars": 0
+},
+"orbiters-cc/unitgit": {
+"stars": 0
+},
+"orbiters-cc/unity-package-manager": {
+"stars": 12
+},
+"orbiters-cc/xraygizmos": {
+"stars": 0
+},
+"orcafox-tailandtide/package-bundler": {
+"stars": 0
+},
+"orels1/orels-unity-shaders": {
+"stars": 257,
+"downloads": 126662
+},
+"pandanakami/pandavat": {
+"stars": 0
+},
+"pandrabox/armatureconfigcreater": {
+"stars": 0
+},
+"pandrabox/dressingtable": {
+"stars": 0
+},
+"pandrabox/dresssw": {
+"stars": 0
+},
+"pandrabox/emoteprefab": {
+"stars": 2
+},
+"pandrabox/flatplus1patch": {
+"stars": 0
+},
+"pandrabox/flatsplus": {
+"stars": 1
+},
+"pandrabox/pandravase": {
+"stars": 1
+},
+"pandrabox/unlimitedcolor": {
+"stars": 0
+},
+"paralleltree/avataraid": {
+"stars": 1
+},
+"pasocommate/rendermate": {
+"stars": 0
+},
+"pawlygonstudio/unitytools": {
+"stars": 4
+},
+"pawlygonstudio/vrc-facetracking": {
+"stars": 52,
+"downloads": 58177
+},
+"phi16/compeito": {
+"stars": 32
+},
+"pioka/half-lambert-presets-liltoon": {
+"stars": 0
+},
+"pioka/material-lock-tool": {
+"stars": 0
+},
+"pioka/mesh-unit-fixer": {
+"stars": 0
+},
+"pioka/shader-prop-overrider": {
+"stars": 0
+},
+"pioka/uzumorizer": {
+"stars": 0
+},
+"poi-vrc/avatarlib": {
+"stars": 5
+},
+"poi-vrc/dressingframework": {
+"stars": 10
+},
+"poi-vrc/dressingtools": {
+"stars": 124
+},
+"poiyomi/poiyomi-pro-downloader": {
+"stars": 2
+},
+"pokeyi/vpm-packages": {
+"stars": 4
+},
+"poyotoron/asset-cleaner": {
+"stars": 0
+},
+"poyotoron/avatar-toolbox": {
+"stars": 0
+},
+"poyotoron/editor-toolbox": {
+"stars": 0
+},
+"poyotoron/face-util": {
+"stars": 0
+},
+"poyotoron/ref-fixer": {
+"stars": 0
+},
+"project-haetae/core": {
+"stars": 0
+},
+"project-vrcz/content-publisher-connect": {
+"stars": 0
+},
+"project-vrcz/yet-another-sdk-patch": {
+"stars": 4
+},
+"projecttesca/mensharp": {
+"stars": 111
+},
+"projektcommunity/pjkt-avatar-swag": {
+"stars": 2
+},
+"puk06/animscript": {
+"stars": 0
+},
+"puk06/color-changer-for-unity": {
+"stars": 13
+},
+"puk06/hierarchymarkdowndivider": {
+"stars": 1
+},
+"puk06/materialcloner": {
+"stars": 0
+},
+"puk06/materialpropertysynccore": {
+"stars": 0
+},
+"puk06/materialshadowsync": {
+"stars": 1
+},
+"puk06/skinned-mesh-bone-viewer": {
+"stars": 1
+},
+"puk06/smileyclip": {
+"stars": 0
+},
+"puk06/texstackeditor": {
+"stars": 0
+},
+"puk06/texture-replacer": {
+"stars": 1
+},
+"purpzie/bulkavataruploader": {
+"stars": 4
+},
+"purpzie/featherfurshader": {
+"stars": 2
+},
+"purpzie/vrcutils": {
+"stars": 9
+},
+"qsyi/avasnap-unity": {
+"stars": 0
+},
+"qsyi/qstoolbox": {
+"stars": 4
+},
+"r-delta-c/day-and-nightskyboxshader": {
+"stars": 0
+},
+"r-delta-c/deltafield-shader-commons": {
+"stars": 1
+},
+"r-delta-c/meshhologram": {
+"stars": 0
+},
+"r-fallingstar/vrc-asset-manager-vpm": {
+"stars": 0
+},
+"radiann-kswg/vrcshader_shapechange": {
+"stars": 0
+},
+"raiceynd-eng/kaihenkit": {
+"stars": 0
+},
+"raii-x/timeline-beat-marker": {
+"stars": 1
+},
+"raithsphere/com.raith.material-usage-auditor": {
+"stars": 0
+},
+"raithsphere/gitunity": {
+"stars": 0
+},
+"raithsphere/shaders": {
+"stars": 0
+},
+"raiti-chan/bulk-uploader": {
+"stars": 1
+},
+"raiti-chan/int-parameter-compressor": {
+"stars": 9
+},
+"ramtype0/meshia.meshsimplification": {
+"stars": 186,
+"downloads": 101575
+},
+"raphiiko/vrti-avatar-menu": {
+"stars": 0
+},
+"rappyr/bavi-geometry-tools": {
+"stars": 2
+},
+"rappyr/bavi-motionpatcher": {
+"stars": 0
+},
+"rappyr/bavi-scene-backup": {
+"stars": 1
+},
+"rappyr/bavi-shapelistplus": {
+"stars": 1
+},
+"rara-vrc/rara-avatar-tools": {
+"stars": 0
+},
+"raspichu/vrc-inspector-enhancements": {
+"stars": 4
+},
+"raspichu/vrc-tools": {
+"stars": 4
+},
+"rassi0429/animationlabelsimplify": {
+"stars": 1
+},
+"rassi0429/editorwallpaper": {
+"stars": 1
+},
+"rassi0429/kokoatogglebuttons": {
+"stars": 1
+},
+"rassi0429/meshcolortool": {
+"stars": 9
+},
+"rassi0429/middleclickinspectoropener": {
+"stars": 1
+},
+"rassi0429/skethrough": {
+"stars": 3
+},
+"rassi0429/vrchatuploadsound": {
+"stars": 4
+},
+"realwhyknot/wk-vrcfury-qol": {
+"stars": 3
+},
+"reava/vrc-editor-toolbox": {
+"stars": 5
+},
+"redline-team/musicontrol": {
+"stars": 0
+},
+"redline-team/redinspect": {
+"stars": 0
+},
+"redline-team/rhierarchy": {
+"stars": 0
+},
+"redline-team/rpm": {
+"stars": 7
+},
+"redline-team/rthemer": {
+"stars": 0
+},
+"redsim/flexicurve": {
+"stars": 61
+},
+"redsim/gpuparticlevolumes": {
+"stars": 64
+},
+"redsim/vrclightvolumes": {
+"stars": 688
+},
+"reinas-64892/reinas-liltoonndmfutility": {
+"stars": 2
+},
+"reinas-64892/reinasakiria-s-component-dictionary": {
+"stars": 1
+},
+"reinas-64892/textranscore": {
+"stars": 3
+},
+"reinas-64892/textranstool": {
+"stars": 151,
+"downloads": 262725
+},
+"reinas-64892/ttce-wgpu": {
+"stars": 3
+},
+"reinas-64892/ttt-destructivetextureutilities": {
+"stars": 0
+},
+"reis-mawile/animation-clip-editor": {
+"stars": 0
+},
+"rerigferl/auto-certify-copyright-agreement": {
+"stars": 3
+},
+"rerigferl/enhancedblendshapeeditor": {
+"stars": 1
+},
+"rerigferl/gameobjectcontextmenumanager": {
+"stars": 3
+},
+"rerigferl/modular-avatar-copy-scale-adjuster": {
+"stars": 21
+},
+"rerigferl/ndmf-manual-bake-assets": {
+"stars": 1
+},
+"rimelate/capfitter": {
+"stars": 0
+},
+"rinchan-hoshino/afk-motion-patcher": {
+"stars": 0
+},
+"rinya-mitsuki/animation-property-builder": {
+"stars": 0
+},
+"rinya-mitsuki/animator-make-transition-hotkey": {
+"stars": 0
+},
+"rinya-mitsuki/animator-write-defaults-bulk": {
+"stars": 0
+},
+"rinya-mitsuki/better-animator-transition-copy": {
+"stars": 0
+},
+"rinya-mitsuki/cge-nd": {
+"stars": 0
+},
+"rinya-mitsuki/unity-power-rename": {
+"stars": 0
+},
+"rinya-mitsuki/vrc-contact-counter": {
+"stars": 0
+},
+"rinya-mitsuki/wd-property-completer": {
+"stars": 0
+},
+"rionquosue/rirytools_vpm": {
+"stars": 0
+},
+"rrazgriz/harmony-vpm": {
+"stars": 3
+},
+"rrazgriz/rats": {
+"stars": 156,
+"downloads": 20002
+},
+"rurre/editor-screenshot": {
+"stars": 45
+},
+"rurre/pumkinsavatartools": {
+"stars": 832,
+"downloads": 340333
+},
+"rurre/vrc-sdk-patches": {
+"stars": 6
+},
+"rycia/vpm": {
+"stars": 0
+},
+"rykertm/recalculateblendshapenormals": {
+"stars": 0
+},
+"ryoctrl/avatarrecolor": {
+"stars": 0
+},
+"ryoctrl/mochirimaskeditor": {
+"stars": 0
+},
+"ryoctrl/outfitbonesync": {
+"stars": 0
+},
+"ryoevo9/tools": {
+"stars": 0
+},
+"s0iru/duet-avatar-recorder": {
+"stars": 0
+},
+"s0iru/hierarchyreverser": {
+"stars": 0
+},
+"s0iru/hierarchyxsorter": {
+"stars": 0
+},
+"s0iru/mmd-face-fix": {
+"stars": 0
+},
+"s0iru/pipeline-detacher": {
+"stars": 0
+},
+"s0iru/sth-ndmf-preview": {
+"stars": 0
+},
+"sabas0ba/vrc_sabaprops": {
+"stars": 1
+},
+"sabas0ba/vrc_sabashader": {
+"stars": 0
+},
+"sack-kazu/terrainstandardforvrclightvolumes": {
+"stars": 1
+},
+"sairenix/vpm": {
+"stars": 0
+},
+"samirin33/samivrcblocks-avatar": {
+"stars": 1
+},
+"samirin33/samivrcblocks-avatareditor": {
+"stars": 1
+},
+"sanaehururu1200/ma-suimin_system": {
+"stars": 4
+},
+"saphiblue/fpvshader": {
+"stars": 0
+},
+"saphiblue/quantumshader": {
+"stars": 2
+},
+"saturnianjp/autosavescript-for-unity": {
+"stars": 0
+},
+"saturnianjp/nailsetuptool": {
+"stars": 0
+},
+"saturnianjp/newkiseteneexvpm": {
+"stars": 1
+},
+"sayamame-beans/kisetene-for-ma": {
+"stars": 8
+},
+"sayamame-beans/upload-without-precheck": {
+"stars": 4
+},
+"sebanne1225/afk-manager": {
+"stars": 0
+},
+"sebanne1225/animation-clip-start-delay": {
+"stars": 0
+},
+"sebanne1225/avatar-audio-safety-guard": {
+"stars": 0
+},
+"sebanne1225/blendshape-clip-fixer": {
+"stars": 0
+},
+"sebanne1225/exparam-manager": {
+"stars": 0
+},
+"sebanne1225/flipbook-material-generator": {
+"stars": 0
+},
+"sebanne1225/grip-fit": {
+"stars": 0
+},
+"sebanne1225/passive-filter": {
+"stars": 0
+},
+"sebanne1225/sebanne-skinned-mesh-mirror": {
+"stars": 0
+},
+"semmiedev/friend-pov": {
+"stars": 0
+},
+"semmiedev/friend-pov-hud": {
+"stars": 0
+},
+"sgzincanya/zincat": {
+"stars": 0
+},
+"shiboneko/vrc-packages": {
+"stars": 0
+},
+"sigmal00/uzumoreshadervpm": {
+"stars": 80,
+"downloads": 34812
+},
+"sillynickdev/sable-toolbox": {
+"stars": 0
+},
+"sinkunvv/blendmaestro": {
+"stars": 1
+},
+"sizimityper/blinking-led-shader": {
+"stars": 0
+},
+"sizimityper/carwindow-shader": {
+"stars": 1
+},
+"sizimityper/fake-interior-shader": {
+"stars": 0
+},
+"sizimityper/headlight-shader": {
+"stars": 0
+},
+"sizimityper/mesh-deformer": {
+"stars": 4
+},
+"sizimityper/reflector-shader": {
+"stars": 0
+},
+"sleetcat123/applyprefabwindow": {
+"stars": 1
+},
+"sleetcat123/bookmarkandhistory": {
+"stars": 0
+},
+"sleetcat123/mizoresunitypackageexporter": {
+"stars": 22
+},
+"snow1226/imitateddescriptor": {
+"stars": 0
+},
+"snow1226/imitatedphysics": {
+"stars": 2
+},
+"snow1226/physicsconverter": {
+"stars": 10
+},
+"soloflighter1010/hoard-asset-manager": {
+"stars": 10
+},
+"sonic853/texture2string": {
+"stars": 0
+},
+"sonic853/totpgenerator-editor": {
+"stars": 0
+},
+"sonic853/udoncalendar": {
+"stars": 1
+},
+"sonic853/udoncnlunar": {
+"stars": 2
+},
+"sonic853/udoneventcalendar": {
+"stars": 0
+},
+"sonic853/udonheadtags": {
+"stars": 0
+},
+"sonic853/udonkeypad": {
+"stars": 3
+},
+"sonic853/udonnewspaper": {
+"stars": 1
+},
+"sonic853/udonsendfunction": {
+"stars": 0
+},
+"sonic853/udontotp": {
+"stars": 6
+},
+"sonic853/udontranslatemanager": {
+"stars": 0
+},
+"sonic853/udonweather": {
+"stars": 1
+},
+"sonic853/vizvidlocker": {
+"stars": 0
+},
+"sonic853/vpm-repos": {
+"stars": 0
+},
+"sophiebluevr/armaturecleanup": {
+"stars": 4
+},
+"sophiebluevr/armaturereset": {
+"stars": 1
+},
+"sophiebluevr/avatardresser": {
+"stars": 18
+},
+"sophiebluevr/extrafootcolliders": {
+"stars": 2
+},
+"sorainu-studio/vpm": {
+"stars": 0
+},
+"sou2000sw/unity-basic-autosave": {
+"stars": 0
+},
+"soumt-r/avatar-venv-system-vpm": {
+"stars": 0
+},
+"soumt-r/material-copier-vpm": {
+"stars": 0
+},
+"soumt-r/mesh-bone-selector-vpm": {
+"stars": 0
+},
+"soumt-r/texture-color-tool-vpm": {
+"stars": 0
+},
+"soumt-r/toggle-animation-generator-vpm": {
+"stars": 0
+},
+"spokeek/animation-mega-pack": {
+"stars": 1
+},
+"spokeek/gogoloco-modular-avatar": {
+"stars": 2
+},
+"suzufactory/vpm-repos": {
+"stars": 0
+},
+"suzuryg/face-emo": {
+"stars": 120,
+"downloads": 1756786
+},
+"syebun/fbxpatchmanager": {
+"stars": 0
+},
+"syebun/ftanimationeditor": {
+"stars": 0
+},
+"sylantroh/gmmenu": {
+"stars": 11
+},
+"szyey/jeni-tools-vpm": {
+"stars": 0
+},
+"t2penbix99wcoxkv3a4g/vpm.faceemommdautodisabler": {
+"stars": 0
+},
+"t2penbix99wcoxkv3a4g/vpm.localization": {
+"stars": 0
+},
+"t2penbix99wcoxkv3a4g/vpm.modularavatarextensions": {
+"stars": 0
+},
+"t2penbix99wcoxkv3a4g/vpm.simpleaoblocker": {
+"stars": 0
+},
+"t2penbix99wcoxkv3a4g/vpm.simpleblobshadow": {
+"stars": 0
+},
+"t2penbix99wcoxkv3a4g/vpm.simplenightvision": {
+"stars": 0
+},
+"t2penbix99wcoxkv3a4g/vpm.uitoolkitpatches": {
+"stars": 0
+},
+"t2penbix99wcoxkv3a4g/vpm.utils": {
+"stars": 0
+},
+"t2penbix99wcoxkv3a4g/vpm.vrcavatardescriptorforcemultiediting": {
+"stars": 0
+},
+"t2penbix99wcoxkv3a4g/vpm.vrcfurydisabler": {
+"stars": 0
+},
+"t2penbix99wcoxkv3a4g/vpm.ykytoolkit": {
+"stars": 0
+},
+"taremin/copycomponentsbyregex": {
+"stars": 193
+},
+"tatamo/vrchat-avatar-bone-immobilizer": {
+"stars": 1
+},
+"teetee-ropan/teetools-vpm": {
+"stars": 0
+},
+"tenteeeee/vrchat-avatar-hud-clock": {
+"stars": 0
+},
+"tenteeeee/vrchat-avatar-sangetsu": {
+"stars": 0
+},
+"tenteeeee/vrchat-avatar-wind-sim": {
+"stars": 1
+},
+"thecocoa101/cocoastoolbox": {
+"stars": 0
+},
+"thedoctorttv/thetimevortex-vpm": {
+"stars": 0
+},
+"thesilver0913/ulexite-store": {
+"stars": 0
+},
+"thryrallo/vrc-avatar-performance-tools": {
+"stars": 426,
+"downloads": 377458
+},
+"timingplanet/tp-mcp": {
+"stars": 0
+},
+"timiz0r/ezfxlayer": {
+"stars": 2
+},
+"timiz0r/ezutils": {
+"stars": 1
+},
+"tmiosg-commits/avatar-refinery": {
+"stars": 0
+},
+"tmyt/avatar-motion-changer": {
+"stars": 1
+},
+"toffelskater/fur-grooming-tool": {
+"stars": 0
+},
+"toffelskater/vrc-texture-painter": {
+"stars": 0
+},
+"toffelskater/vrcfuryautotools": {
+"stars": 0
+},
+"toh-csecb/easy-object-switch": {
+"stars": 1
+},
+"tokage-works/unity-cable-generator": {
+"stars": 0
+},
+"tp-jp/collider-generator": {
+"stars": 1
+},
+"tp-jp/light-probe-generator": {
+"stars": 3
+},
+"tp-jp/material-builder": {
+"stars": 0
+},
+"tp-jp/object-painter": {
+"stars": 1
+},
+"tp-jp/sceneflow": {
+"stars": 0
+},
+"tp-jp/sceneresolver": {
+"stars": 0
+},
+"tr1turbo/blendshare": {
+"stars": 107,
+"downloads": 32015
+},
+"tr1turbo/faceblendshapefix": {
+"stars": 33,
+"downloads": 4085
+},
+"tsiyukino/yukicore": {
+"stars": 0
+},
+"tsiyukino/yukicoreanimation": {
+"stars": 0
+},
+"tsiyukino/yukicoremenus": {
+"stars": 0
+},
+"tsiyukino/yukicoretexture": {
+"stars": 0
+},
+"tsiyukino/yukifollow": {
+"stars": 0
+},
+"tsiyukino/yukimaterial": {
+"stars": 0
+},
+"tsiyukino/yukimenu": {
+"stars": 0
+},
+"tsiyukino/yukinontoon": {
+"stars": 0
+},
+"tsiyukino/yukiwardrobe": {
+"stars": 0
+},
+"tsukina-7mochi/glitch-shader": {
+"stars": 8
+},
+"tsukumodo/omamori": {
+"stars": 0
+},
+"tumayouzyo/fxfacialassistant": {
+"stars": 0
+},
+"tumayouzyo/fxitemassistant": {
+"stars": 0
+},
+"tumayouzyo/ty_editortools": {
+"stars": 0
+},
+"udonlab/posterui": {
+"stars": 2
+},
+"udonlab/udonarrayplus": {
+"stars": 1
+},
+"udonlab/udondebugger": {
+"stars": 0
+},
+"udonlab/udonurlloader": {
+"stars": 2
+},
+"unlibra/mururu-blink-lipsync": {
+"stars": 1
+},
+"urektme/autosave": {
+"stars": 0
+},
+"urektme/hairlinker": {
+"stars": 0
+},
+"urektme/outfitlinker": {
+"stars": 0
+},
+"urektme/rainy-s-toolbox": {
+"stars": 0
+},
+"vavassor/ospminimalshaders": {
+"stars": 0
+},
+"vcamapp/vcam-avatar-exporter": {
+"stars": 0
+},
+"virtualaviationjapan/saccflight-deploy-ci": {
+"stars": 0
+},
+"virtualaviationjapan/udonradiocommunications-redux": {
+"stars": 5
+},
+"vixencreations/vixentoolbox": {
+"stars": 3
+},
+"vr-vlog/vr-vlog-avatar-exporter": {
+"stars": 4
+},
+"vr-voyage/vrchat-3d-model-loader": {
+"stars": 0
+},
+"vr-voyage/vrchat-3d-model-loader-tablet": {
+"stars": 4
+},
+"vr-voyage/vrchat-glb-loader-shaders": {
+"stars": 0
+},
+"vr-voyage/vrchat-glb-loader-utils": {
+"stars": 0
+},
+"vrc-staples/avatarsettingsmanager-lite": {
+"stars": 3
+},
+"vrc-staples/vrcunitydevtools": {
+"stars": 1
+},
+"vrcfury/vrcfury": {
+"downloads": 12381,
+"stars": 469
+},
+"vrchat-community/easyquestswitch": {
+"stars": 146
+},
+"vrclearn/animationdecorator": {
+"stars": 0
+},
+"vrclearn/editoricons": {
+"stars": 0
+},
+"vrclearn/filamented": {
+"stars": 1
+},
+"vrclearn/gesture-manager-pro": {
+"stars": 2
+},
+"vrclearn/hierarchydecorator": {
+"stars": 4
+},
+"vrclearn/inspectordecorator": {
+"stars": 0
+},
+"vrclearn/mcp-for-unity-launcher": {
+"stars": 0
+},
+"vrclearn/projectdecorator": {
+"stars": 0
+},
+"vrclearn/unitydecorator": {
+"stars": 0
+},
+"vrclearn/vrcicons": {
+"stars": 0
+},
+"vrctxl/accesstxl": {
+"stars": 2
+},
+"vrctxl/imagetxl": {
+"stars": 1
+},
+"vrctxl/misctxl": {
+"stars": 2
+},
+"vrctxl/playeraudiotxl": {
+"stars": 5
+},
+"vrctxl/portaltxl": {
+"stars": 0
+},
+"vrctxl/videotxl": {
+"stars": 151
+},
+"vrlabs/avatars-3.0-manager": {
+"stars": 291,
+"downloads": 1792158
+},
+"vrlabs/camera-system": {
+"stars": 7
+},
+"vrlabs/collision-detection": {
+"stars": 5
+},
+"vrlabs/contact-tracker": {
+"stars": 69,
+"downloads": 7686
+},
+"vrlabs/controllercleaner": {
+"stars": 1
+},
+"vrlabs/custom-object-sync": {
+"stars": 39,
+"downloads": 4900
+},
+"vrlabs/damping-constraints": {
+"stars": 5
+},
+"vrlabs/dynamic-bones-stub": {
+"stars": 28
+},
+"vrlabs/final-ik-stub": {
+"stars": 117
+},
+"vrlabs/follower": {
+"stars": 51
+},
+"vrlabs/instancer": {
+"stars": 2
+},
+"vrlabs/isrendering-detection": {
+"stars": 11
+},
+"vrlabs/local-mirror-detection": {
+"stars": 19
+},
+"vrlabs/marker": {
+"stars": 98,
+"downloads": 30354
+},
+"vrlabs/mirror-clone-toggle": {
+"stars": 1
+},
+"vrlabs/offset-constraint": {
+"stars": 8
+},
+"vrlabs/particle-bufferer": {
+"stars": 5
+},
+"vrlabs/raycast-prefab": {
+"stars": 17
+},
+"vrlabs/rigidbody-launcher": {
+"stars": 17
+},
+"vrlabs/rigidbody-throw": {
+"stars": 18
+},
+"vrlabs/selective-animation": {
+"stars": 9
+},
+"vrlabs/spring-constraint": {
+"stars": 3
+},
+"vrlabs/weapon-slash": {
+"stars": 25
+},
+"vrlabs/world-constraint": {
+"stars": 67,
+"downloads": 33783
+},
+"vrlabs/world-physics": {
+"stars": 13
+},
+"vrsuya/vrsuya-core": {
+"stars": 0
+},
+"vrsuya/vrsuya-installer": {
+"stars": 3
+},
+"vrsuya/vrsuya-utility": {
+"stars": 4
+},
+"wagunasu812/materialduplicator": {
+"stars": 0
+},
+"weasel-club/oneclickinventory": {
+"stars": 16
+},
+"whiteflare/avatartools": {
+"stars": 0
+},
+"whiteflare/unlit_wf_shadersuite": {
+"stars": 308,
+"downloads": 1052549
+},
+"wholesomevr/sps-configurator": {
+"stars": 44
+},
+"wrchat/woodon": {
+"stars": 12
+},
+"wwr-alliance/uv-exporter": {
+"stars": 0
+},
+"xnanochip/vrc-avatar-limb-scaling": {
+"stars": 7
+},
+"xxashkaxx/inklink": {
+"stars": 1
+},
+"yagihata/radialinventorysystem": {
+"stars": 5
+},
+"yaito3014/shiori": {
+"stars": 0
+},
+"yaito3014/shiori-vrchat": {
+"stars": 0
+},
+"yakigura/qvinfox": {
+"stars": 0
+},
+"yakigura/qvpalette": {
+"stars": 1
+},
+"yan-k/avatartoolbox": {
+"stars": 155,
+"downloads": 9683
+},
+"yato96fox/unityexpansion-release": {
+"stars": 0
+},
+"yergoddamnright/ygdr-animator-editor": {
+"stars": 10
+},
+"yergoddamnright/ygdr-mdviewer": {
+"stars": 1
+},
+"yeusepe/yucp-components": {
+"stars": 1
+},
+"yeusepe/yucp-dev-tools": {
+"stars": 1
+},
+"yoridrill/yoridori-modifiers": {
+"stars": 0
+},
+"you5248/dhk-shaders": {
+"stars": 0
+},
+"yozorakurage/daerd": {
+"stars": 2
+},
+"yozorakurage/tabstep": {
+"stars": 0
+},
+"yozorakurage/xestrel": {
+"stars": 0
+},
+"yozorakurage/yolupainter-unitybridge": {
+"stars": 1
+},
+"yozorakurage/yozolab-utils": {
+"stars": 0
+},
+"yueby/avatar-toolbox": {
+"stars": 0
+},
+"yueby/editor-core": {
+"stars": 0
+},
+"yueby/editor-extender": {
+"stars": 0
+},
+"yueby/mirror-tool": {
+"stars": 0
+},
+"yueby/package-importer": {
+"stars": 0
+},
+"yueby/quickaction": {
+"stars": 20
+},
+"yueby/splayerlyrics": {
+"stars": 0
+},
+"yueby/syncdarkmode": {
+"stars": 0
+},
+"yueby/unusedassetcleaner": {
+"stars": 0
+},
+"yuki-2525/uniasset-unityeditorassetbrowser-": {
+"stars": 2
+},
+"yukkuri-aoba/iroca": {
+"stars": 1
+},
+"yunhyuk-jeong/vpm-hierarchy-plus-rebone": {
+"stars": 0
+},
+"yunhyuk-jeong/vpm-ma-blendshape-sync-auto-setup": {
+"stars": 0
+},
+"yunhyuk-jeong/vpm-plane-fit-to-camera": {
+"stars": 0
+},
+"yunhyuk-jeong/vpm-prefab-material-remapper": {
+"stars": 0
+},
+"yunhyuk-jeong/vpm-texture-vault": {
+"stars": 0
+},
+"yunhyuk-jeong/vpm-uv-mask-tool": {
+"stars": 0
+},
+"z3y/glim": {
+"stars": 284
+},
+"zenithval/zeni-avatar-ndmf": {
+"stars": 0
+},
+"zgraptr/emoview": {
+"stars": 0
+},
+"zhuozhi233/liltoon-distance-visibility": {
+"stars": 0
+},
+"zwihanderai/unityeditmodesceneautosave": {
+"stars": 0
+},
+"zwihanderai/unityplaymodesceneautobackup": {
+"stars": 0
+},
+"zzubi-works/minecraft-vrc-avatar": {
+"stars": 0
+}
+}

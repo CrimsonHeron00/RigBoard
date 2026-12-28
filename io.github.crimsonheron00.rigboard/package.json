@@ -1,7 +1,7 @@
 {
   "name": "io.github.crimsonheron00.rigboard",
   "displayName": "リグボード（VRChat アバター用）",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "unity": "2022.3",
   "description": "アバターの揺れ物・見た目・体型・骨・モーション・表情・衣装・メニュー・軽さを、全身の絵とノードで見ながら調整するエディタ拡張。",
   "license": "MIT OR Ruby",

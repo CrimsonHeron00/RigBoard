@@ -1,0 +1,412 @@
+{
+ "updated": "2026-12-28",
+ "tools": [
+  {
+   "id": "jp.lilxyzw.liltoon",
+   "title": "lilToon",
+   "kind": "シェーダー",
+   "note": "アバターでよく使われるトゥーン調の見た目",
+   "author": "",
+   "version": "2.4.1",
+   "listing": "https://lilxyzw.github.io/vpm-repos/vpm.json",
+   "link": "https://github.com/lilxyzw/lilToon",
+   "downloads": 3583526,
+   "stars": 1652,
+   "parts": []
+  },
+  {
+   "id": "nadena.dev.modular-avatar",
+   "title": "Modular Avatar",
+   "kind": "組み立て",
+   "note": "服やギミックを、元を壊さずにアバターへ組み込む",
+   "author": "bd_",
+   "version": "1.20.2",
+   "listing": "https://vpm.nadena.dev/vpm.json",
+   "link": "https://github.com/bdunderscore/modular-avatar",
+   "downloads": 2629039,
+   "stars": 854,
+   "parts": []
+  },
+  {
+   "id": "vrchat.blackstartx.gesture-manager",
+   "title": "Gesture Manager",
+   "kind": "ためす",
+   "note": "再生モードで、手の形とメニューを試す",
+   "author": "BlackStartx",
+   "version": "3.9.9",
+   "listing": "",
+   "link": "https://github.com/BlackStartx/VRC-Gesture-Manager",
+   "downloads": 2509374,
+   "stars": 422,
+   "parts": []
+  },
+  {
+   "id": "dev.vrlabs.av3manager",
+   "title": "Avatars 3.0 Manager",
+   "kind": "組み立て",
+   "note": "アニメーターやパラメーターの結合・整理を助ける",
+   "author": "VRLabs",
+   "version": "2.2.0",
+   "listing": "https://api.vrlabs.dev/listings/category/Essentials",
+   "link": "https://github.com/VRLabs/Avatars-3.0-Manager",
+   "downloads": 1792158,
+   "stars": 291,
+   "parts": []
+  },
+  {
+   "id": "jp.suzuryg.face-emo",
+   "title": "FaceEmo",
+   "kind": "表情",
+   "note": "手の形とメニューで変わる表情を作る",
+   "author": "suzuryg",
+   "version": "1.7.0",
+   "listing": "https://suzuryg.github.io/vpm-repos/vpm.json",
+   "link": "https://github.com/suzuryg/face-emo",
+   "downloads": 1756786,
+   "stars": 120,
+   "parts": []
+  },
+  {
+   "id": "com.anatawa12.avatar-optimizer",
+   "title": "AAO: Avatar Optimizer",
+   "kind": "軽くする",
+   "note": "アップロードのときに、使っていない物を外して軽くする",
+   "author": "anatawa12",
+   "version": "1.9.26",
+   "listing": "https://vpm.anatawa12.com/vpm.json",
+   "link": "https://github.com/anatawa12/AvatarOptimizer",
+   "downloads": 1302170,
+   "stars": 392,
+   "parts": [
+    {
+     "type": "Anatawa12.AvatarOptimizer.TraceAndOptimize",
+     "title": "自動で軽くする",
+     "root": true
+    }
+   ]
+  },
+  {
+   "id": "lyuma.av3emulator",
+   "title": "Av3Emulator",
+   "kind": "ためす",
+   "note": "再生モードで、アバターの動きを試す",
+   "author": "Lyuma et al.",
+   "version": "3.5.2",
+   "listing": "",
+   "link": "https://github.com/lyuma/Av3Emulator",
+   "downloads": 1211050,
+   "stars": 585,
+   "parts": []
+  },
+  {
+   "id": "com.github.kurotu.vrc-quest-tools",
+   "title": "VRCQuestTools",
+   "kind": "スマホ・Quest",
+   "note": "Android（Quest）用に、マテリアルなどを変換する",
+   "author": "kurotu",
+   "version": "3.0.6",
+   "listing": "https://kurotu.github.io/vpm-repos/vpm.json",
+   "link": "https://github.com/kurotu/VRCQuestTools",
+   "downloads": 1073409,
+   "stars": 389,
+   "parts": [
+    {
+     "type": "KRT.VRCQuestTools.Components.AvatarConverterSettings",
+     "title": "Android 用に変換する設定",
+     "root": true
+    }
+   ]
+  },
+  {
+   "id": "jp.whiteflare.unlitwf",
+   "title": "UnlitWF Shader",
+   "kind": "シェーダー",
+   "note": "軽さと見た目を両立したシェーダー集",
+   "author": "",
+   "version": "2.15.0",
+   "listing": "https://whiteflare.github.io/vpm-repos/vpm.json",
+   "link": "https://github.com/whiteflare/Unlit_WF_ShaderSuite",
+   "downloads": 1052549,
+   "stars": 308,
+   "parts": []
+  },
+  {
+   "id": "d4rkpl4y3r.d4rkavataroptimizer",
+   "title": "d4rkAvatarOptimizer",
+   "kind": "軽くする",
+   "note": "メッシュやマテリアルをまとめて軽くする",
+   "author": "d4rkpl4y3r",
+   "version": "4.7.6",
+   "listing": "https://d4rkc0d3r.github.io/vpm-repos/main.json",
+   "link": "https://github.com/d4rkc0d3r/d4rkAvatarOptimizer",
+   "downloads": 934093,
+   "stars": 626,
+   "parts": [
+    {
+     "type": "d4rkAvatarOptimizer",
+     "title": "自動で軽くする",
+     "root": true
+    }
+   ]
+  },
+  {
+   "id": "net.narazaka.vrchat.avatar-menu-creater-for-ma",
+   "title": "AvatarMenuCreatorForMA",
+   "kind": "メニュー",
+   "note": "服や小物を入切するメニューを作る",
+   "author": "Narazaka",
+   "version": "1.39.0",
+   "listing": "https://vpm.narazaka.net/index.json",
+   "link": "https://github.com/Narazaka/AvatarMenuCreaterForMA",
+   "downloads": 750779,
+   "stars": 61,
+   "parts": [
+    {
+     "type": "net.narazaka.avatarmenucreator.components.AvatarToggleMenuCreator",
+     "title": "入切のメニュー"
+    },
+    {
+     "type": "net.narazaka.avatarmenucreator.components.AvatarChooseMenuCreator",
+     "title": "選ぶメニュー"
+    },
+    {
+     "type": "net.narazaka.avatarmenucreator.components.AvatarRadialMenuCreator",
+     "title": "つまみのメニュー"
+    }
+   ]
+  },
+  {
+   "id": "adjerry91.vrcft.templates",
+   "title": "VRCFT - Jerry's Templates",
+   "kind": "表情",
+   "note": "顔の動きを読み取って表情に反映する（対応する機器と顔が必要）",
+   "author": "Adjerry91",
+   "version": "8.0.5",
+   "listing": "https://Adjerry91.github.io/VRCFaceTracking-Templates/index.json",
+   "link": "https://github.com/Adjerry91/VRCFaceTracking-Templates",
+   "downloads": 589501,
+   "stars": 307,
+   "parts": []
+  },
+  {
+   "id": "jp.lilxyzw.avatar-utils",
+   "title": "lilAvatarUtils",
+   "kind": "調べる",
+   "note": "使っているテクスチャやマテリアルを一覧で調べる",
+   "author": "",
+   "version": "2.1.2",
+   "listing": "https://lilxyzw.github.io/vpm-repos/vpm.json",
+   "link": "https://github.com/lilxyzw/lilAvatarUtils",
+   "downloads": 475356,
+   "stars": 144,
+   "parts": []
+  },
+  {
+   "id": "dev.limitex.avatar-compressor",
+   "title": "Avatar Compressor",
+   "kind": "軽くする",
+   "note": "テクスチャを、見た目に合わせて小さくする",
+   "author": "Limitex",
+   "version": "0.9.0",
+   "listing": "https://vpm.limitex.dev/index.json",
+   "link": "https://github.com/Limitex/avatar-compressor",
+   "downloads": 420797,
+   "stars": 198,
+   "parts": [
+    {
+     "type": "dev.limitex.avatar.compressor.TextureCompressor",
+     "title": "テクスチャを小さくする",
+     "root": true
+    }
+   ]
+  },
+  {
+   "id": "de.thryrallo.vrc.avatar-performance-tools",
+   "title": "Thry's Avatar Performance Tools",
+   "kind": "調べる",
+   "note": "テクスチャの容量や重さを調べる",
+   "author": "Thryrallo",
+   "version": "1.3.7",
+   "listing": "https://vpm.thry.dev/index.json",
+   "link": "https://github.com/Thryrallo/VRC-Avatar-Performance-Tools",
+   "downloads": 377458,
+   "stars": 426,
+   "parts": []
+  },
+  {
+   "id": "io.github.rurre.pumkinsavatartools",
+   "title": "Pumkins Avatar Tools",
+   "kind": "編集",
+   "note": "部品のコピーなど、アバターの下ごしらえを助ける",
+   "author": "Pumkin",
+   "version": "1.4.7",
+   "listing": "https://rurre.github.io/vpm/index.json",
+   "link": "https://github.com/rurre/PumkinsAvatarTools",
+   "downloads": 340333,
+   "stars": 832,
+   "parts": []
+  },
+  {
+   "id": "net.narazaka.vrchat.floor-adjuster",
+   "title": "Floor Adjuster",
+   "kind": "体型",
+   "note": "床から浮く・沈む高さを直す",
+   "author": "Narazaka",
+   "version": "1.1.2",
+   "listing": "https://vpm.narazaka.net/index.json",
+   "link": "https://github.com/Narazaka/FloorAdjuster",
+   "downloads": 267349,
+   "stars": 57,
+   "parts": []
+  },
+  {
+   "id": "net.rs64.tex-trans-tool",
+   "title": "TexTransTool",
+   "kind": "見た目",
+   "note": "テクスチャの合成・デカール・アトラス化を、元を壊さずに行う",
+   "author": "ReinaSakiria",
+   "version": "1.0.2",
+   "listing": "https://vpm.rs64.net/vpm.json",
+   "link": "https://github.com/ReinaS-64892/TexTransTool",
+   "downloads": 262725,
+   "stars": 151,
+   "parts": [
+    {
+     "type": "net.rs64.TexTransTool.TextureAtlas.AtlasTexture",
+     "title": "テクスチャをまとめる"
+    }
+   ]
+  },
+  {
+   "id": "com.mochie.shaders",
+   "title": "Mochie's Unity Shaders",
+   "kind": "シェーダー",
+   "note": "水・ガラス・画面効果などのシェーダー集",
+   "author": "Mochie",
+   "version": "2.0.3",
+   "listing": "https://mochiescode.github.io/Mochies-Unity-Shaders/index.json",
+   "link": "https://github.com/MochiesCode/Mochies-Unity-Shaders",
+   "downloads": 237868,
+   "stars": 573,
+   "parts": []
+  },
+  {
+   "id": "io.github.azukimochi.light-limit-changer",
+   "title": "LightLimitChanger",
+   "kind": "見た目",
+   "note": "明るさをメニューから変えられるようにする",
+   "author": "Azukimochi",
+   "version": "1.14.4",
+   "listing": "https://azukimochi.github.io/vpm-repos/index.json",
+   "link": "https://github.com/Azukimochi/LightLimitChangerForMA",
+   "downloads": 219724,
+   "stars": 45,
+   "parts": []
+  },
+  {
+   "id": "com.hhotatea.avatar-pose-library",
+   "title": "AvatarPoseLibrary",
+   "kind": "モーション",
+   "note": "ポーズを、メニューからまとめて使えるようにする（使用状況を作者へ送る機能があり、送る範囲は最初に選べる）",
+   "author": "HhotateA",
+   "version": "1.2.44",
+   "listing": "https://Hhotatea.github.io/AvatarPoseLibrary/index.json",
+   "link": "https://github.com/HhotateA/AvatarPoseLibrary",
+   "downloads": 215514,
+   "stars": 39,
+   "parts": []
+  },
+  {
+   "id": "jp.lilxyzw.lilycalinventory",
+   "title": "lilycalInventory",
+   "kind": "メニュー",
+   "note": "服や小物の入切・着せ替えのメニューを作る",
+   "author": "",
+   "version": "1.5.2",
+   "listing": "https://lilxyzw.github.io/vpm-repos/vpm.json",
+   "link": "https://github.com/lilxyzw/lilycalInventory",
+   "downloads": 174133,
+   "stars": 86,
+   "parts": [
+    {
+     "type": "jp.lilxyzw.lilycalinventory.runtime.ItemToggler",
+     "title": "入切のメニュー"
+    },
+    {
+     "type": "jp.lilxyzw.lilycalinventory.runtime.CostumeChanger",
+     "title": "着せ替えのメニュー"
+    }
+   ]
+  },
+  {
+   "id": "com.ramtype0.meshia.mesh-simplification",
+   "title": "Meshia Mesh Simplification",
+   "kind": "軽くする",
+   "note": "メッシュの細かさを減らして軽くする",
+   "author": "Ram.Type-0",
+   "version": "3.3.1",
+   "listing": "https://ramtype0.github.io/VpmRepository/index.json",
+   "link": "https://github.com/RamType0/Meshia.MeshSimplification",
+   "downloads": 101575,
+   "stars": 186,
+   "parts": [
+    {
+     "type": "Meshia.MeshSimplification.Ndmf.MeshiaCascadingAvatarMeshSimplifier",
+     "title": "アバター全体の細かさを減らす"
+    }
+   ]
+  },
+  {
+   "id": "jp.lilxyzw.ndmfmeshsimplifier",
+   "title": "lilNDMFMeshSimplifier",
+   "kind": "軽くする",
+   "note": "メッシュの細かさを減らして軽くする（メッシュに付ける）",
+   "author": "",
+   "version": "0.3.0",
+   "listing": "https://lilxyzw.github.io/vpm-repos/vpm.json",
+   "link": "https://github.com/lilxyzw/lilNDMFMeshSimplifier",
+   "downloads": 97026,
+   "stars": 54,
+   "parts": []
+  },
+  {
+   "id": "enitimeago.non-destructive-mmd",
+   "title": "Make It MMD",
+   "kind": "表情",
+   "note": "MMD のダンスワールドで表情が動くようにする",
+   "author": "eni",
+   "version": "1.2.1",
+   "listing": "https://enitimeago.github.io/vpm-repos/index.json",
+   "link": "https://github.com/enitimeago/make-it-mmd",
+   "downloads": 76375,
+   "stars": 54,
+   "parts": []
+  },
+  {
+   "id": "jp.sigmal00.uzumore-shader",
+   "title": "UzumoreShader",
+   "kind": "シェーダー",
+   "note": "服の埋もれを目立たなくする lilToon の派生",
+   "author": "sigmal00",
+   "version": "1.1.1",
+   "listing": "https://sigmal00.github.io/UzumoreShaderVPM/index.json",
+   "link": "https://github.com/sigmal00/UzumoreShaderVPM",
+   "downloads": 34812,
+   "stars": 80,
+   "parts": []
+  },
+  {
+   "id": "com.vrcfury.vrcfury",
+   "title": "VRCFury",
+   "kind": "組み立て",
+   "note": "服・入切・ギミックを、元を壊さずに組み込む",
+   "author": "VRCFury",
+   "version": "1.1564.0",
+   "listing": "https://vcc.vrcfury.com",
+   "link": "https://github.com/VRCFury/VRCFury",
+   "downloads": 12381,
+   "stars": 469,
+   "parts": []
+  }
+ ]
+}

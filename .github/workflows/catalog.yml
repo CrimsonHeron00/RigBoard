@@ -1,0 +1,43 @@
+# 週に 1 回（と「Run workflow」を押したとき）、対応の候補とおすすめの一覧を新しくする。
+# おすすめに載るのは catalog/allow.json の物だけ。上位の新しい候補は、Issue で知らせる。
+name: 対応の候補
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 18 * * 0"
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: catalog
+
+jobs:
+  update:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: 候補を集めて数える
+        run: |
+          top() { grep -E '^\|  \|' catalog/candidates.md | head -20 | cut -d'|' -f3,6 | sed 's/^ */- /; s/ *| */ … /; s/ *$//' | sort; }
+          top > before.txt || true
+          python3 tools/catalog.py update
+          top > after.txt
+          comm -13 before.txt after.txt > new.txt
+          rm before.txt after.txt
+      - name: 変わっていれば送る
+        run: |
+          git add catalog io.github.*/Editor/RigBoardCatalog.json
+          git diff --cached --quiet && exit 0
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m '対応の候補を新しくする'
+          git push
+      - name: 新しく上位に入った候補を知らせる
+        run: |
+          [ -s new.txt ] || exit 0
+          { echo '上位 20 に、まだ対応していないツールが入りました。規約と中身を確かめて、載せるなら `catalog/allow.json` に足してください。'; echo; cat new.txt; } > body.md
+          gh issue create --title '対応の候補が増えました' --body-file body.md

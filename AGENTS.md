@@ -46,6 +46,8 @@
 | `RigBoardWindow.cs` | 窓の本体。`Node`・`Block`・`Wire` の定義、`Rebuild()`、配置、マウス操作、描画 |
 | `RigBoardWindow.Panel.cs` | 右の欄の振り分け（`DrawPanelBody`） |
 | `RigBoardTool.cs`・`RigBoardWindow.Tool.cs` | **汎用のツールのノード**。自動の検出、部品の付け外し、パラメータのブロック |
+| `RigBoardDesk.cs`・`RigBoardWindow.Desk.cs` | **ツールの受付**。入っているツールを自動で探す。ALCOM / VCC の一覧は読むだけで、入れるのは ALCOM に任せる（`Packages` と ALCOM の設定には書き込まない） |
+| `RigBoardCatalog.cs`・`RigBoardCatalog.json` | **人気のツールの一覧**と、プレハブのないツールの部品を付ける処理。JSON は `tools/catalog.py update` が `catalog/allow.json` から作るので、手で直さない。週に 1 回、Actions（`catalog.yml`）が新しくする。載せるツールを足すときは、作者本人の一覧の URL・規約・外へ送る物の有無を確かめ、実物を入れて部品を付けてから `allow.json` に足す |
 | `RigBoardFields.cs` | 部品の項目を集め、名前と値を短い文字にする |
 | `RigBoardCode.cs`・`RigBoardWindow.Code.cs` | 部品の値をコードに展開し、書き戻す。**無料版には入れない**ので、ほかのファイルからは `RigBoardWindow.cs` の `partial void` だけを通して呼ぶ（`tools/listing.py booth` が無料版を作る） |
 | `RigBoardGadget.cs`・`RigBoardWindow.Gadget.cs` | **設定の部品を 1 つ持つツールの専用ノード**（WithPhone・ふにゃ指） |
@@ -68,7 +70,7 @@
 
 1. **コードを足さずに済まないか。** MA・VRCFury・独自の部品を持つツールは、アバターに付いていれば汎用のノードに自動で出る。部品の付け外し、数値の入力、コードの展開もできる。これで足りるなら、何も書かない。
 2. 専用のノードを作るのは、次のどれかが要るとき。
-   - まだアバターに付いていないツールを、ノードから付けたい
+   - 付けるときに、プレハブを置くだけでは足りない処理が要る（置くだけなら「ツールの受付」でできる）
    - 欄の名前を分かりやすい日本語にしたい、範囲や選択肢を付けたい
    - 値を変えた後に、ツールの側の仕上げの処理を呼ぶ必要がある
 

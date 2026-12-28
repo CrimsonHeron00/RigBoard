@@ -73,6 +73,7 @@ namespace RigBoard
             else if (node.Id == "wear") DrawWearPanel(id);
             else if (node.Id == "menu") DrawMenuPanel(id);
             else if (node.Id == "play") DrawPlayPanel();
+            else if (node.Id == DeskId) DrawDeskPanel(id);
             else if (IsGimmickNode(node)) DrawGimmickPanel(node.Id);
             else if (IsToolNode(node)) DrawToolPanel(node.Id, id);
             else if (node.Id == "perf") DrawPerfPanel(id);

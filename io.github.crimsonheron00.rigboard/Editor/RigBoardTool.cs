@@ -40,7 +40,7 @@ namespace RigBoard
         public static string KindName(Component c)
         {
             var name = c.GetType().Name;
-            return KindNames.TryGetValue(name, out var label) ? label : ObjectNames.NicifyVariableName(Regex.Replace(name, "^(ModularAvatar|VRC)(?=[A-Z])", ""));
+            return KindNames.TryGetValue(name, out var label) ? label : RigBoardCatalog.TitleOf(c.GetType()) ?? ObjectNames.NicifyVariableName(Regex.Replace(name, "^(ModularAvatar|VRC)(?=[A-Z])", ""));
         }
 
         /// <summary>外して控えの中にある部品ではないか</summary>
