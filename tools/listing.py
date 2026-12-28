@@ -88,9 +88,9 @@ def free_text(name, text):
         swap(text[begin:stop], "")
 
     if name == "package.json":
-        swap("リグボード（VRChat アバター用）", "リグボード 無料版（VRChat アバター用）")
+        swap("RigBoard(リグボード)", "RigBoard(リグボード) 無料版")
     else:
-        swap("# リグボード（VRChat アバター用）\n", "# リグボード 無料版（VRChat アバター用）\n\n**無料版です。** ノードの中身をコードで見て書き換える機能（`</>`）は入っていません。値は、ブロックと右の欄で変えられます。\n")
+        swap("# RigBoard(リグボード)\n", "# RigBoard(リグボード) 無料版\n\n**無料版です。** ノードの中身をコードで見て書き換える機能（`</>`）は入っていません。値は、ブロックと右の欄で変えられます。\n")
         drop("## 入れ方（ALCOM）\n", "## 入れ方（zip）\n")
         swap("## ツール・ギミックのノードと、コード\n", "## ツール・ギミックのノード\n")
         drop("### コードに展開する\n", "## GoGoLoco と FaceEmo\n")
@@ -132,7 +132,7 @@ def page(source, out):
         packages.setdefault(released["name"], {"versions": {}})["versions"][released["version"]] = released
     if not packages:
         sys.exit("公開した版が見つかりません")
-    listing = {"name": "リグボード", "id": f"io.github.{owner.lower()}.{name.lower()}", "url": url, "author": info["author"]["name"], "packages": packages}
+    listing = {"name": "RigBoard(リグボード)", "id": f"io.github.{owner.lower()}.{name.lower()}", "url": url, "author": info["author"]["name"], "packages": packages}
     (out / "index.json").write_text(json.dumps(listing, ensure_ascii=False, indent=2), encoding="utf-8")
     add = "vcc://vpm/addRepo?url=" + urllib.parse.quote(url, safe="")
     (out / "index.html").write_text(f"""<!DOCTYPE html>

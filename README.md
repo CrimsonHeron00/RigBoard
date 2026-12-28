@@ -1,4 +1,4 @@
-# リグボード（VRChat アバター用）
+# RigBoard(リグボード)
 
 ![リグボード。線をつないで、表情を動かす](docs/cover.png)
 
@@ -68,7 +68,7 @@ ALCOM で入れると、足りないものは一緒に入ります。Avatar Pose
 ## 入れ方
 
 1. [配布ページ](https://crimsonheron00.github.io/RigBoard/) を開き、「ALCOM / VCC に追加」を押す
-2. プロジェクトの管理画面で「リグボード（VRChat アバター用）」の「＋」を押す
+2. プロジェクトの管理画面で「RigBoard(リグボード)」の「＋」を押す
 3. Unity で `Tools > リグボード` を開く
 
 くわしい使い方は [パッケージの説明書](io.github.crimsonheron00.rigboard/README.md) にあります。
