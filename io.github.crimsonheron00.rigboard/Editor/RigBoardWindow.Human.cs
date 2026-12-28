@@ -15,6 +15,10 @@ namespace RigBoard
         private RigBoardFigure _figure;
         private long _figureSignature, _seenSignature;
         private double _nextFigure;
+        /// <summary>絵を 1 枚描くのにかかった秒数</summary>
+        private double _figureCost;
+        /// <summary>動かしている間は軽さを測らないので、離した後で測る</summary>
+        private bool _perfLate;
 
         private Node Human => _nodes.Find(n => n.Id == "avatar");
         /// <summary>絵の上で選んでいる部位</summary>
@@ -34,18 +38,64 @@ namespace RigBoard
             _figure = null;
         }
 
-        /// <summary>見た目が変わって、少し落ち着いたら絵を描き直す</summary>
+        /// <summary>体型か骨の値を、右の欄でドラッグして動かしている間か</summary>
+        /// <summary>全身の絵を後ろから写しているか</summary>
+        private bool _figureBack;
+        /// <summary>全身の絵の上で、部位ではない物を選んでいるところか</summary>
+        private bool _figurePick = false;
+        /// <summary>この時刻までは、値を動かしている途中として絵を描き続ける</summary>
+        private double _figureLive = 0;
+
+        private void TurnFigure()
+        {
+            _figureBack = !_figureBack;
+            ForgetFigure();
+            _nextFigure = 0;
+            MarkDirty();
+        }
+
+        private bool Sizing => EditorApplication.timeSinceStartup < _figureLive || GUIUtility.hotControl != 0 && _selectedBlock != null && (_selectedBlock.StartsWith("scale:") || _selectedBlock.StartsWith("shape:") || _selectedBlock.StartsWith("bone:"));
+
+        /// <summary>見た目が変わって、少し落ち着いたら絵を描き直す。大きさを動かしている間は、待たずに描く</summary>
         private void TickHuman()
         {
-            if (_avatar == null || EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.timeSinceStartup < _nextFigure || GUIUtility.hotControl != 0) return;
-            _nextFigure = EditorApplication.timeSinceStartup + 0.6;
+            if (_avatar == null || EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.timeSinceStartup < _nextFigure || GUIUtility.hotControl != 0 && !Sizing) return;
+            var sizing = Sizing;
+            _nextFigure = EditorApplication.timeSinceStartup + (sizing ? 0.05 : 0.6);
             var now = RigBoardFigure.Signature(_avatar);
-            var settled = now == _seenSignature || _figure == null;
+            var settled = sizing || now == _seenSignature || _figure == null;
             _seenSignature = now;
-            if (!settled || _figure != null && _figureSignature == now) return;
+            if (!settled) return;
+            if (_figure != null && _figureSignature == now)
+            {
+                if (_perfLate && !sizing) MeasureLate();
+                return;
+            }
             _figureSignature = now;
+            var start = EditorApplication.timeSinceStartup;
             ForgetFigure();
-            _figure = RigBoardFigure.Make(_avatar, (int)(HumanWidth - 20f) * 2, (int)FigureHeight * 2, Ground);
+            _figure = RigBoardFigure.Make(_avatar, (int)(HumanWidth - 20f) * 2, (int)FigureHeight * 2, Ground, _figureBack);
+            _figureCost = EditorApplication.timeSinceStartup - start;
+            if (sizing)
+            {
+                _perfLate = true;
+                // 重いアバターでもスライダーが引っかからないように、今かかった時間の 2 倍は空ける（読み込みで一度だけ重いこともあるので、上限も決める）
+                _nextFigure = EditorApplication.timeSinceStartup + Math.Min(0.25, Math.Max(0.05, _figureCost * 2));
+                Repaint();
+                return;
+            }
+            MeasureLate();
+        }
+
+        private void MeasureLate()
+        {
+            _perfLate = false;
+            if (_facePreview != null && _facePreview.Alive && _facePreview.Stale)
+            {
+                // 顔の見本と一覧の絵も、新しい色で作り直す
+                CloseFacePreview();
+                ClearThumbs();
+            }
             if (_perf != null) MeasurePerf(false);
             MarkDirty();
         }
@@ -73,7 +123,8 @@ namespace RigBoard
         private void DrawPartWires()
         {
             var human = Human;
-            if (human == null) return;
+            // 場所を選んでいる間は、絵を隠さない
+            if (human == null || _figurePick) return;
             var picked = PickedPart;
             foreach (var wire in _wires.Where(w => w.To == "avatar"))
             {
@@ -122,7 +173,7 @@ namespace RigBoard
         /// <summary>部位の名前と、そこに効いているものの数（線の上に描く）</summary>
         private void DrawPartLabels(Node human)
         {
-            if (_figure == null || Layout(human).State != 0) return;
+            if (_figure == null || Layout(human).State != 0 || _figurePick) return;
             var picked = PickedPart;
             var block = _nodes.Find(n => n.Id == _selectedNode)?.Blocks.Find(b => b.Id == _selectedBlock);
             foreach (var (part, label, _) in RigBoardParts.List)
@@ -152,6 +203,9 @@ namespace RigBoard
         private bool ClickFigure(Node human, Vector2 p)
         {
             if (_figure == null || Layout(human).State != 0 || !FigureRect(human).Contains(p)) return false;
+            var used = false;
+            ClickExtra(human, p, ref used);
+            if (used) return true;
             var near = RigBoardParts.List.Where(x => _figure.Anchors.ContainsKey(x.Part))
                 .Select(x => (x.Part, Distance: Mathf.Min(Vector2.Distance(p, PartPosition(human, x.Part, true)), Vector2.Distance(p, LabelRect(human, x.Part).center)))).OrderBy(x => x.Distance).FirstOrDefault();
             Select("avatar", near.Part != BodyPart.None && near.Distance < 80f ? "part:" + near.Part : null);
@@ -181,6 +235,7 @@ namespace RigBoard
                 }
             }
             EditorGUILayout.Space();
+            if (GUILayout.Button(_figureBack ? "絵を前から見る" : "絵を後ろから見る")) _deferred += TurnFigure;
             if (GUILayout.Button("ヒエラルキーで選ぶ")) Selection.activeGameObject = _avatar.gameObject;
         }
 

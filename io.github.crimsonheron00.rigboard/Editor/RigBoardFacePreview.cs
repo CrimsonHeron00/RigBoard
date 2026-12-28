@@ -18,6 +18,8 @@ namespace RigBoard
         private readonly Material[] _materials;
         private readonly Vector3 _center;
         private readonly float _size;
+        private RigBoardPaint _paint;
+        private long _paintSignature;
 
         /// <summary>見る向き（度）と近さ</summary>
         public Vector2 Turn;
@@ -36,6 +38,7 @@ namespace RigBoard
             _face = _clone.transform.Find(rig.Path)?.GetComponent<SkinnedMeshRenderer>();
             // 色も試せるように、顔のマテリアルは写しを使う
             _sources = rig.Face.sharedMaterials;
+            PaintClone();
             _materials = _sources.Select(m => m == null ? null : new Material(m) { hideFlags = HideFlags.HideAndDontSave }).ToArray();
             if (_face != null) _face.sharedMaterials = _materials;
 
@@ -56,8 +59,19 @@ namespace RigBoard
             _view.ambientColor = new Color(0.45f, 0.45f, 0.45f);
         }
 
+        /// <summary>作った後で、付け足す見た目が変わったか（作り直しが要る）</summary>
+        public bool Stale => _paintSignature != RigBoardPaint.Signature(_rig.Avatar);
+
+        private void PaintClone()
+        {
+            _paintSignature = RigBoardPaint.Signature(_rig.Avatar);
+            _paint = RigBoardPaint.Make(_rig.Avatar);
+            _paint.Apply(_clone);
+        }
+
         public void Dispose()
         {
+            _paint.Dispose();
             _view.Cleanup();
             if (_clone != null) Object.DestroyImmediate(_clone);
             foreach (var m in _materials)
@@ -75,6 +89,7 @@ namespace RigBoard
                 var m = _materials[i];
                 if (m == null || _sources[i] == null) continue;
                 m.CopyPropertiesFromMaterial(_sources[i]);
+                _paint.Swap(m);
                 foreach (var v in values)
                 {
                     if (!v.Key.StartsWith("material.")) continue;

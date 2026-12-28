@@ -83,6 +83,7 @@ namespace RigBoard
                 clone.name = avatar.gameObject.name + " (RigBoard)";
                 clone.SetActive(false);
                 AttachOutfits(clone);
+                AdjustScales(clone);
                 Strip(clone);
                 clone.transform.SetParent(null, false);
             }
@@ -158,6 +159,22 @@ namespace RigBoard
                 if (target == null || target.IsChildOf(proxy.transform)) continue;
                 moves.Add((proxy.transform, target, proxy.attachmentMode == BoneProxyAttachmentMode.AsChildAtRoot || proxy.attachmentMode == BoneProxyAttachmentMode.Unset));
             }
+            // VRCFury の Armature Link。中の骨もつなぐ物は、同じ名前の骨へ 1 本ずつ付ける
+            foreach (var link in RigBoardFury.Links(clone))
+            {
+                void Pair(Transform from, Transform to)
+                {
+                    moves.Add((from, to, link.Snap));
+                    if (!link.Recursive) return;
+                    foreach (Transform child in from)
+                    {
+                        var name = link.NameOf(child);
+                        var match = name.Length > 0 ? to.Find(name) : null;
+                        if (match != null) Pair(child, match);
+                    }
+                }
+                Pair(link.Bone, link.Target);
+            }
             foreach (var (child, parent, snap) in moves)
             {
                 if (parent.IsChildOf(child)) continue;
@@ -165,6 +182,25 @@ namespace RigBoard
                 if (snap) child.SetPositionAndRotation(parent.position, parent.rotation);
                 child.name = "RigBoard_" + child.name;
             }
+        }
+
+        /// <summary>
+        /// 「この骨だけの大きさ」（Scale Adjuster）は、アップロードのときに形になる物なので、分身では自分で形にする。
+        /// Modular Avatar と同じく、着せた服の骨には効かない（服の骨にも付いていれば、そちらが効く）
+        /// </summary>
+        private static void AdjustScales(GameObject clone)
+        {
+            var map = new Dictionary<Transform, Transform>();
+            foreach (var a in clone.GetComponentsInChildren<ModularAvatarScaleAdjuster>(true))
+            {
+                var t = new GameObject("RigBoard_Scale").transform;
+                t.SetParent(a.transform, false);
+                t.localScale = a.Scale;
+                map[a.transform] = t;
+            }
+            if (map.Count == 0) return;
+            foreach (var r in clone.GetComponentsInChildren<SkinnedMeshRenderer>(true))
+                r.bones = r.bones.Select(b => b != null && map.TryGetValue(b, out var to) ? to : b).ToArray();
         }
 
         /// <summary>骨・メッシュ・Animator・コンストレイント（ひねり補助の骨）だけを残す</summary>

@@ -31,7 +31,7 @@ namespace RigBoard
         public string Path;
         public string Label;
         public string Category;
-        /// <summary>服の骨を体の骨につなぐ物（MA Merge Armature）が付いている</summary>
+        /// <summary>服の骨を体の骨につなぐ物（MA Merge Armature・VRCFury の Armature Link）が付いている</summary>
         public bool Outfit;
         /// <summary>仕掛け（アニメーター）を持っている。隠すと機能も止まる</summary>
         public bool Gimmick;
@@ -40,7 +40,11 @@ namespace RigBoard
         public WearSwitch Switch;
         /// <summary>リグボードが付けたメニューの入切</summary>
         public ModularAvatarObjectToggle Entry;
-        /// <summary>ほかの人・ツールが付けた MA の入切</summary>
+        /// <summary>VRCFury の入切</summary>
+        public FurySwitch Fury;
+        /// <summary>VRCFury の Armature Link（小物用。中の骨をつながない物）</summary>
+        public FuryLink Link;
+        /// <summary>ほかの人・ツールが付けた入切で、ここでは変えられない物</summary>
         public bool OtherToggle;
         public readonly List<Renderer> Renderers = new List<Renderer>();
 
@@ -56,6 +60,7 @@ namespace RigBoard
         public VRCAvatarDescriptor Avatar;
         public readonly List<WearItem> Items = new List<WearItem>();
         public readonly List<WearSwitch> Switches = new List<WearSwitch>();
+        public List<FurySwitch> Furies = new List<FurySwitch>();
         /// <summary>貫通対策の「縮める」シェイプを持つ体</summary>
         public SkinnedMeshRenderer Body;
         public readonly List<string> Shrinks = new List<string>();
@@ -143,8 +148,8 @@ namespace RigBoard
 
         private void ReadSwitches()
         {
-            var holders = Avatar.GetComponentsInChildren<ModularAvatarParameters>(true);
-            foreach (var merge in Avatar.GetComponentsInChildren<ModularAvatarMergeAnimator>(true))
+            var holders = Avatar.GetComponentsInChildren<ModularAvatarParameters>(true).Where(RigBoardTool.Live).ToArray();
+            foreach (var merge in Avatar.GetComponentsInChildren<ModularAvatarMergeAnimator>(true).Where(RigBoardTool.Live))
             {
                 if (!(merge.animator is AnimatorController controller)) continue;
                 var list = SwitchesOf(controller);
@@ -179,7 +184,10 @@ namespace RigBoard
             Transform armature = hips;
             while (armature != null && armature.parent != root) armature = armature.parent;
 
-            var toggles = Avatar.GetComponentsInChildren<ModularAvatarObjectToggle>(true);
+            var toggles = Avatar.GetComponentsInChildren<ModularAvatarObjectToggle>(true).Where(RigBoardTool.Live).ToArray();
+            Furies = RigBoardFury.Switches(Avatar);
+            var links = RigBoardFury.Links(Avatar.gameObject);
+            var fulls = RigBoardFury.Parts(Avatar.gameObject, "FullController");
             foreach (var r in Avatar.GetComponentsInChildren<Renderer>(true))
             {
                 if (r == Avatar.VisemeSkinnedMesh || r == Body) continue;
@@ -197,8 +205,9 @@ namespace RigBoard
                 if (item == null)
                 {
                     item = new WearItem { Object = top.gameObject, Path = PathOf(top) };
-                    item.Outfit = top.GetComponentInChildren<ModularAvatarMergeArmature>(true) != null;
-                    item.Gimmick = top.GetComponentInChildren<ModularAvatarMergeAnimator>(true) != null || top.GetComponentInChildren<ModularAvatarParameters>(true) != null;
+                    item.Outfit = top.GetComponentInChildren<ModularAvatarMergeArmature>(true) != null || links.Any(l => l.Recursive && l.Part.Component.transform.IsChildOf(top));
+                    item.Link = links.Find(l => !l.Recursive && l.Bone.IsChildOf(top));
+                    item.Gimmick = top.GetComponentInChildren<ModularAvatarMergeAnimator>(true) != null || top.GetComponentInChildren<ModularAvatarParameters>(true) != null || fulls.Any(f => f.Component.transform.IsChildOf(top));
                     item.Switch = Switches.Find(s => s.Targets.ContainsKey(item.Path));
                     foreach (var toggle in toggles)
                     {
@@ -206,6 +215,10 @@ namespace RigBoard
                         if (IsOurs(toggle)) item.Entry = toggle;
                         else item.OtherToggle = true;
                     }
+                    var fury = Furies.Where(f => f.Targets.ContainsKey(item.Object)).ToList();
+                    // 2 つ以上の入切が動かす物は、どちらの初期値で決まるか分からないので、ここでは変えない
+                    if (fury.Count == 1 && fury[0].Simple && item.Switch == null && item.Entry == null && !item.OtherToggle) item.Fury = fury[0];
+                    else if (fury.Count > 0) item.OtherToggle = true;
                     var name = item.Switch?.Parameter;
                     item.Label = name != null ? Labels.TryGetValue(name.ToLowerInvariant(), out var label) ? label : name : item.Object.name;
                     // 1 つの入切で複数の物が動くときは、見分けられるように元の名前も出す
@@ -217,7 +230,7 @@ namespace RigBoard
                 item.Renderers.Add(r);
             }
             foreach (var item in Items)
-                item.Movable = !item.Outfit && !item.Gimmick && item.Renderers.All(r => !(r is SkinnedMeshRenderer s) || s.bones.All(b => b == null || b.IsChildOf(item.Object.transform)));
+                item.Movable = !item.Outfit && !item.Gimmick && item.Link == null && item.Renderers.All(r => !(r is SkinnedMeshRenderer s) || s.bones.All(b => b == null || b.IsChildOf(item.Object.transform)));
             var sorted = Items.OrderBy(i => Array.IndexOf(Categories, i.Category)).ToList();
             Items.Clear();
             Items.AddRange(sorted);
@@ -247,6 +260,7 @@ namespace RigBoard
                     if (t != null) SetActive(t.gameObject, target.Value == value);
                 }
             }
+            if (item.Fury != null) RigBoardFury.Show(item.Fury, item.Object, on, Furies);
             SetActive(item.Object, on);
             if (item.Entry != null) Configure(item);
         }
@@ -335,7 +349,7 @@ namespace RigBoard
             return animator != null && animator.isHuman ? animator.GetBoneTransform(bone) : null;
         }
 
-        /// <summary>服や小物をアバターに入れる。骨のある服は MA の Setup Outfit、それ以外は選んだ骨に付ける。戻り値は入れた物</summary>
+        /// <summary>服や小物をアバターに入れる。骨のある服は MA の Setup Outfit（VRCFury の Armature Link が付いていれば、そのまま）、それ以外は選んだ骨に付ける。戻り値は入れた物</summary>
         public GameObject Add(GameObject source, HumanBodyBones bone, out bool outfit)
         {
             Undo.IncrementCurrentGroup();
@@ -353,7 +367,8 @@ namespace RigBoard
             }
             var bones = added.GetComponentsInChildren<SkinnedMeshRenderer>(true).SelectMany(r => r.bones).Where(b => b != null).ToList();
             var hips = added.GetComponentsInChildren<Transform>(true).Any(t => Regex.IsMatch(t.name, "hips?|pelvis", RegexOptions.IgnoreCase));
-            outfit = added.GetComponentInChildren<ModularAvatarMergeArmature>(true) != null || bones.Count > 0 && hips;
+            var links = RigBoardFury.Parts(added, "ArmatureLink");
+            outfit = added.GetComponentInChildren<ModularAvatarMergeArmature>(true) != null || links.Any(l => l.Flag("recursive")) || links.Count == 0 && bones.Count > 0 && hips;
             if (outfit)
             {
                 Undo.RecordObject(added.transform, "リグボード: 着せる");
@@ -361,9 +376,9 @@ namespace RigBoard
                 added.transform.localRotation = Quaternion.identity;
                 RigBoardBody.Changed(added.transform);
                 // 作者が先に付けている物は、そのまま使う
-                if (added.GetComponentInChildren<ModularAvatarMergeArmature>(true) == null) SetupOutfit.SetupOutfitUI(added);
+                if (links.Count == 0 && added.GetComponentInChildren<ModularAvatarMergeArmature>(true) == null) SetupOutfit.SetupOutfitUI(added);
             }
-            else if (added.GetComponentInChildren<ModularAvatarBoneProxy>(true) == null)
+            else if (links.Count == 0 && added.GetComponentInChildren<ModularAvatarBoneProxy>(true) == null)
             {
                 var target = Bone(bone);
                 var renderers = added.GetComponentsInChildren<Renderer>(true);

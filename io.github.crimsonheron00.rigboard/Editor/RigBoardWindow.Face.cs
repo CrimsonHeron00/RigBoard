@@ -15,6 +15,8 @@ namespace RigBoard
         private RigBoardFaceRig _faceRig;
         private List<RigBoardFace> _faces = new List<RigBoardFace>();
         private bool _facesApplied;
+        /// <summary>表情の反映先の FaceEmo の設定。FaceEmo を使っていないアバターでは null</summary>
+        private GameObject _faceLauncher;
         private RigBoardFacePreview _facePreview;
         private readonly Dictionary<string, Texture2D> _thumbs = new Dictionary<string, Texture2D>();
         private readonly Dictionary<string, Dictionary<string, float>> _thumbQueue = new Dictionary<string, Dictionary<string, float>>();
@@ -74,20 +76,23 @@ namespace RigBoard
             }
             _faces = _faceRig.Face != null ? RigBoardFaceRig.All(_avatar) : new List<RigBoardFace>();
             if (_faceRig.Shapes.Count == 0) return;
-            _facesApplied = _faceRig.UpToDate(_faces);
+            ReadConditions();
+            _faceLauncher = RigBoardFaceEmo.CanEdit ? RigBoardGimmick.LauncherOf(_avatar) : null;
+            _facesApplied = _faceLauncher != null ? _faceRig.UpToDateInFaceEmo(_faces, _faceLauncher) : _faceRig.UpToDate(_faces);
             var node = new Node { Id = "faces", Category = "表情", Title = "表情を作る", Color = FaceColor, Column = 3, Outputs = new[] { "表情" } };
-            if (!_facesApplied) node.Lines.Add("まだアバターに反映していません");
+            // いつも 1 行出す（線をつないだとたんに行が増えて、表情の場所がずれないように）
+            node.Lines.Add(_faces.Count == 0 ? "まだ表情がありません" : _facesApplied ? _faceLauncher != null ? "FaceEmo に反映済み" : "アバターに反映済み" : _faceLauncher != null ? "まだ FaceEmo に反映していません" : "まだアバターに反映していません");
             node.Blocks.Add(new Block { Id = "faces:list", Title = "一覧・新しく作る", Tail = $"元 {_faceRig.Clips.Count} 個", Color = new Color(0.50f, 0.24f, 0.36f), Parts = BodyPart.Head });
             foreach (var f in _faces) node.Blocks.Add(new Block { Id = FaceId(f), Title = f.name, Detail = TriggerText(f), Color = new Color(0.66f, 0.30f, 0.46f), Parts = BodyPart.Head });
             _nodes.Add(node);
             _wires.Add(new Wire { From = node.Id, To = "avatar", In = 5, Color = FaceColor });
-            BuildTriggerNode();
+            BuildTriggerNodes();
         }
 
-        private static string TriggerText(RigBoardFace f)
+        private string TriggerText(RigBoardFace f)
         {
             string Hand(string side, int mask) => mask == 0 ? null : side + " " + string.Join("・", Enumerable.Range(1, 7).Where(g => (mask & 1 << g) != 0).Select(g => RigBoardFaceRig.Gestures[g]));
-            var parts = new[] { Hand("左手", f.Left), Hand("右手", f.Right), f.InMenu ? "メニュー" : null }.Where(p => p != null).ToList();
+            var parts = new[] { Hand("左手", f.Left), Hand("右手", f.Right), f.InMenu ? "メニュー" : null, _conditions.Any(c => c.Ready && c.Face == f) ? "条件" : null }.Where(p => p != null).ToList();
             return parts.Count == 0 ? "まだ割り当てていません" : string.Join("　", parts);
         }
 
@@ -178,12 +183,18 @@ namespace RigBoard
 
         private void DrawApplyFaces()
         {
-            if (GUILayout.Button(_facesApplied ? "アバターに反映済み（もう一度反映）" : "アバターに反映する", GUILayout.Height(26f)))
+            var place = _faceLauncher != null ? "FaceEmo" : "アバター";
+            if (GUILayout.Button(_facesApplied ? place + "に反映済み（もう一度反映）" : place + "に反映する", GUILayout.Height(26f)))
                 _deferred += () =>
                 {
-                    if (_faces.Count > 0 && _faces.All(f => f.Left == 0 && f.Right == 0 && !f.InMenu) && RigBoardFaceRig.HolderOf(_avatar) == null)
+                    if (_faces.Count > 0 && _faces.All(f => f.Left == 0 && f.Right == 0 && !f.InMenu) && !_conditions.Any(c => c.Ready) && !FacesInstalled)
                     {
-                        ShowNotification(new GUIContent("先に、表情を手の形かメニューに割り当ててください"));
+                        ShowNotification(new GUIContent("先に、表情を手の形・メニュー・条件のどれかにつないでください"));
+                        return;
+                    }
+                    if (_faceLauncher != null)
+                    {
+                        FacesToFaceEmo(_faces);
                         return;
                     }
                     var count = _faceRig.Install(_faces);
@@ -191,10 +202,21 @@ namespace RigBoard
                 };
         }
 
+        private bool FacesInstalled => RigBoardFaceRig.HolderOf(_avatar) != null || _faceLauncher != null && RigBoardFaceEmo.HasOurs(_faceLauncher);
+
+        private void FacesToFaceEmo(List<RigBoardFace> faces)
+        {
+            var (error, count) = _faceRig.InstallToFaceEmo(faces, _faceLauncher);
+            AskRebuildPlay();
+            ShowNotification(new GUIContent(error ?? (count > 0 ? $"表情 {count} 個を FaceEmo に反映し、アバターに適用しました（シーンを保存してください）" : "表情を FaceEmo から外しました")));
+        }
+
         private void DrawFaceList()
         {
             EditorGUILayout.LabelField("表情", EditorStyles.boldLabel);
-            EditorGUILayout.LabelField("作った表情は、FaceEmo など今の表情の上に重なります。割り当てていない手の形では、今までの表情がそのまま出ます。", _panelText);
+            EditorGUILayout.LabelField(_faceLauncher != null
+                ? $"作った表情は、FaceEmo のメニューに「{RigBoardFaceRig.HolderName}」として入ります。FaceEmo で作ったパターンは残ります。割り当てていない手の形では、今までの表情が出ます。"
+                : "作った表情は、今の表情の上に重なります。割り当てていない手の形では、今までの表情がそのまま出ます。", _panelText);
             if (GUILayout.Button("今の顔から新しく作る", GUILayout.Height(26f))) NewFace("表情", new Dictionary<string, float>());
             if (_faces.Count > 0)
             {
@@ -202,7 +224,12 @@ namespace RigBoard
                 EditorGUILayout.LabelField("作った表情（押すと編集）", EditorStyles.boldLabel);
                 DrawThumbs(_faces.Select(f => (f.name, Thumb("f" + f.GetInstanceID(), f.ToTable()), (System.Action)(() => Select("faces", FaceId(f))))).ToList());
                 DrawApplyFaces();
-                if (RigBoardFaceRig.HolderOf(_avatar) != null && GUILayout.Button("アバターから外す")) _deferred += _faceRig.Remove;
+                if (FacesInstalled && GUILayout.Button(_faceLauncher != null ? "FaceEmo から外す" : "アバターから外す"))
+                    _deferred += () =>
+                    {
+                        if (_faceLauncher != null) FacesToFaceEmo(new List<RigBoardFace>());
+                        else _faceRig.Remove();
+                    };
             }
             if (_faceRig.Clips.Count == 0) return;
             EditorGUILayout.Space();
@@ -240,7 +267,7 @@ namespace RigBoard
                     if (GUI.Button(r, new GUIContent("", title), GUIStyle.none)) click();
                     if (Event.current.type != EventType.Repaint) continue;
                     Fill(r, Card, 5f);
-                    if (image != null) GUI.DrawTexture(new Rect(r.x + 3f, r.y + 3f, r.width - 6f, r.width - 6f), image, ScaleMode.ScaleAndCrop, false);
+                    if (image != null) GUI.DrawTexture(new Rect(r.x + 3f, r.y + 3f, r.width - 6f, r.width - 6f), image, ScaleMode.ScaleAndCrop, true);
                     _pill.normal.textColor = TextColor;
                     GUI.Label(new Rect(r.x + 3f, r.yMax - 17f, r.width - 6f, 16f), title.Replace("k02_face_", ""), _pill);
                 }
@@ -264,7 +291,7 @@ namespace RigBoard
             DrawHand(face, true);
             DrawHand(face, false);
             var bits = RigBoardFaceRig.MenuBits(_faces.Count(f => f.InMenu));
-            FaceToggle(face, "メニューにも入れる", face.InMenu, on => face.InMenu = on, bits > 0 ? $"メニューの表情全部で、同期の容量を {bits} ビット使います" : "同期の容量を 2 ビット以上使います");
+            FaceToggle(face, "メニューにも入れる", face.InMenu, on => face.InMenu = on, _faceLauncher != null ? "FaceEmo のパターンとして入ります。同期の容量は増えません" : bits > 0 ? $"メニューの表情全部で、同期の容量を {bits} ビット使います" : "同期の容量を 2 ビット以上使います");
             FaceToggle(face, "まばたきを止める", face.HoldBlink, on => face.HoldBlink = on, "目を閉じる・細める表情で、まぶたが二重に動くのを防ぎます");
             FaceToggle(face, "口パクを止める", face.HoldMouth, on => face.HoldMouth = on, "口を動かす表情で、話している間に口の形が崩れるのを防ぎます");
             DrawApplyFaces();

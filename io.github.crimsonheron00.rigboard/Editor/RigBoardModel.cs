@@ -51,7 +51,9 @@ namespace RigBoard
         {
             var model = new RigBoardModel { Avatar = avatar };
             if (avatar == null) return model;
-            foreach (var bone in avatar.GetComponentsInChildren<VRCPhysBone>(true))
+            // ふにゃ指の揺れ物は、ふにゃ指が値を入れ直すので、専用のノードだけで変える
+            var fingers = RigBoardGadget.Of("ふにゃ指").PartOf(avatar.gameObject);
+            foreach (var bone in avatar.GetComponentsInChildren<VRCPhysBone>(true).Where(b => fingers == null || !b.transform.IsChildOf(fingers.transform)))
             {
                 var category = CategoryOf(bone);
                 var name = BaseName(ReadableName(bone.transform));

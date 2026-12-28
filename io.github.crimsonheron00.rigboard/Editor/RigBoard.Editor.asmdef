@@ -4,7 +4,13 @@
     "references": [
         "nadena.dev.modular-avatar.core",
         "nadena.dev.modular-avatar.core.editor",
-        "com.hhotatea.avatar-pose-library.Runtime"
+        "com.hhotatea.avatar-pose-library.Runtime",
+        "jp.suzuryg.face-emo.domain.Runtime",
+        "jp.suzuryg.face-emo.usecase.Runtime",
+        "jp.suzuryg.face-emo.components.Runtime",
+        "jp.suzuryg.face-emo.detail.Editor",
+        "jp.suzuryg.face-emo.appmain.Editor",
+        "jp.suzuryg.face-emo.external.mathijs-bakker.extenject.Runtime"
     ],
     "includePlatforms": ["Editor"],
     "excludePlatforms": [],
@@ -18,6 +24,11 @@
             "name": "com.hhotatea.avatar-pose-library",
             "expression": "1.0.0",
             "define": "RIGBOARD_APL"
+        },
+        {
+            "name": "jp.suzuryg.face-emo",
+            "expression": "[1.7.0,2.0.0)",
+            "define": "RIGBOARD_FACEEMO"
         }
     ],
     "noEngineReferences": false

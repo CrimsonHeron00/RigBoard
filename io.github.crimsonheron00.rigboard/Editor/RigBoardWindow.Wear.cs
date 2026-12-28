@@ -64,10 +64,10 @@ namespace RigBoard
                         var node = _nodes.Find(n => n.Id == "wear");
                         if (node != null) PushDown(node);
                         Select("wear", "wear:" + added.GetInstanceID());
-                        if (outfit && added.GetComponentInChildren<ModularAvatarMergeArmature>(true) == null) ShowNotification(new GUIContent("骨をつなげませんでした。この服がアバターに対応しているか確かめてください"));
+                        if (outfit && added.GetComponentInChildren<ModularAvatarMergeArmature>(true) == null && RigBoardFury.Parts(added, "ArmatureLink").Count == 0) ShowNotification(new GUIContent("骨をつなげませんでした。この服がアバターに対応しているか確かめてください"));
                         else ShowNotification(new GUIContent(outfit ? "着せました（シーンを保存してください）" : "付けました。位置を合わせてください"));
                     };
-            EditorGUILayout.LabelField("骨のある服は、Modular Avatar の Setup Outfit で体の骨につなぎます。骨のない小物は、選んだ骨に付いて動きます（MA Bone Proxy）。\n" +
+            EditorGUILayout.LabelField("骨のある服は、Modular Avatar の Setup Outfit で体の骨につなぎます。骨のない小物は、選んだ骨に付いて動きます（MA Bone Proxy）。VRCFury の Armature Link が付いている物は、それをそのまま使います。\n" +
                                        "このアバター用に作られた服を使ってください。体型の違うアバター用の服は、骨をつないでも形が合いません。", _panelText);
         }
 
@@ -91,7 +91,7 @@ namespace RigBoard
             var uploaded = EditorGUILayout.Toggle(new GUIContent("アップロードに含める", "外すと EditorOnly タグを付けます"), item.Uploaded);
             if (uploaded != item.Uploaded) _deferred += () => RigBoardWear.SetUploaded(item, uploaded);
             if (!item.Uploaded) EditorGUILayout.HelpBox("アップロードすると消えます。ゲーム内では、メニューでも出せません。", MessageType.Info);
-            else if (!item.Shown && item.Switch == null && item.Entry == null && !item.OtherToggle && !item.Gimmick)
+            else if (!item.Shown && item.Switch == null && item.Fury == null && item.Entry == null && !item.OtherToggle && !item.Gimmick)
                 EditorGUILayout.HelpBox("隠れているだけで、データは送られます。ゲームで使わないなら「アップロードに含める」を外すと軽くなります。", MessageType.Info);
             if (item.Gimmick) EditorGUILayout.HelpBox("仕掛けのある物です。隠したり、アップロードから外したりすると、機能も止まることがあります。", MessageType.Warning);
 
@@ -103,7 +103,19 @@ namespace RigBoard
                 EditorGUILayout.LabelField($"アバターに元からあるメニュー「{item.Switch.Parameter}」で切り替わります。ここで表示を変えると、メニューの初期値も合わせます。" +
                                            (others.Count > 0 ? "\n一緒に切り替わる物: " + string.Join("、", others) : ""), _panelText);
             }
-            else if (item.OtherToggle) EditorGUILayout.LabelField("ほかの Modular Avatar のメニューが切り替えています。", _panelText);
+            else if (item.Fury != null)
+            {
+                var others = item.Fury.Targets.Keys.Where(k => k != item.Object).Select(k => k.name).ToList();
+                EditorGUILayout.LabelField($"VRCFury の入切「{RigBoardMenu.Plain(item.Fury.Name)}」で切り替わります。ここで表示を変えると、最初の値も合わせます。" +
+                                           (others.Count > 0 ? "\n一緒に切り替わる物: " + string.Join("、", others) : "") +
+                                           (item.Fury.Tags.Count > 0 ? "\n同時に 1 つだけの仲間があります。表示すると、ほかは隠れます。" : ""), _panelText);
+                if (item.Fury.ShownAtStart(item.Object) != item.Shown)
+                {
+                    EditorGUILayout.HelpBox($"今のシーンの表示と違い、ゲームに入ったときは{(item.Shown ? "隠れて" : "見えて")}います。", MessageType.Warning);
+                    if (GUILayout.Button("今の表示に合わせる")) _deferred += () => _wear.Show(item, item.Shown);
+                }
+            }
+            else if (item.OtherToggle) EditorGUILayout.LabelField("ほかのメニュー（Modular Avatar・VRCFury）が切り替えています。", _panelText);
             else if (item.Gimmick) EditorGUILayout.LabelField("仕掛けが自分で切り替えるので、ここでは足しません。", _panelText);
             else
             {
@@ -116,6 +128,18 @@ namespace RigBoard
                 EditorGUILayout.LabelField($"メニュー「{RigBoardWear.HolderName}」に入ります。最初は今の表示と同じです。同期の容量を 1 ビット使います。", _panelText);
             }
 
+            if (item.Link != null)
+            {
+                EditorGUILayout.Space();
+                EditorGUILayout.LabelField("置き場所", EditorStyles.boldLabel);
+                var bone = HumanBodyBones.LastBone;
+                foreach (var (_, b) in AttachBones)
+                    if (_body.Human(b) == item.Link.Target) bone = b;
+                if (bone == HumanBodyBones.LastBone) EditorGUILayout.LabelField($"今は「{item.Link.Target.name}」に付いています。", _panelText);
+                var next = BonePopup("付ける骨", bone, false);
+                if (next != bone && next != HumanBodyBones.LastBone) _deferred += () => { RigBoardFury.SetTarget(item.Link, next); MarkDirty(); };
+                EditorGUILayout.LabelField("VRCFury の Armature Link の、つなぐ先を変えます。", _panelText);
+            }
             if (item.Movable) DrawPlace(item);
             if (_wear.Body != null && item.Category == "服") DrawShrink(item);
 

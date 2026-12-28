@@ -95,8 +95,8 @@ namespace RigBoard
 
         private void ReadDrives()
         {
-            var holders = Avatar.GetComponentsInChildren<ModularAvatarParameters>(true);
-            foreach (var merge in Avatar.GetComponentsInChildren<ModularAvatarMergeAnimator>(true))
+            var holders = Avatar.GetComponentsInChildren<ModularAvatarParameters>(true).Where(RigBoardTool.Live).ToArray();
+            foreach (var merge in Avatar.GetComponentsInChildren<ModularAvatarMergeAnimator>(true).Where(RigBoardTool.Live))
             {
                 if (!(merge.animator is AnimatorController controller)) continue;
                 var prefix = "";

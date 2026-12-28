@@ -5,14 +5,14 @@ using UnityEditor;
 namespace RigBoard
 {
     /// <summary>
-    /// きっかけ 1 つ（メニュー、左手・右手の形）。表情への線は、表情の側にある割り当て
+    /// 操作 1 つ（メニュー、左手・右手の形）。表情への直接の線は、表情の側にある割り当て
     /// （RigBoardFace の Left・Right・InMenu）をそのまま読み書きする。線だけの保存データは持たない
     /// </summary>
     public sealed class RigBoardTrigger
     {
         public enum Source { Menu, LeftHand, RightHand }
 
-        /// <summary>全部のきっかけ。並びは優先の順（上ほど優先。RigBoardFaceRig の組み込みと同じ）</summary>
+        /// <summary>全部の操作。並びは優先の順（上ほど優先。RigBoardFaceRig の組み込みと同じ）</summary>
         public static readonly RigBoardTrigger[] All = new[] { new RigBoardTrigger(Source.Menu, 0) }
             .Concat(Enumerable.Range(1, 7).Select(g => new RigBoardTrigger(Source.LeftHand, g)))
             .Concat(Enumerable.Range(1, 7).Select(g => new RigBoardTrigger(Source.RightHand, g))).ToArray();
@@ -30,7 +30,7 @@ namespace RigBoard
         public string Id => "trigger:" + From + Gesture;
         public string Label => From == Source.Menu ? "メニューで選ぶ" : (From == Source.LeftHand ? "左手 " : "右手 ") + RigBoardFaceRig.Gestures[Gesture];
 
-        /// <summary>このきっかけで、その表情が出るか</summary>
+        /// <summary>この操作で、その表情が出るか</summary>
         public bool Fires(RigBoardFace face) => From == Source.Menu ? face.InMenu : ((From == Source.LeftHand ? face.Left : face.Right) & 1 << Gesture) != 0;
 
         /// <summary>線をつなぐ。1 つの手の形に表情は 1 つなので、手の形はほかの表情から付け替わる</summary>

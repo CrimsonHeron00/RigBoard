@@ -41,10 +41,15 @@ namespace RigBoard
             public Color? Swatch;
             public bool? On;
             public Action<bool> SetOn;
+            /// <summary>押したときにすること（なければ、選んで右の欄に出す）</summary>
+            public Action Press;
             /// <summary>まとまりの見出し（押すと開閉）</summary>
             public bool IsGroup;
             public bool Open;
             public bool Inside;
+            /// <summary>メニューの階層の深さ</summary>
+            public int Depth;
+            public Texture2D Icon;
             /// <summary>体のどこに効いているか</summary>
             public BodyPart Parts;
             public float Height => Detail != null ? 44f : 24f;
@@ -116,7 +121,33 @@ namespace RigBoard
             DisableMotion();
             DisableFace();
             DisableHuman();
+            StopPlay();
+            ResetExtra();
             RigBoardState.instance.SaveNow();
+        }
+
+        // 追加の機能の差し込み口。中身がなければ、呼び出しごと消える
+        partial void BuildExtraNodes();
+        partial void ResetExtra();
+        partial void DrawExtraMarks(Node human);
+        partial void ClickExtra(Node human, Vector2 p, ref bool used);
+        partial void DrawExtraPanel(string node, ref bool drawn);
+
+        // コードの展開（RigBoardWindow.Code.cs）。無料版には、そのファイルを入れない
+        partial void ForgetCode();
+        partial void HoldSelection(string node, string block, ref bool held);
+        partial void ClickCodeButton(Node n, Rect r, Vector2 p, ref bool used);
+        partial void DrawCodeButton(Node n, Rect r);
+        partial void DrawCodeHint();
+        partial void DrawCodePanel(Node node, ref bool drawn);
+
+        /// <summary>選ぶ。コードを書き換えている間は移らず、false</summary>
+        private bool TrySelect(string node, string block)
+        {
+            var held = false;
+            HoldSelection(node, block, ref held);
+            if (!held) Select(node, block);
+            return !held;
         }
 
         private void MarkDirty()
@@ -136,8 +167,12 @@ namespace RigBoard
         private void SetAvatar(VRCAvatarDescriptor avatar)
         {
             StopPosing();
+            StopPlay();
+            ResetExtra();
+            _figurePick = false;
             _avatar = avatar;
             _selectedNode = _selectedBlock = null;
+            ForgetCode();
             ForgetFigure();
             ForgetPerf();
             _fit = true;
@@ -152,6 +187,7 @@ namespace RigBoard
             {
                 var action = _deferred;
                 _deferred = null;
+                if (action != null && _dirty) Rebuild(); // 古い読み取り結果のまま動かさない
                 action?.Invoke();
                 if (_dirty || action != null) Rebuild();
                 _panelOpen = _avatar != null && (_selectedNode != null || _showPresets);
@@ -200,6 +236,7 @@ namespace RigBoard
             _model = RigBoardModel.Read(_avatar);
             _nodes = new List<Node>();
             _wires.Clear();
+            _links.Clear();
             if (_avatar == null) return;
             _parts = new RigBoardParts(_avatar);
             var open = RigBoardState.instance.OpenGroups;
@@ -273,13 +310,21 @@ namespace RigBoard
                 _wires.Add(new Wire { From = node.Id, To = "avatar", In = 3, Color = green });
             }
 
+            BuildExtraNodes();
             BuildBodyNodes();
             BuildMotionNode();
             BuildFaceNode();
             BuildWearNode();
             BuildPerfNode();
+            BuildMenuNode();
+            BuildToolNodes();
+            BuildPlayNode();
 
-            if (_nodes.All(n => n.Id != _selectedNode)) _selectedNode = _selectedBlock = null;
+            if (_nodes.All(n => n.Id != _selectedNode))
+            {
+                _selectedNode = _selectedBlock = null;
+                ForgetCode();
+            }
             PlaceNew();
             // 表情や服が増えて伸びたノードは、下のノードをよける
             foreach (var n in _nodes.OrderBy(n => Layout(n).Y).ToList())
@@ -308,9 +353,9 @@ namespace RigBoard
 
         private string LayoutKey(Node n) => (_avatar != null ? _avatar.gameObject.name : "") + "|2|" + n.Id;
 
-        private static float WidthOf(Node n) => n.Id == "avatar" ? HumanWidth : NodeWidth;
+        private float WidthOf(Node n) => n.Id == "avatar" ? HumanWidth : n.Id == "play" && Playing ? PlayWidth : NodeWidth;
         private static float ColumnX(int column) => column * (NodeWidth + 90f) + (column > 2 ? HumanWidth - NodeWidth : 0f);
-        private bool OutputsLeft(Node n) => n.Outputs.Length > 0 && Human != null && n.Id != "colliders" && Layout(n).X + NodeWidth * 0.5f > Layout(Human).X + HumanWidth * 0.5f;
+        private bool OutputsLeft(Node n) => n.Outputs.Length > 0 && Human != null && n.Id != "colliders" && n.Id != "menu" && !IsGimmickNode(n) && Layout(n).X + NodeWidth * 0.5f > Layout(Human).X + HumanWidth * 0.5f;
         /// <summary>入口・出口の行の数（どちらも左に出るときは縦に並べる）</summary>
         private int PortRows(Node n) => OutputsLeft(n) ? n.Inputs.Length + n.Outputs.Length : Mathf.Max(n.Inputs.Length, n.Outputs.Length);
 
@@ -328,6 +373,7 @@ namespace RigBoard
             var l = Layout(n);
             if (l.State == 2) return new Rect(l.X, l.Y, WidthOf(n), MiniHeight);
             if (n.Id == "avatar") return new Rect(l.X, l.Y, HumanWidth, HeaderHeight + (l.State == 0 ? FigureHeight + n.Lines.Count * LineHeight + 24f : 40f));
+            if (n.Id == "play" && Playing && l.State == 0) return new Rect(l.X, l.Y, PlayWidth, HeaderHeight + PlayHeight + 20f);
             var h = HeaderHeight + 8f + PortRows(n) * RowHeight + 8f;
             if (l.State == 0) h += n.Lines.Count * LineHeight + n.Blocks.Sum(b => b.Height + 3f) + 8f;
             return new Rect(l.X, l.Y, WidthOf(n), h);
@@ -357,10 +403,11 @@ namespace RigBoard
 
         private void Arrange()
         {
-            for (int c = 0; c < 5; c++)
+            for (int c = 0; c < 8; c++)
             {
                 var y = 0f;
-                foreach (var n in _nodes.Where(n => n.Column == c))
+                // 表情と条件は、操作と並ぶように列の一番上に置く（線が短くなる）
+                foreach (var n in _nodes.Where(n => n.Column == c).OrderBy(n => IsLinkNode(n) ? 0 : 1))
                 {
                     var l = Layout(n);
                     l.X = ColumnX(c);
@@ -413,7 +460,7 @@ namespace RigBoard
             var y = r.y + HeaderHeight + 12f + PortRows(n) * RowHeight + n.Lines.Count * LineHeight;
             foreach (var b in n.Blocks)
             {
-                var inset = b.Inside ? 12f : 0f;
+                var inset = (b.Inside ? 12f : 0f) + Mathf.Min(b.Depth, 8) * 12f;
                 var row = new Rect(r.x + 10f + inset, y, r.width - 20f - inset, b.Height);
                 yield return (b, row, new Rect(row.xMax - 48f, row.y + 4f, 42f, 18f));
                 y += b.Height + 3f;
@@ -427,6 +474,9 @@ namespace RigBoard
             var p = (e.mousePosition - _pan) / _zoom;
             switch (e.type)
             {
+                case EventType.ScrollWheel when !blocked && ScrollPlay(p, e.delta.y):
+                    e.Use();
+                    break;
                 case EventType.ScrollWheel when !blocked:
                     _zoom = Mathf.Clamp(_zoom * Mathf.Pow(0.96f, e.delta.y), 0.35f, 1.6f);
                     _pan = e.mousePosition - p * _zoom; // マウスの下の点を動かさない
@@ -434,14 +484,21 @@ namespace RigBoard
                     break;
                 case EventType.MouseDown when !blocked:
                     GUI.FocusControl(null);
-                    _linkFrom = null;
-                    if (e.button == 0 && !StartLink(p)) Click(p);
+                    _linkFrom = _menuDrag = null;
+                    if (e.button == 0 && !StartLink(p) && !StartMenuDrag(p) && !PressPlay(p)) Click(p);
                     if (_linkFrom == null && _drag == null && (e.button != 0 || !_nodes.Any(n => NodeRect(n).Contains(p)))) _panning = true;
                     e.Use();
                     break;
                 case EventType.MouseDrag when _linkFrom != null:
                     _linkMouse = p;
                     Repaint();
+                    e.Use();
+                    break;
+                case EventType.MouseDrag when DragPlay(p, e.delta):
+                    e.Use();
+                    break;
+                case EventType.MouseDrag when _menuDrag != null:
+                    MoveMenuDrag(p);
                     e.Use();
                     break;
                 case EventType.MouseDrag when _drag != null:
@@ -459,6 +516,8 @@ namespace RigBoard
                     break;
             }
             if (e.rawType == EventType.MouseUp && _linkFrom != null) EndLink(p, blocked);
+            if (e.rawType == EventType.MouseUp && _menuDrag != null) EndMenuDrag(blocked);
+            if (e.rawType == EventType.MouseUp) ReleasePlay();
             // 窓の外で離しても、つかんだままにならないように
             if (e.rawType == EventType.MouseUp && (_drag != null || _panning))
             {
@@ -482,6 +541,9 @@ namespace RigBoard
                     PushDown(n);
                     return;
                 }
+                var used = false;
+                ClickCodeButton(n, rect, p, ref used);
+                if (used) return;
                 if (n.Id == "avatar" && ClickFigure(n, p)) return;
                 if (Layout(n).State == 0)
                     foreach (var (block, row, sw) in BlockRects(n))
@@ -490,6 +552,11 @@ namespace RigBoard
                         if (block.SetOn != null && sw.Contains(p))
                         {
                             _deferred += () => block.SetOn(!block.On.Value);
+                            return;
+                        }
+                        if (block.Press != null)
+                        {
+                            _deferred += block.Press;
                             return;
                         }
                         if (block.IsGroup)
@@ -504,14 +571,14 @@ namespace RigBoard
                             };
                             return;
                         }
-                        Select(n.Id, block.Id);
+                        TrySelect(n.Id, block.Id);
                         return;
                     }
-                if (_selectedNode != n.Id) Select(n.Id, null);
+                if (_selectedNode != n.Id) TrySelect(n.Id, null);
                 if (p.y < rect.y + (Layout(n).State == 2 ? MiniHeight : HeaderHeight)) _drag = n.Id;
                 return;
             }
-            if (!ClickLink(p)) Select(null, null);
+            if (!ClickLink(p)) TrySelect(null, null);
         }
 
         private void Select(string node, string block)
@@ -559,8 +626,10 @@ namespace RigBoard
             if (human != null) DrawNode(human);
             DrawPartWires();
             if (human != null) DrawPartLabels(human);
+            if (human != null) DrawExtraMarks(human);
             foreach (var n in _nodes.Where(n => n != human)) DrawNode(n);
             DrawPendingLink();
+            DrawMenuDrag();
         }
 
         private Vector2 PortPosition(Node n, int index, bool output)
@@ -602,17 +671,18 @@ namespace RigBoard
             Fill(S(r), selected ? TextColor : Edge, radius, selected ? 2f : 1f);
             if (state == 2)
             {
-                Label(new Rect(r.x + 14f, r.y + 8f, r.width - 50f, 20f), $"{n.Category}・{n.Title}", _title, TextColor);
+                Label(new Rect(r.x + 14f, r.y + 8f, r.width - 82f, 20f), $"{n.Category}・{n.Title}", _title, TextColor);
             }
             else
             {
-                Label(new Rect(r.x + 14f, r.y + 5f, r.width - 50f, 16f), n.Category, _small, n.Color);
-                Label(new Rect(r.x + 14f, r.y + 21f, r.width - 50f, 22f), n.Title, _title, TextColor);
+                Label(new Rect(r.x + 14f, r.y + 5f, r.width - 82f, 16f), n.Category, _small, n.Color);
+                Label(new Rect(r.x + 14f, r.y + 21f, r.width - 82f, 22f), n.Title, _title, TextColor);
                 Fill(S(new Rect(r.x, r.y + HeaderHeight, r.width, 1f)), Edge);
             }
             var size = SizeButton(r);
             Fill(S(size), Edge, 5f * _zoom);
             Label(size, state == 2 ? "□" : "－", _pill, TextColor);
+            DrawCodeButton(n, r);
 
             for (int i = 0; i < n.Inputs.Length; i++)
             {
@@ -637,6 +707,7 @@ namespace RigBoard
                 DrawFigure(n);
                 y += FigureHeight + 6f;
             }
+            if (n.Id == "play" && Playing) DrawPlay(n);
             foreach (var line in n.Lines)
             {
                 Label(new Rect(r.x + 14f, y, r.width - 28f, LineHeight), line, _text, Muted);
@@ -664,6 +735,11 @@ namespace RigBoard
             {
                 var c = b.Swatch.Value;
                 Fill(S(new Rect(x, row.y + 6f, 12f, 12f)), new Color(c.r, c.g, c.b, 1f), 2f);
+                x += 18f;
+            }
+            if (b.Icon != null)
+            {
+                GUI.DrawTexture(S(new Rect(x - 4f, row.y + 3f, 18f, 18f)), b.Icon, ScaleMode.ScaleToFit, true);
                 x += 18f;
             }
             var right = row.xMax - 8f;

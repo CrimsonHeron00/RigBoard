@@ -66,7 +66,7 @@ namespace RigBoard
 
         private void BuildPerfNode()
         {
-            var node = new Node { Id = "perf", Category = "軽さチェック", Title = _perf == null ? "軽さ" : $"{RigBoardPerf.RatingLabel(_perf.Overall)}（{_perf.Overall}）", Color = new Color(0.75f, 0.85f, 0.55f), Column = 4 };
+            var node = new Node { Id = "perf", Category = "軽さチェック", Title = _perf == null ? "軽さ" : $"{RigBoardPerf.RatingLabel(_perf.Overall)}（{_perf.Overall}）", Color = new Color(0.75f, 0.85f, 0.55f), Column = 5 };
             node.Blocks.Add(new Block { Id = "perf:all", Title = _perf == null ? "測る…" : "まとめ・軽くする", Color = _perf == null ? new Color(0.30f, 0.40f, 0.24f) : RatingColor(_perf.Overall) });
             // 段階の悪いものから。軽いものは右の欄で見られる
             if (_perf != null)
@@ -142,7 +142,7 @@ namespace RigBoard
             EditorGUILayout.Space();
             EditorGUILayout.LabelField("軽くする", EditorStyles.boldLabel);
             // 隠してあり、メニューでも出せない物は、送るだけ無駄になる
-            var unused = _wear.Items.Where(i => i.Object != null && !i.Shown && i.Uploaded && i.Switch == null && i.Entry == null && !i.OtherToggle && !i.Gimmick).ToList();
+            var unused = _wear.Items.Where(i => i.Object != null && !i.Shown && i.Uploaded && i.Switch == null && i.Fury == null && i.Entry == null && !i.OtherToggle && !i.Gimmick).ToList();
             foreach (var item in unused)
                 using (new EditorGUILayout.HorizontalScope())
                 {

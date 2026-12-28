@@ -2,6 +2,7 @@
 
   python tools/listing.py check             公開できる状態か調べ、版の番号を出す
   python tools/listing.py pack 出力先        zip と、一覧に載せる情報を作る
+  python tools/listing.py booth 出力先       手で渡す zip を 2 つ作る（全部入りの有料版と、コードの展開を抜いた無料版）
   python tools/listing.py page 情報の場所 出力先  ALCOM / VCC が読む一覧と、配布ページを作る
 """
 import hashlib
@@ -67,6 +68,58 @@ def pack(out):
     (out / "package.json").write_text(json.dumps(info, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
+# 無料版に入れない物（コードの展開）。本体はこの 2 つがなくても動く
+PAID_ONLY = ["Editor/RigBoardCode.cs", "Editor/RigBoardWindow.Code.cs"]
+
+
+def free_text(name, text):
+    """無料版に入れる package.json と README。コードの展開の説明を抜く"""
+    def swap(old, new):
+        nonlocal text
+        if text.count(old) != 1:
+            sys.exit(f"{name} が変わっていて、無料版を作れません: {old[:40]}")
+        text = text.replace(old, new)
+
+    def drop(start, end):
+        begin = text.find(start)
+        stop = text.find(end, begin + 1)
+        if begin < 0 or stop < 0:
+            sys.exit(f"{name} が変わっていて、無料版を作れません: {start}")
+        swap(text[begin:stop], "")
+
+    if name == "package.json":
+        swap("リグボード（VRChat アバター用）", "リグボード 無料版（VRChat アバター用）")
+    else:
+        swap("# リグボード（VRChat アバター用）\n", "# リグボード 無料版（VRChat アバター用）\n\n**無料版です。** ノードの中身をコードで見て書き換える機能（`</>`）は入っていません。値は、ブロックと右の欄で変えられます。\n")
+        drop("## 入れ方（ALCOM）\n", "## 入れ方（zip）\n")
+        swap("## ツール・ギミックのノードと、コード\n", "## ツール・ギミックのノード\n")
+        drop("### コードに展開する\n", "## GoGoLoco と FaceEmo\n")
+        if "</>" in text.split("\n", 4)[4]:
+            sys.exit(f"{name} に、コードの展開の説明が残っています")
+    return text
+
+
+def booth(out):
+    folder, info = package()
+    out = Path(out)
+    out.mkdir(parents=True, exist_ok=True)
+    skip = {name + end for name in PAID_ONLY for end in ("", ".meta")}
+    missing = [name for name in skip if not (folder / name).exists()]
+    if missing:
+        sys.exit(f"無料版から抜くファイルが見つかりません: {missing}")
+    for free in (False, True):
+        with zipfile.ZipFile(out / f"RigBoard-{'free' if free else 'full'}-{info['version']}.zip", "w", zipfile.ZIP_DEFLATED) as z:
+            for path in sorted(p for p in folder.rglob("*") if p.is_file()):
+                name = path.relative_to(folder).as_posix()
+                if free and name in skip:
+                    continue
+                data = path.read_bytes()
+                if free and name in ("package.json", "README.md"):
+                    data = free_text(name, data.decode("utf-8").replace("\r\n", "\n")).encode("utf-8")
+                # 展開したフォルダを、そのまま Packages に入れられる形にする
+                z.writestr(f"{folder.name}/{name}", data)
+
+
 def page(source, out):
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
@@ -101,7 +154,7 @@ a {{ color: #8fc7ff }} code {{ background: #1b212b; padding: 4px 8px; border-rad
 
 
 if __name__ == "__main__":
-    commands = {"check": check, "pack": pack, "page": page}
+    commands = {"check": check, "pack": pack, "booth": booth, "page": page}
     if len(sys.argv) < 2 or sys.argv[1] not in commands:
         sys.exit(__doc__)
     commands[sys.argv[1]](*sys.argv[2:])

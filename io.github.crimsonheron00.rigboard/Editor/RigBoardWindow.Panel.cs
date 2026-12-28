@@ -63,10 +63,18 @@ namespace RigBoard
             var node = _nodes.Find(n => n.Id == _selectedNode);
             if (node == null) return;
             var id = _selectedBlock ?? "";
+            var drawn = false;
+            DrawExtraPanel(node.Id, ref drawn);
+            if (!drawn) DrawCodePanel(node, ref drawn);
+            if (drawn) return;
             if (node.Id == "motion") DrawMotionPanel();
             else if (node.Id == "faces") DrawFacePanel();
-            else if (node.Id == "triggers") DrawTriggerPanel(id);
+            else if (node.Id == "triggers" || node.Id == "conditions") DrawTriggerPanel(id);
             else if (node.Id == "wear") DrawWearPanel(id);
+            else if (node.Id == "menu") DrawMenuPanel(id);
+            else if (node.Id == "play") DrawPlayPanel();
+            else if (IsGimmickNode(node)) DrawGimmickPanel(node.Id);
+            else if (IsToolNode(node)) DrawToolPanel(node.Id, id);
             else if (node.Id == "perf") DrawPerfPanel(id);
             else if (node.Id == "avatar") DrawHumanPanel();
             else if (DrawBodyPanel(id))

@@ -9,3 +9,7 @@ Thumbs.db
 .vs/
 .vscode/
 __pycache__/
+
+# 手元だけで使う機能（公開版には入れない）
+*Recolor.cs
+*Recolor.cs.meta

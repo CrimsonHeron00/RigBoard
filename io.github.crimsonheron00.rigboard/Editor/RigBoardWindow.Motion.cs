@@ -64,7 +64,7 @@ namespace RigBoard
         private void BuildMotionNode()
         {
             if (_body.Human(HumanBodyBones.Hips) == null) return;
-            var node = new Node { Id = "motion", Category = "モーション", Title = _motion != null ? _motion.name : "IK でポーズを付ける", Color = MotionColor, Column = 4, Outputs = new[] { "動き" } };
+            var node = new Node { Id = "motion", Category = "モーション", Title = _motion != null ? _motion.name : "IK でポーズを付ける", Color = MotionColor, Column = 5, Outputs = new[] { "動き" } };
             var purple = new Color(0.40f, 0.30f, 0.62f);
             node.Blocks.Add(new Block
             {

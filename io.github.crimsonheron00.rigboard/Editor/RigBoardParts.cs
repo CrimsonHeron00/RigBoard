@@ -27,6 +27,7 @@ namespace RigBoard
         };
 
         private readonly Transform _root;
+        private readonly Dictionary<Transform, FuryLink> _links = new Dictionary<Transform, FuryLink>();
         private readonly Dictionary<Transform, BodyPart> _bones = new Dictionary<Transform, BodyPart>();
         private readonly Dictionary<string, BodyPart> _names = new Dictionary<string, BodyPart>();
 
@@ -38,6 +39,7 @@ namespace RigBoard
         {
             if (avatar == null) return;
             _root = avatar.transform;
+            foreach (var link in RigBoardFury.Links(avatar.gameObject)) _links[link.Bone] = link;
             var animator = avatar.GetComponent<Animator>();
             if (animator == null || !animator.isHuman) return;
             for (var b = HumanBodyBones.Hips; b < HumanBodyBones.LastBone; b++)
@@ -80,6 +82,13 @@ namespace RigBoard
                     t = proxy.target;
                     continue;
                 }
+                if (_links.TryGetValue(t, out var link))
+                {
+                    t = link.Target;
+                    continue;
+                }
+                for (var up = _links.Count > 0 ? t.parent : null; up != null && up != _root; up = up.parent)
+                    if (_links.TryGetValue(up, out link) && link.Recursive && _names.TryGetValue(link.NameOf(t), out part)) return part;
                 var merge = t.GetComponentInParent<ModularAvatarMergeArmature>(true);
                 if (merge != null)
                 {
@@ -158,6 +167,8 @@ namespace RigBoard
             // 仕掛けは、中の部品が付く骨で見る
             if (parts == BodyPart.None)
                 foreach (var proxy in item.Object.GetComponentsInChildren<ModularAvatarBoneProxy>(true)) parts |= Of(proxy.transform);
+            if (parts == BodyPart.None)
+                foreach (var link in _links.Values.Where(l => l.Bone.IsChildOf(item.Object.transform))) parts |= Of(link.Bone);
             return parts;
         }
 

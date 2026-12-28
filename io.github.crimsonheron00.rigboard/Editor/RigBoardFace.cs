@@ -127,6 +127,7 @@ namespace RigBoard
             foreach (var (controller, prefix) in Controllers(avatar))
                 foreach (var clip in controller.animationClips.Where(c => c != null).Distinct())
                 {
+                    if (AssetDatabase.GetAssetPath(clip).StartsWith(FolderOf(avatar) + "/")) continue; // FaceEmo に反映した、リグボードの表情
                     var bindings = AnimationUtility.GetCurveBindings(clip).Where(b => prefix + b.path == rig.Path && b.type != typeof(GameObject)).ToList();
                     if (!bindings.Any(b => b.propertyName.StartsWith("blendShape.") && !fixedShapes.Contains(b.propertyName))) continue;
                     bool moving = false, shows = false;
@@ -159,7 +160,7 @@ namespace RigBoard
             if (avatar.customizeAnimationLayers)
                 foreach (var layer in avatar.baseAnimationLayers)
                     if (layer.type == VRCAvatarDescriptor.AnimLayerType.FX && layer.animatorController != null) yield return (layer.animatorController, "");
-            foreach (var merge in avatar.GetComponentsInChildren<ModularAvatarMergeAnimator>(true))
+            foreach (var merge in avatar.GetComponentsInChildren<ModularAvatarMergeAnimator>(true).Where(RigBoardTool.Live))
             {
                 if (merge.animator == null || merge.layerType != VRCAvatarDescriptor.AnimLayerType.FX || merge.gameObject.name == HolderName) continue;
                 var prefix = "";
@@ -171,6 +172,7 @@ namespace RigBoard
                 }
                 yield return (merge.animator, prefix);
             }
+            foreach (var fury in RigBoardFury.Fx(avatar)) yield return fury;
         }
 
         public EditorCurveBinding Binding(string property) => EditorCurveBinding.FloatCurve(Path, typeof(SkinnedMeshRenderer), property);
@@ -266,10 +268,11 @@ namespace RigBoard
                 text.Append($"\n{f.name}|{f.Left}|{f.Right}|{f.InMenu}|{f.HoldBlink}|{f.HoldMouth}|");
                 foreach (var v in FullValues(f).OrderBy(v => v.Key, StringComparer.Ordinal)) text.Append(v.Key).Append('=').Append(v.Value.ToString("0.###")).Append(';');
             }
+            foreach (var c in ReadyConditions(faces)) text.Append($"\n条件|{(c.LeftNot ? "以外" : "")}{c.Left}|{(c.RightNot ? "以外" : "")}{c.Right}|{c.Face.name}");
             return "RigBoardFace:" + Hash128.Compute(text.ToString());
         }
 
-        private static bool Used(RigBoardFace f) => f.Left != 0 || f.Right != 0 || f.InMenu;
+        private bool Used(RigBoardFace f) => f.Left != 0 || f.Right != 0 || f.InMenu || ReadyConditions(new List<RigBoardFace> { f }).Count > 0;
 
         public bool UpToDate(List<RigBoardFace> faces)
         {
@@ -277,6 +280,58 @@ namespace RigBoard
             var holder = HolderOf(Avatar);
             if (!faces.Any(Used)) return holder == null;
             return holder != null && importer != null && importer.userData == Signature(faces);
+        }
+
+        // ---------------------------------------------------------------------
+        // FaceEmo を使っているアバターでは、FaceEmo の設定へ書き込む
+        // ---------------------------------------------------------------------
+
+        /// <summary>反映した内容の目印。FaceEmo が作る動きで変わる値（元からある表情が触る値）は入れない</summary>
+        private string FaceEmoSignature(List<RigBoardFace> faces)
+        {
+            var text = new System.Text.StringBuilder();
+            foreach (var f in faces.Where(Used))
+            {
+                text.Append($"\n{f.name}|{f.Left}|{f.Right}|{f.InMenu}|{f.HoldBlink}|{f.HoldMouth}|");
+                foreach (var v in f.ToTable().OrderBy(v => v.Key, StringComparer.Ordinal)) text.Append(v.Key).Append('=').Append(v.Value.ToString("0.###")).Append(';');
+            }
+            foreach (var c in ReadyConditions(faces)) text.Append($"\n条件|{(c.LeftNot ? "以外" : "")}{c.Left}|{(c.RightNot ? "以外" : "")}{c.Right}|{c.Face.name}");
+            return Hash128.Compute(text.ToString()).ToString();
+        }
+
+        public bool UpToDateInFaceEmo(List<RigBoardFace> faces, GameObject launcher)
+        {
+            var ours = RigBoardFaceEmo.HasOurs(launcher);
+            if (HolderOf(Avatar) != null) return false;
+            if (!faces.Any(Used)) return !ours;
+            var rules = RigBoardRules.Load(Avatar);
+            return ours && rules != null && rules.FaceEmoSignature == FaceEmoSignature(faces) && RigBoardFaceEmo.Applied(launcher) && Avatar.transform.Find("FaceEmoPrefab") != null;
+        }
+
+        /// <summary>表情を FaceEmo へ書き込み、アバターに適用する。戻り値は、できなかった理由（できたら null）と、反映した数</summary>
+        public (string Error, int Count) InstallToFaceEmo(List<RigBoardFace> faces, GameObject launcher)
+        {
+            var used = faces.Where(Used).ToList();
+            if (used.Count == 0 && !RigBoardFaceEmo.HasOurs(launcher))
+            {
+                Remove();
+                return (null, 0);
+            }
+            foreach (var face in used) Export(face);
+            var rules = RigBoardRules.LoadOrCreate(Avatar);
+            var usual = rules.FaceEmoUsual;
+            var error = RigBoardFaceEmo.WriteFaces(launcher, used, ReadyConditions(used), ref usual);
+            if (error != null) return (error, 0);
+            rules.FaceEmoUsual = usual;
+            EditorUtility.SetDirty(rules);
+            error = RigBoardFaceEmo.Apply(launcher);
+            if (error == null)
+            {
+                rules.FaceEmoSignature = FaceEmoSignature(faces);
+                Remove(); // 前に重ねていた分が残ると、FaceEmo の表情が隠れる
+            }
+            AssetDatabase.SaveAssetIfDirty(rules);
+            return (error, used.Count);
         }
 
         public void Remove()
@@ -314,6 +369,8 @@ namespace RigBoard
             RigBoardBody.Changed(merge);
             BuildMenu(merge.gameObject, used.Where(f => f.InMenu).ToList());
             foreach (var face in faces) AssetDatabase.SaveAssetIfDirty(face);
+            var rules = RigBoardRules.Load(Avatar);
+            if (rules != null) AssetDatabase.SaveAssetIfDirty(rules);
             return used.Count;
         }
 
@@ -369,28 +426,36 @@ namespace RigBoard
             var release = machine.AddState("解除", new Vector3(300f, 60f));
             Track(release, VRC_AnimatorTrackingControl.TrackingType.Tracking, VRC_AnimatorTrackingControl.TrackingType.Tracking);
 
-            var leftUsed = Bits(faces.Aggregate(0, (a, f) => a | f.Left));
-            var rightUsed = Bits(faces.Aggregate(0, (a, f) => a | f.Right));
             var menu = faces.Where(f => f.InMenu).ToList();
-            for (int i = 0; i < faces.Count; i++)
+            var states = new List<AnimatorState>();
+            foreach (var face in faces)
             {
-                var face = faces[i];
-                var state = machine.AddState(face.name.Replace('.', '_'), new Vector3(600f, i * 60f));
+                var state = machine.AddState(face.name.Replace('.', '_'), new Vector3(600f, states.Count * 60f));
                 state.motion = face.Clip;
                 Track(state, face.HoldBlink ? VRC_AnimatorTrackingControl.TrackingType.Animation : VRC_AnimatorTrackingControl.TrackingType.Tracking,
                     face.HoldMouth ? VRC_AnimatorTrackingControl.TrackingType.Animation : VRC_AnimatorTrackingControl.TrackingType.Tracking);
-                void Enter(params (AnimatorConditionMode Mode, int Value, string Name)[] conditions) => Conditions(machine.AddAnyStateTransition(state), conditions);
+                states.Add(state);
+                if (face.InMenu) Conditions(machine.AddAnyStateTransition(state), new[] { (AnimatorConditionMode.Equals, menu.IndexOf(face) + 1, Parameter) });
+            }
 
-                // メニュー → 左手 → 右手 の順に優先
-                if (face.InMenu) Enter((AnimatorConditionMode.Equals, menu.IndexOf(face) + 1, Parameter));
-                foreach (var g in Bits(face.Left)) Enter((AnimatorConditionMode.Equals, 0, Parameter), (AnimatorConditionMode.Equals, g, "GestureLeft"));
-                foreach (var g in Bits(face.Right))
-                    Enter(new[] { (AnimatorConditionMode.Equals, 0, Parameter), (AnimatorConditionMode.Equals, g, "GestureRight") }
-                        .Concat(leftUsed.Select(l => (AnimatorConditionMode.NotEqual, l, "GestureLeft"))).ToArray());
-
-                Conditions(state.AddTransition(release), new[] { (AnimatorConditionMode.Equals, 0, Parameter) }
-                    .Concat(leftUsed.Select(l => (AnimatorConditionMode.NotEqual, l, "GestureLeft")))
-                    .Concat(rightUsed.Select(r => (AnimatorConditionMode.NotEqual, r, "GestureRight"))).ToArray());
+            // 左手の形ごとに、右手の形で何が出るかを調べて線にする。名指しされていない左手の形は、まとめて 1 つに扱う
+            var conditions = ReadyConditions(faces);
+            var named = Bits(faces.Aggregate(0, (a, f) => a | f.Left) | conditions.Aggregate(0, (a, c) => a | c.Left));
+            void Go(int winner, (AnimatorConditionMode, int, string)[] when)
+            {
+                if (winner >= 0) Conditions(machine.AddAnyStateTransition(states[winner]), when);
+                else // 出す表情がなければ、出ている表情を解除する（待機中は何もしない）
+                    foreach (var state in states) Conditions(state.AddTransition(release), when);
+            }
+            foreach (var left in named.Append(0))
+            {
+                var hand = new[] { (AnimatorConditionMode.Equals, 0, Parameter) }
+                    .Concat(left != 0 ? new[] { (AnimatorConditionMode.Equals, left, "GestureLeft") } : named.Select(l => (AnimatorConditionMode.NotEqual, l, "GestureLeft"))).ToList();
+                var usual = Winner(faces, conditions, left, 0);
+                var special = Enumerable.Range(1, 7).Where(r => Winner(faces, conditions, left, r) != usual).ToList();
+                var others = hand.Concat(special.Select(r => (AnimatorConditionMode.NotEqual, r, "GestureRight"))).ToArray();
+                Go(usual, others);
+                foreach (var r in special) Go(Winner(faces, conditions, left, r), hand.Append((AnimatorConditionMode.Equals, r, "GestureRight")).ToArray());
             }
             EditorUtility.SetDirty(controller);
             AssetDatabase.SaveAssetIfDirty(controller);
@@ -398,6 +463,21 @@ namespace RigBoard
             importer.userData = Signature(faces);
             importer.SaveAndReimport();
             return AssetDatabase.LoadAssetAtPath<AnimatorController>(path);
+        }
+
+        /// <summary>その両手の形で出る表情の番号。優先は 条件（上から）→ 左手 → 右手。なければ -1</summary>
+        private static int Winner(List<RigBoardFace> faces, List<RigBoardCondition> conditions, int left, int right)
+        {
+            var condition = conditions.Find(c => c.Fits(left, right));
+            if (condition != null) return faces.IndexOf(condition.Face);
+            var byLeft = left == 0 ? -1 : faces.FindIndex(f => (f.Left & 1 << left) != 0);
+            return byLeft >= 0 || right == 0 ? byLeft : faces.FindIndex(f => (f.Right & 1 << right) != 0);
+        }
+
+        private List<RigBoardCondition> ReadyConditions(List<RigBoardFace> faces)
+        {
+            var rules = RigBoardRules.Load(Avatar);
+            return rules == null ? new List<RigBoardCondition>() : rules.Conditions.Where(c => c.Ready && faces.Contains(c.Face)).ToList();
         }
 
         private static List<int> Bits(int mask) => Enumerable.Range(1, 7).Where(g => (mask & 1 << g) != 0).ToList();
@@ -424,16 +504,22 @@ namespace RigBoard
         private static void BuildMenu(GameObject holder, List<RigBoardFace> faces)
         {
             foreach (var child in holder.transform.Cast<Transform>().ToList()) Undo.DestroyObjectImmediate(child.gameObject);
-            var old = new Component[] { holder.GetComponent<ModularAvatarMenuInstaller>(), holder.GetComponent<ModularAvatarMenuItem>(), holder.GetComponent<ModularAvatarParameters>() };
+            var old = new Component[] { holder.GetComponent<ModularAvatarMenuItem>(), holder.GetComponent<ModularAvatarParameters>() };
             foreach (var c in old)
                 if (c != null) Undo.DestroyObjectImmediate(c);
-            if (faces.Count == 0) return;
+            // メニューのノードで決めた置き場所が外れないように、メニューに足す部品は作り直さずに使い続ける
+            var installer = holder.GetComponent<ModularAvatarMenuInstaller>();
+            if (faces.Count == 0)
+            {
+                if (installer != null) Undo.DestroyObjectImmediate(installer);
+                return;
+            }
             var parameters = Undo.AddComponent<ModularAvatarParameters>(holder);
             parameters.parameters.Add(new ParameterConfig
             {
                 nameOrPrefix = Parameter, remapTo = "", syncType = ParameterSyncType.Int, bitWidth = MenuBits(faces.Count), saved = false, defaultValue = 0f, hasExplicitDefaultValue = true,
             });
-            Undo.AddComponent<ModularAvatarMenuInstaller>(holder);
+            if (installer == null) Undo.AddComponent<ModularAvatarMenuInstaller>(holder);
             var root = Undo.AddComponent<ModularAvatarMenuItem>(holder);
             root.Control = new VRCExpressionsMenu.Control { name = HolderName, type = VRCExpressionsMenu.Control.ControlType.SubMenu };
             root.MenuSource = SubmenuSource.Children;
