@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28",
+ "updated": "2026-12-30",
  "tools": [
   {
    "id": "jp.lilxyzw.liltoon",
@@ -12,7 +12,13 @@
    "link": "https://github.com/lilxyzw/lilToon",
    "downloads": 3583526,
    "stars": 1652,
-   "parts": []
+   "parts": [],
+   "when": "アバターや服が lilToon を使っているとき（とても多いです）。リグボードにも必要です。",
+   "skip": "",
+   "how": [
+    "入れるだけで、lilToon のマテリアルが正しく表示される",
+    "自分で変えるときは、マテリアルのシェーダーを lilToon にする"
+   ]
   },
   {
    "id": "nadena.dev.modular-avatar",
@@ -25,7 +31,14 @@
    "link": "https://github.com/bdunderscore/modular-avatar",
    "downloads": 2629039,
    "stars": 854,
-   "parts": []
+   "parts": [],
+   "when": "「MA 対応」と書かれた服やギミックを付けるとき。リグボードにも必要です。",
+   "skip": "",
+   "how": [
+    "服をアバターの中に入れ、服を右クリックして Modular Avatar > Setup Outfit を選ぶ",
+    "設定ずみのギミックは、アバターの中に入れるだけ",
+    "そのままアップロードする（組み込みは、アップロードのときに自動）"
+   ]
   },
   {
    "id": "vrchat.blackstartx.gesture-manager",
@@ -38,7 +51,13 @@
    "link": "https://github.com/BlackStartx/VRC-Gesture-Manager",
    "downloads": 2509374,
    "stars": 422,
-   "parts": []
+   "parts": [],
+   "when": "再生モードで、本物に近い形のメニューや手の形を試したいとき。",
+   "skip": "表情やメニューを軽く確かめるだけなら、リグボードの「メニューで動かす」で足ります。",
+   "how": [
+    "上のメニューの Tools > Gesture Manager Emulator を押す",
+    "Unity を再生し、ヒエラルキーで GestureManager を選ぶ"
+   ]
   },
   {
    "id": "dev.vrlabs.av3manager",
@@ -51,7 +70,13 @@
    "link": "https://github.com/VRLabs/Avatars-3.0-Manager",
    "downloads": 1792158,
    "stars": 291,
-   "parts": []
+   "parts": [],
+   "when": "アニメーターやパラメーターを、自分で直接つなぎ合わせるとき。",
+   "skip": "MA や VRCFury 対応の物だけを使うなら、要りません。",
+   "how": [
+    "上のメニューの VRLabs > Avatars 3.0 Manager を開く",
+    "アバターを入れ、したい作業を選ぶ（元のファイルが変わることがあるので、先に控えを取る）"
+   ]
   },
   {
    "id": "jp.suzuryg.face-emo",
@@ -64,7 +89,13 @@
    "link": "https://github.com/suzuryg/face-emo",
    "downloads": 1756786,
    "stars": 120,
-   "parts": []
+   "parts": [],
+   "when": "手の形ごとの表情を、たくさん細かく決めたいとき。",
+   "skip": "リグボードの表情のノードで足りていれば、要りません。",
+   "how": [
+    "「FaceEmo」のノードで「FaceEmo を使い始める」を押す",
+    "表情を決めて、アバターに反映する"
+   ]
   },
   {
    "id": "com.anatawa12.avatar-optimizer",
@@ -83,6 +114,12 @@
      "title": "自動で軽くする",
      "root": true
     }
+   ],
+   "when": "アバターが重いとき。見た目を保ったまま軽くしたい人は、まずこれを。",
+   "skip": "d4rkAvatarOptimizer を使っているなら、同じ役目なので、どちらか 1 つで足ります。",
+   "how": [
+    "下の「付ける: 自動で軽くする」を押す",
+    "そのままアップロードする（軽くするのは、アップロードのときに自動）"
    ]
   },
   {
@@ -96,7 +133,13 @@
    "link": "https://github.com/lyuma/Av3Emulator",
    "downloads": 1211050,
    "stars": 585,
-   "parts": []
+   "parts": [],
+   "when": "再生モードで、アニメーターの中の動きまで細かく調べたいとき。",
+   "skip": "Gesture Manager があれば、ふつうは要りません。",
+   "how": [
+    "上のメニューの Tools > Avatars 3.0 Emulator > Enable を押す",
+    "Unity を再生する"
+   ]
   },
   {
    "id": "com.github.kurotu.vrc-quest-tools",
@@ -115,6 +158,13 @@
      "title": "Android 用に変換する設定",
      "root": true
     }
+   ],
+   "when": "Quest やスマートフォン（Android）の人にも、アバターを見せたいとき。",
+   "skip": "PC の人だけに見せるなら、要りません。",
+   "how": [
+    "下の「付ける: Android 用に変換する設定」を押し、設定を確かめる",
+    "VRChat SDK の画面で、作る先を Android に切り替える（Unity に Android 用の部品が必要）",
+    "アップロードする（変換は、このときに自動。元のマテリアルはそのまま）"
    ]
   },
   {
@@ -128,7 +178,13 @@
    "link": "https://github.com/whiteflare/Unlit_WF_ShaderSuite",
    "downloads": 1052549,
    "stars": 308,
-   "parts": []
+   "parts": [],
+   "when": "使いたいアバターや服の説明に「UnlitWF が必要」と書いてあるとき。",
+   "skip": "lilToon だけを使っているなら、要りません。",
+   "how": [
+    "入れるだけで、UnlitWF のマテリアルが正しく表示される",
+    "自分で変えるときは、マテリアルのシェーダーを UnlitWF にする"
+   ]
   },
   {
    "id": "d4rkpl4y3r.d4rkavataroptimizer",
@@ -147,6 +203,13 @@
      "title": "自動で軽くする",
      "root": true
     }
+   ],
+   "when": "アバターが重く、メッシュやマテリアルをまとめて減らしたいとき。",
+   "skip": "AAO: Avatar Optimizer を使っているなら、同じ役目なので、どちらか 1 つで足ります。",
+   "how": [
+    "下の「付ける: 自動で軽くする」を押す",
+    "そのままアップロードする（軽くするのは、アップロードのときに自動）",
+    "ゲーム内で見た目がおかしいときは、設定を Standard に戻す"
    ]
   },
   {
@@ -173,6 +236,12 @@
      "type": "net.narazaka.avatarmenucreator.components.AvatarRadialMenuCreator",
      "title": "つまみのメニュー"
     }
+   ],
+   "when": "服や小物の入切・着せ替えのメニューを、細かい設定で作りたいとき。",
+   "skip": "ただの入切なら、リグボードの「衣装・小物」のノードで足ります。",
+   "how": [
+    "下の「付ける: 入切のメニュー」などを押す",
+    "できたノードか、インスペクターで、動かす物を選ぶ"
    ]
   },
   {
@@ -186,7 +255,13 @@
    "link": "https://github.com/Adjerry91/VRCFaceTracking-Templates",
    "downloads": 589501,
    "stars": 307,
-   "parts": []
+   "parts": [],
+   "when": "顔の動きを読み取る機器を持っていて、対応した顔のアバターを使うとき。",
+   "skip": "機器がない人、対応していないアバターでは、入れても動きません。",
+   "how": [
+    "アバターの顔が、どの方式に対応しているかを販売ページで確かめる",
+    "説明のページを見て、合うプレハブを下のボタンで付ける"
+   ]
   },
   {
    "id": "jp.lilxyzw.avatar-utils",
@@ -199,7 +274,13 @@
    "link": "https://github.com/lilxyzw/lilAvatarUtils",
    "downloads": 475356,
    "stars": 144,
-   "parts": []
+   "parts": [],
+   "when": "使っているテクスチャやマテリアルを、一覧で見直したいとき。",
+   "skip": "",
+   "how": [
+    "上のメニューの Tools > lilAvatarUtils を開く",
+    "アバターを入れると、一覧が出る"
+   ]
   },
   {
    "id": "dev.limitex.avatar-compressor",
@@ -218,6 +299,13 @@
      "title": "テクスチャを小さくする",
      "root": true
     }
+   ],
+   "when": "テクスチャの容量（VRAM）が大きくて、重いとき。",
+   "skip": "軽さチェックで、テクスチャが問題になっていなければ、要りません。",
+   "how": [
+    "下の「付ける: テクスチャを小さくする」を押す",
+    "できたノードかインスペクターで、強さを選ぶ",
+    "そのままアップロードする（小さくするのは、アップロードのときに自動）"
    ]
   },
   {
@@ -231,7 +319,13 @@
    "link": "https://github.com/Thryrallo/VRC-Avatar-Performance-Tools",
    "downloads": 377458,
    "stars": 426,
-   "parts": []
+   "parts": [],
+   "when": "どのテクスチャが容量を使っているかを、調べたいとき。",
+   "skip": "",
+   "how": [
+    "上のメニューの Thry > Avatar > VRAM を開く",
+    "アバターを入れると、大きい順に出る（調べるだけ。軽くはならない）"
+   ]
   },
   {
    "id": "io.github.rurre.pumkinsavatartools",
@@ -244,7 +338,13 @@
    "link": "https://github.com/rurre/PumkinsAvatarTools",
    "downloads": 340333,
    "stars": 832,
-   "parts": []
+   "parts": [],
+   "when": "別のアバターへ、部品の設定をまとめて写したいとき。",
+   "skip": "MA 対応の服を着せるだけなら、要りません。",
+   "how": [
+    "上のメニューの Tools > Pumkin > Avatar Tools を開く",
+    "写す元と写す先を選ぶ（先に控えを取る）"
+   ]
   },
   {
    "id": "net.narazaka.vrchat.floor-adjuster",
@@ -257,7 +357,14 @@
    "link": "https://github.com/Narazaka/FloorAdjuster",
    "downloads": 267349,
    "stars": 57,
-   "parts": []
+   "parts": [],
+   "when": "ゲーム内で、足が床から浮く・沈むとき。",
+   "skip": "高さが合っているなら、要りません。",
+   "how": [
+    "ヒエラルキーでアバターを右クリックし、Setup FloorAdjuster を選ぶ",
+    "できた FloorAdjuster を上下に動かし、床の高さに合わせる",
+    "そのままアップロードする"
+   ]
   },
   {
    "id": "net.rs64.tex-trans-tool",
@@ -275,6 +382,12 @@
      "type": "net.rs64.TexTransTool.TextureAtlas.AtlasTexture",
      "title": "テクスチャをまとめる"
     }
+   ],
+   "when": "テクスチャに絵や模様を重ねたい、何枚かを 1 枚にまとめたいとき。",
+   "skip": "使い方を覚える必要があります。軽くしたいだけなら、AAO: Avatar Optimizer が簡単です。",
+   "how": [
+    "説明のページで、したいことに合う部品を調べる",
+    "下のボタンで部品を付け、対象を選ぶ"
    ]
   },
   {
@@ -288,7 +401,12 @@
    "link": "https://github.com/MochiesCode/Mochies-Unity-Shaders",
    "downloads": 237868,
    "stars": 573,
-   "parts": []
+   "parts": [],
+   "when": "水・ガラス・画面効果などの、特別な見た目を作りたいとき。",
+   "skip": "ふつうのアバターには要りません。",
+   "how": [
+    "マテリアルのシェーダーを、Mochie の中から選ぶ"
+   ]
   },
   {
    "id": "io.github.azukimochi.light-limit-changer",
@@ -301,7 +419,14 @@
    "link": "https://github.com/Azukimochi/LightLimitChangerForMA",
    "downloads": 219724,
    "stars": 45,
-   "parts": []
+   "parts": [],
+   "when": "暗いワールドで黒くなる、明るいワールドで白くなるのを、メニューで直したいとき。",
+   "skip": "",
+   "how": [
+    "下の「付ける: Light Limit Changer」を押す",
+    "そのままアップロードする",
+    "ゲーム内のメニューで、明るさを変える"
+   ]
   },
   {
    "id": "com.hhotatea.avatar-pose-library",
@@ -314,7 +439,13 @@
    "link": "https://github.com/HhotateA/AvatarPoseLibrary",
    "downloads": 215514,
    "stars": 39,
-   "parts": []
+   "parts": [],
+   "when": "たくさんのポーズをメニューに入れたいとき。リグボードで作ったモーションをメニューに登録するときにも使います。",
+   "skip": "モーションを作らず、ポーズ集も使わないなら、要りません。",
+   "how": [
+    "リグボードの「IK でポーズを付ける」でモーションを作り、メニューに登録する",
+    "配られているポーズ集は、プレハブをアバターの中に入れる"
+   ]
   },
   {
    "id": "jp.lilxyzw.lilycalinventory",
@@ -336,6 +467,12 @@
      "type": "jp.lilxyzw.lilycalinventory.runtime.CostumeChanger",
      "title": "着せ替えのメニュー"
     }
+   ],
+   "when": "服や小物の入切・着せ替えのメニューを作りたいとき。",
+   "skip": "AvatarMenuCreator と役目が似ています。どちらか 1 つで足ります。",
+   "how": [
+    "下の「付ける: 入切のメニュー」などを押す",
+    "できたノードか、インスペクターで、動かす物を選ぶ"
    ]
   },
   {
@@ -354,20 +491,14 @@
      "type": "Meshia.MeshSimplification.Ndmf.MeshiaCascadingAvatarMeshSimplifier",
      "title": "アバター全体の細かさを減らす"
     }
+   ],
+   "when": "ポリゴン数が多すぎて、重いとき。",
+   "skip": "軽さチェックで、ポリゴン数が問題になっていなければ、要りません。減らしすぎると、形が崩れます。",
+   "how": [
+    "下の「付ける: アバター全体の細かさを減らす」を押す",
+    "インスペクターで目標の数を決め、画面で形を確かめる",
+    "そのままアップロードする"
    ]
-  },
-  {
-   "id": "jp.lilxyzw.ndmfmeshsimplifier",
-   "title": "lilNDMFMeshSimplifier",
-   "kind": "軽くする",
-   "note": "メッシュの細かさを減らして軽くする（メッシュに付ける）",
-   "author": "",
-   "version": "0.3.0",
-   "listing": "https://lilxyzw.github.io/vpm-repos/vpm.json",
-   "link": "https://github.com/lilxyzw/lilNDMFMeshSimplifier",
-   "downloads": 97026,
-   "stars": 54,
-   "parts": []
   },
   {
    "id": "enitimeago.non-destructive-mmd",
@@ -380,7 +511,13 @@
    "link": "https://github.com/enitimeago/make-it-mmd",
    "downloads": 76375,
    "stars": 54,
-   "parts": []
+   "parts": [],
+   "when": "MMD のダンスワールドで、表情を動かしたいとき。",
+   "skip": "ダンスワールドに行かないなら、要りません。",
+   "how": [
+    "下の「付ける: MIM Make MMD BlendShapes」を押す",
+    "インスペクターで、MMD の表情と、アバターの表情を結び付ける"
+   ]
   },
   {
    "id": "jp.sigmal00.uzumore-shader",
@@ -393,7 +530,13 @@
    "link": "https://github.com/sigmal00/UzumoreShaderVPM",
    "downloads": 34812,
    "stars": 80,
-   "parts": []
+   "parts": [],
+   "when": "服がカメラや壁にめり込んで、消えて見えるとき、または服の説明に必要と書いてあるとき。",
+   "skip": "",
+   "how": [
+    "マテリアルを右クリックし、UzumoreShader > Copy & Convert material to UzumoreShader を選ぶ（元が残る）",
+    "できたマテリアルを、服に付け替える"
+   ]
   },
   {
    "id": "com.vrcfury.vrcfury",
@@ -406,7 +549,13 @@
    "link": "https://github.com/VRCFury/VRCFury",
    "downloads": 12381,
    "stars": 469,
-   "parts": []
+   "parts": [],
+   "when": "「VRCFury 対応」と書かれた服やギミックを使うとき。",
+   "skip": "VRCFury 用の物を使わないなら、要りません。",
+   "how": [
+    "対応のプレハブを、アバターの中に入れる",
+    "そのままアップロードする（組み込みは、アップロードのときに自動）"
+   ]
   }
  ]
 }

@@ -51,6 +51,7 @@ namespace RigBoard
     {
         private const string Own = "io.github.crimsonheron00.rigboard";
         private const string Want = "RigBoard.Desk.Want";
+        private const string Listed = "RigBoard.Desk.Listed";
 
         private static List<DeskTool> _tools;
         private static IEnumerator<string> _scan;
@@ -368,6 +369,23 @@ namespace RigBoard
             if (Uri.TryCreate(url, UriKind.Absolute, out var u) && u.Scheme == "https") return "vcc://vpm/addRepo?url=" + Uri.EscapeDataString(url);
             error = "https:// で始まる、一覧の URL（index.json など）を入れてください";
             return null;
+        }
+
+        /// <summary>おすすめのツールを配っている一覧を、ALCOM へ渡す。足されたら Added で分かる</summary>
+        public static string AddRepository(CatalogTool tool)
+        {
+            var error = AddRepository(tool.Listing);
+            if (error == null) SessionState.SetString(Listed, tool.Id);
+            return error;
+        }
+
+        /// <summary>頼んだ一覧が ALCOM に足されていたら、1 回だけ返す（ツールは、まだ入っていない）</summary>
+        public static CatalogTool Added()
+        {
+            var id = SessionState.GetString(Listed, "");
+            if (id.Length == 0 || Offers?.Any(o => o.Id == id) != true) return null;
+            SessionState.EraseString(Listed);
+            return RigBoardCatalog.Find(id);
         }
 
         /// <summary>ALCOM に頼んだツールが入っていたら、1 回だけ返す（入ると Unity が読み込み直すので、頼んだことは SessionState に残す）</summary>

@@ -18,6 +18,10 @@ namespace RigBoard
         public string Title;
         public string Kind;
         public string Note;
+        /// <summary>どんなときに使うか、要らないのはどんなときか、入れた後にすること</summary>
+        public string When;
+        public string Skip;
+        public readonly List<string> How = new List<string>();
         public string Author;
         public string Version;
         /// <summary>作者が配っている一覧の URL。ALCOM に最初から入っている物は null</summary>
@@ -120,12 +124,13 @@ namespace RigBoard
                 if (!(Word(t["id"]) is string id) || !(Word(t["title"]) is string title)) continue;
                 var tool = new CatalogTool
                 {
-                    Id = id, Title = title, Kind = Word(t["kind"]) ?? "ツール", Note = Word(t["note"]), Author = Word(t["author"]), Version = Word(t["version"]),
+                    Id = id, Title = title, Kind = Word(t["kind"]) ?? "ツール", Note = Word(t["note"]), When = Word(t["when"]), Skip = Word(t["skip"]), Author = Word(t["author"]), Version = Word(t["version"]),
                     Listing = Web(t["listing"]), Link = Web(t["link"]), Downloads = t["downloads"]?.Type == JTokenType.Integer ? (long)t["downloads"] : 0,
                 };
                 if (t["parts"] is JArray parts)
                     foreach (var p in parts.OfType<JObject>())
                         if (Word(p["type"]) is string type) tool.Parts.Add((type, Word(p["title"]) ?? type.Split('.').Last(), p["root"]?.Type == JTokenType.Boolean && (bool)p["root"]));
+                if (t["how"] is JArray how) tool.How.AddRange(how.Select(Word).Where(h => h != null));
                 found.Add(tool);
             }
             return found.Count > 0 ? found : null;

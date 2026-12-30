@@ -86,9 +86,9 @@ namespace RigBoard
             if (rest.Count > 0 && Group("desk:rest", "入っているだけ", $"{rest.Count} 個"))
                 foreach (var tool in rest) node.Blocks.Add(new Block { Id = ToolBlock(tool), Title = DeskTitle(tool), Tail = tool.Version, Color = light, Depth = 1 });
             var popular = RigBoardDesk.Popular;
-            if (popular.Count > 0 && Group("desk:hot", "人気のツール", $"{popular.Count} 個"))
-                foreach (var t in popular) node.Blocks.Add(new Block { Id = "desk:hot:" + t.Id, Title = t.Title, Detail = t.Kind, Tail = RigBoardCatalog.Count(t.Downloads), Color = light, Depth = 1 });
             var offers = RigBoardDesk.Offers;
+            if (popular.Count > 0 && Group("desk:hot", "人気のツール", $"{popular.Count} 個"))
+                foreach (var t in popular) node.Blocks.Add(new Block { Id = "desk:hot:" + t.Id, Title = t.Title, Detail = t.Kind + (t.Listing != null && offers != null && offers.Any(o => o.Id == t.Id) ? "・一覧は追加ずみ（まだ入っていない）" : ""), Tail = RigBoardCatalog.Count(t.Downloads), Color = light, Depth = 1 });
             if (offers == null) node.Lines.Add("ALCOM の一覧を読んでいます…");
             else if (offers.Count > 0 && Group("desk:get", "ALCOM で入れられる", $"{offers.Count} 個"))
                 foreach (var repo in offers.GroupBy(o => o.Repository))
@@ -97,11 +97,17 @@ namespace RigBoard
             node.Blocks.Add(new Block { Id = "desk:add", Title = "+ 追加リポジトリを足す", Color = dark });
             _nodes.Add(node);
 
+            if (RigBoardDesk.Added() is CatalogTool added)
+            {
+                if (!opened.Contains("desk:hot")) opened.Add("desk:hot");
+                ShowNotification(new GUIContent("一覧を追加しました。ツールはまだ入っていません。次は「ALCOM で入れる」です"));
+                _deferred += () => TrySelect(DeskId, "desk:hot:" + added.Id);
+            }
             var arrived = RigBoardDesk.Arrived();
             if (arrived == null) return;
             foreach (var id in new[] { "desk:idle", "desk:rest" })
                 if (!opened.Contains(id)) opened.Add(id);
-            ShowNotification(new GUIContent(arrived.Title + " が入りました"));
+            ShowNotification(new GUIContent(arrived.Title + " が入りました。使い方は右の欄に出ます"));
             _deferred += () => TrySelect(DeskId, ToolBlock(arrived));
         }
 
@@ -157,18 +163,56 @@ namespace RigBoard
             EditorGUILayout.LabelField(tool.Title, EditorStyles.boldLabel);
             EditorGUILayout.LabelField(tool.Kind + (tool.Author != null ? "・" + tool.Author : "") + (tool.Downloads > 0 ? $"\nダウンロード {tool.Downloads:N0} 回" : ""), _panelText);
             if (tool.Note != null) EditorGUILayout.LabelField(tool.Note, _panelText);
+            DrawAdvice(tool);
             EditorGUILayout.Space();
+            EditorGUILayout.LabelField("入れ方", EditorStyles.boldLabel);
             var offers = RigBoardDesk.Offers;
             if (offers == null) EditorGUILayout.LabelField("ALCOM の一覧を読んでいます…", _panelText);
-            else if (tool.Listing == null || offers.Any(o => o.Id == tool.Id)) DrawManagerButton(tool.Id, offers.Find(o => o.Id == tool.Id)?.Title ?? tool.Title);
+            else if (tool.Listing == null || offers.Any(o => o.Id == tool.Id))
+            {
+                if (tool.Listing != null) EditorGUILayout.HelpBox("作者の一覧は、もうALCOMにあります。ツールは、まだこのプロジェクトに入っていません。", MessageType.Info);
+                DrawManagerButton(tool.Id, offers.Find(o => o.Id == tool.Id)?.Title ?? tool.Title);
+            }
             else
             {
-                if (GUILayout.Button("作者の一覧を ALCOM に追加", GUILayout.Height(28f))) _deferred += () => Tell(RigBoardDesk.AddRepository(tool.Listing));
-                EditorGUILayout.LabelField("このツールを配っている一覧（追加リポジトリ）が、まだ ALCOM にありません。ボタンを押すと ALCOM が開くので、内容を確かめて追加してください。Unity に戻ると、ここが「ALCOM で入れる」に変わります。\n\n" + tool.Listing, _panelText);
+                if (GUILayout.Button("作者の一覧を ALCOM に追加", GUILayout.Height(28f))) _deferred += () => Tell(RigBoardDesk.AddRepository(tool));
+                EditorGUILayout.LabelField("入れるには、2 つの段階があります。\n1. 作者の一覧（追加リポジトリ）を ALCOM に足す ← 今はここ\n2. ツールを、このプロジェクトに入れる\n\n一覧を足しただけでは、ツールは入りません。ALCOM で追加したら Unity に戻ってください。ここが「ALCOM で入れる」に変わります。\n\n" + tool.Listing, _panelText);
             }
             EditorGUILayout.Space();
+            DrawHow(tool);
             DrawLink(tool.Link);
             EditorGUILayout.LabelField("リグボードとは別の作者のツールです。使う前に、それぞれの規約を確かめてください。", _panelText);
+        }
+
+        /// <summary>どんなときに使うか、要らないのはどんなときか</summary>
+        private void DrawAdvice(CatalogTool tool)
+        {
+            if (tool?.When != null)
+            {
+                EditorGUILayout.Space();
+                EditorGUILayout.LabelField("こんなときに", EditorStyles.boldLabel);
+                EditorGUILayout.LabelField(tool.When, _panelText);
+            }
+            if (tool?.Skip != null)
+            {
+                EditorGUILayout.LabelField("要らないとき", EditorStyles.boldLabel);
+                EditorGUILayout.LabelField(tool.Skip, _panelText);
+            }
+        }
+
+        private void DrawHow(CatalogTool tool)
+        {
+            if (tool == null || tool.How.Count == 0) return;
+            EditorGUILayout.LabelField("入れた後の使い方", EditorStyles.boldLabel);
+            // 番号と文を分け、折り返しても文の頭がそろうようにする
+            for (int i = 0; i < tool.How.Count; i++)
+            {
+                EditorGUILayout.BeginHorizontal();
+                GUILayout.Label($"{i + 1}.", _panelText, GUILayout.Width(18f));
+                GUILayout.Label(tool.How[i], _panelText);
+                EditorGUILayout.EndHorizontal();
+            }
+            EditorGUILayout.Space();
         }
 
         private void DrawManagerButton(string id, string title)
@@ -222,9 +266,12 @@ namespace RigBoard
         {
             EditorGUILayout.LabelField(DeskTitle(tool), EditorStyles.boldLabel);
             EditorGUILayout.LabelField((tool.Version != null ? "版 " + tool.Version + "・" : "") + tool.Folder, _panelText);
-            if (RigBoardCatalog.Find(tool.Id)?.Note is string note) EditorGUILayout.LabelField(note, _panelText);
+            var guide = RigBoardCatalog.Find(tool.Id);
+            if (guide?.Note is string note) EditorGUILayout.LabelField(note, _panelText);
             else if (!string.IsNullOrEmpty(tool.Description)) EditorGUILayout.LabelField(tool.Description, _panelText);
+            DrawAdvice(guide);
             EditorGUILayout.Space();
+            DrawHow(guide);
             var g = DeskGimmick(tool);
             if (g != null)
             {
@@ -232,11 +279,11 @@ namespace RigBoard
                 if (GUILayout.Button("「" + g.Name + "」のノードへ", GUILayout.Height(26f))) _deferred += () => GoTo(g.NodeId);
             }
             else if (tool.Prefabs.Count + tool.Parts.Count == 0)
-                EditorGUILayout.LabelField("アバターに付ける物は見つかりませんでした。使い方は、ツールの説明を見てください。", _panelText);
+                EditorGUILayout.LabelField("アバターに付ける物は見つかりませんでした。" + (guide != null ? "上の使い方を見てください。" : "使い方は、ツールの説明を見てください。"), _panelText);
             else
             {
                 if (_deskNodes.TryGetValue(tool.Folder, out var at) && GUILayout.Button("付いている物のノードへ", GUILayout.Height(26f))) _deferred += () => GoTo(at);
-                EditorGUILayout.LabelField("アバターに付けると、そのノードが増えます。どれを付けるか分からないときは、ツールの説明を見てください。Ctrl+Z で戻せます。", _panelText);
+                EditorGUILayout.LabelField("アバターに付けると、そのノードが増えます。どれを付けるか分からないときは、" + (guide != null ? "上の使い方か、" : "") + "ツールの説明を見てください。Ctrl+Z で戻せます。", _panelText);
                 if (tool.Prefabs.Count > 8) _deskFind = EditorGUILayout.TextField("名前で探す", _deskFind);
                 var shown = tool.Prefabs.Where(p => tool.Prefabs.Count <= 8 || _deskFind.Length == 0 || p.IndexOf(_deskFind, System.StringComparison.OrdinalIgnoreCase) >= 0).ToList();
                 using (new EditorGUI.DisabledScope(EditorApplication.isPlayingOrWillChangePlaymode))
@@ -272,7 +319,11 @@ namespace RigBoard
             EditorGUILayout.LabelField($"版 {offer.Version}" + (offer.Author != null ? "・" + offer.Author : "") + $"\n{offer.Repository}", _panelText);
             if (offer.Description != null) EditorGUILayout.LabelField(offer.Description, _panelText);
             EditorGUILayout.Space();
+            var guide = RigBoardCatalog.Find(offer.Id);
+            DrawAdvice(guide);
             DrawManagerButton(offer.Id, offer.Title);
+            EditorGUILayout.Space();
+            DrawHow(guide);
             EditorGUILayout.Space();
             DrawLink(offer.Link);
         }

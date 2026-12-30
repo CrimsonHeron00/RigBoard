@@ -177,6 +177,7 @@ def update():
         tools.append({
             "id": a["id"], "title": p["title"], "kind": a["kind"], "note": a["note"], "author": p["author"], "version": p["version"], "listing": a["listing"],
             "link": f"https://github.com/{a['github']}", "downloads": count(a["github"], "downloads"), "stars": count(a["github"], "stars"), "parts": a.get("parts", []),
+            "when": a["when"], "skip": a["skip"], "how": a["how"],
         })
     tools.sort(key=lambda t: (-t["downloads"], -t["stars"]))
     if tools != before["tools"]:
