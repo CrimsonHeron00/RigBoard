@@ -485,8 +485,8 @@ namespace RigBoard
                     break;
                 case EventType.MouseDown when !blocked:
                     GUI.FocusControl(null);
-                    _linkFrom = _menuDrag = null;
-                    if (e.button == 0 && !StartLink(p) && !StartMenuDrag(p) && !PressPlay(p)) Click(p);
+                    _linkFrom = _menuDrag = _deskDrag = null;
+                    if (e.button == 0 && !StartLink(p) && !StartMenuDrag(p) && !StartDeskDrag(p) && !PressPlay(p)) Click(p);
                     if (_linkFrom == null && _drag == null && (e.button != 0 || !_nodes.Any(n => NodeRect(n).Contains(p)))) _panning = true;
                     e.Use();
                     break;
@@ -500,6 +500,10 @@ namespace RigBoard
                     break;
                 case EventType.MouseDrag when _menuDrag != null:
                     MoveMenuDrag(p);
+                    e.Use();
+                    break;
+                case EventType.MouseDrag when _deskDrag != null:
+                    MoveDeskDrag(p);
                     e.Use();
                     break;
                 case EventType.MouseDrag when _drag != null:
@@ -518,6 +522,7 @@ namespace RigBoard
             }
             if (e.rawType == EventType.MouseUp && _linkFrom != null) EndLink(p, blocked);
             if (e.rawType == EventType.MouseUp && _menuDrag != null) EndMenuDrag(blocked);
+            if (e.rawType == EventType.MouseUp && _deskDrag != null) EndDeskDrag(blocked);
             if (e.rawType == EventType.MouseUp) ReleasePlay();
             // 窓の外で離しても、つかんだままにならないように
             if (e.rawType == EventType.MouseUp && (_drag != null || _panning))
@@ -631,6 +636,7 @@ namespace RigBoard
             foreach (var n in _nodes.Where(n => n != human)) DrawNode(n);
             DrawPendingLink();
             DrawMenuDrag();
+            DrawDeskDrag();
         }
 
         private Vector2 PortPosition(Node n, int index, bool output)

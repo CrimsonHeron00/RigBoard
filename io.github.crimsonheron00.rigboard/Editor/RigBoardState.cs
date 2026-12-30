@@ -26,6 +26,8 @@ namespace RigBoard
     {
         public List<NodeLayout> Layouts = new List<NodeLayout>();
         public List<string> OpenGroups = new List<string>();
+        /// <summary>受付からノードに取り出したツール（アバターの名前|場所）</summary>
+        public List<string> Picked = new List<string>();
 
         public void SaveNow() => Save(true);
     }

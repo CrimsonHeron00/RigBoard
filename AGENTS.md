@@ -60,6 +60,7 @@
 | `RigBoardWindow.Panel.cs` | 右の欄の振り分け（`DrawPanelBody`） |
 | `RigBoardTool.cs`・`RigBoardWindow.Tool.cs` | **汎用のツールのノード**。自動の検出、部品の付け外し、パラメータのブロック |
 | `RigBoardDesk.cs`・`RigBoardWindow.Desk.cs` | **ツールの受付**。入っているツールを自動で探す。ALCOM / VCC の一覧は読むだけで、入れるのは ALCOM に任せる（`Packages` と ALCOM の設定には書き込まない） |
+| `RigBoardWindow.Pick.cs` | **受付から取り出したノード**。付けられる物とツールのメニューをブロックにする。取り出した物は `RigBoardState.Picked` に覚え、アバターには書き込まない。付いた後は `RigBoardWindow.Tool.cs` のノードに場所を譲る。ツールのメニューは、ブロックを押しただけでは実行しない |
 | `RigBoardCatalog.cs`・`RigBoardCatalog.json` | **人気のツールの一覧**と、プレハブのないツールの部品を付ける処理。JSON は `tools/catalog.py update` が `catalog/allow.json` から作るので、手で直さない。週に 1 回、Actions（`catalog.yml`）が新しくする。載せるツールを足すときは、作者本人の一覧の URL・規約・外へ送る物の有無を確かめ、実物を入れて部品を付けてから `allow.json` に足す。`when`（どんなときに）・`skip`（要らないとき）・`how`（入れた後にすること）は、作者の説明か実物のメニューで確かめて書く。開発が終わった物は載せない |
 | `RigBoardFields.cs` | 部品の項目を集め、名前と値を短い文字にする |
 | `RigBoardCode.cs`・`RigBoardWindow.Code.cs` | 部品の値をコードに展開し、書き戻す。**無料版には入れない**ので、ほかのファイルからは `RigBoardWindow.cs` の `partial void` だけを通して呼ぶ（`tools/listing.py booth` が無料版を作る） |

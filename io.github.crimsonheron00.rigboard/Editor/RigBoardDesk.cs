@@ -25,6 +25,8 @@ namespace RigBoard
         public readonly List<string> Prefabs = new List<string>();
         /// <summary>アバターに直接付けられる部品</summary>
         public List<DeskPart> Parts = new List<DeskPart>();
+        /// <summary>ツールが足している、Unity のメニュー（Tools/… など）</summary>
+        public List<string> Commands = new List<string>();
         public string Id => Folder.StartsWith("Packages/") ? Folder.Substring(9) : null;
 
         public bool Has(string path) => path != null && path.StartsWith(Folder + "/", StringComparison.Ordinal);
@@ -153,9 +155,44 @@ namespace RigBoard
             var byPackage = RigBoardCatalog.PartsByPackage();
             foreach (var t in found)
                 if (t.Id != null && byPackage.TryGetValue(t.Id, out var list)) t.Parts = list;
+            yield return null;
+            var commands = Commands();
+            foreach (var t in found)
+                if (commands.TryGetValue(t.Folder, out var list)) t.Commands = list;
             foreach (var t in found) t.Prefabs.Sort((a, b) => a.Length != b.Length ? a.Length - b.Length : string.CompareOrdinal(a, b));
             found.Sort((a, b) => EditorUtility.NaturalCompare(a.Title, b.Title));
             _tools = found;
+        }
+
+        /// <summary>ツールの場所ごとの、ツールが足しているメニュー。右クリックだけの物（CONTEXT・Assets）と、作者が開発に使う物（Help・Debug）は除く</summary>
+        private static Dictionary<string, List<string>> Commands()
+        {
+            var folders = new Dictionary<System.Reflection.Assembly, string>();
+            var found = new Dictionary<string, List<(string Path, int Order)>>();
+            foreach (var method in TypeCache.GetMethodsWithAttribute<MenuItem>())
+            {
+                var assembly = method.DeclaringType.Assembly;
+                if (!folders.TryGetValue(assembly, out var folder)) folders[assembly] = folder = FolderOf(assembly);
+                if (folder == null) continue;
+                foreach (var item in method.GetCustomAttributes(typeof(MenuItem), false).Cast<MenuItem>())
+                {
+                    if (item.validate || item.menuItem == null || Regex.IsMatch(item.menuItem, @"^(CONTEXT|Assets|Help|internal:)|\b(Debug|Tests?)\b", RegexOptions.IgnoreCase)) continue;
+                    // 末尾のショートカット（「 %#g」など）は、名前に入らない
+                    var path = Regex.Replace(item.menuItem, @"\s+[%#&_^]\S*$", "").Trim();
+                    if (!found.TryGetValue(folder, out var list)) found[folder] = list = new List<(string, int)>();
+                    if (path.Contains("/") && list.All(x => x.Path != path)) list.Add((path, item.priority));
+                }
+            }
+            return found.ToDictionary(f => f.Key, f => f.Value.OrderBy(x => x.Path.StartsWith("GameObject/")).ThenBy(x => x.Order).ThenBy(x => x.Path, StringComparer.Ordinal).Select(x => x.Path).ToList());
+        }
+
+        /// <summary>そのプログラムが入っている、ツールの場所（Packages/… か Assets/…）</summary>
+        private static string FolderOf(System.Reflection.Assembly assembly)
+        {
+            var package = PackageInfo.FindForAssembly(assembly);
+            if (package != null) return "Packages/" + package.name;
+            var parts = UnityEditor.Compilation.CompilationPipeline.GetAssemblyDefinitionFilePathFromAssemblyName(assembly.GetName().Name)?.Split('/');
+            return parts != null && parts.Length > 2 ? parts[0] + "/" + parts[1] : null;
         }
 
         /// <summary>アバターに付けると働く部品が入ったプレハブか。プレハブは開かず、使っているスクリプトの一覧だけで見分ける</summary>

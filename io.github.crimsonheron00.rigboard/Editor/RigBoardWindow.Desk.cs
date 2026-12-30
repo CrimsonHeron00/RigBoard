@@ -78,13 +78,15 @@ namespace RigBoard
                 foreach (var (tool, at) in used)
                 {
                     // ほかにも付けられる物があるツールは、右の欄で選べるようにする
-                    var more = tool.Prefabs.Count + tool.Parts.Count > 1 && DeskGimmick(tool) == null;
+                    var more = HasMore(tool);
                     node.Blocks.Add(new Block { Id = ToolBlock(tool), Title = DeskTitle(tool), Tail = more ? "…" : "→", Color = light, Depth = 1, Press = more ? null : () => GoTo(at) });
                 }
             if (idle.Count > 0 && Group("desk:idle", "付けられる", $"{idle.Count} 個"))
-                foreach (var tool in idle) node.Blocks.Add(new Block { Id = ToolBlock(tool), Title = DeskTitle(tool), Tail = "付ける", Color = light, Depth = 1 });
+                foreach (var tool in idle) node.Blocks.Add(new Block { Id = ToolBlock(tool), Title = DeskTitle(tool), Tail = IsPicked(tool) ? "→" : "付ける", Color = light, Depth = 1, Press = ToPicked(tool) });
             if (rest.Count > 0 && Group("desk:rest", "入っているだけ", $"{rest.Count} 個"))
-                foreach (var tool in rest) node.Blocks.Add(new Block { Id = ToolBlock(tool), Title = DeskTitle(tool), Tail = tool.Version, Color = light, Depth = 1 });
+                foreach (var tool in rest) node.Blocks.Add(new Block { Id = ToolBlock(tool), Title = DeskTitle(tool), Tail = IsPicked(tool) ? "→" : tool.Version, Color = light, Depth = 1, Press = ToPicked(tool) });
+            // 取り出してある物は、押すとそのノードへ移る
+            System.Action ToPicked(DeskTool tool) => IsPicked(tool) && DeskGimmick(tool) == null ? () => GoTo(PickId(tool)) : (System.Action)null;
             var popular = RigBoardDesk.Popular;
             var offers = RigBoardDesk.Offers;
             if (popular.Count > 0 && Group("desk:hot", "人気のツール", $"{popular.Count} 個"))
@@ -95,7 +97,9 @@ namespace RigBoard
                     if (Group("desk:repo:" + repo.Key, repo.Key, $"{repo.Count()} 個", 1))
                         foreach (var o in repo) node.Blocks.Add(new Block { Id = "desk:get:" + o.Id, Title = o.Title, Tail = o.Version, Color = light, Depth = 2 });
             node.Blocks.Add(new Block { Id = "desk:add", Title = "+ 追加リポジトリを足す", Color = dark });
+            if (used.Count + idle.Count + rest.Count > 0) node.Lines.Add("つかんで外に出すと、ノードになります");
             _nodes.Add(node);
+            BuildPickNodes();
 
             if (RigBoardDesk.Added() is CatalogTool added)
             {
@@ -137,7 +141,7 @@ namespace RigBoard
             else
             {
                 EditorGUILayout.LabelField("ツールの受付", EditorStyles.boldLabel);
-                EditorGUILayout.LabelField("プロジェクトに入っているツールを、自動で見つけてここに並べます。\n\n・付いている: 押すと、そのノードへ移ります。「…」が付いた物は、ほかにも付けられる物があります。\n・付けられる: アバターに付けると、ノードが増えます。\n・入っているだけ: 付ける物がないツールです（シェーダーや、メニューから使う物など）。\n・人気のツール: まだ入っていない物を、ダウンロード数の多い順に並べます。\n・ALCOM で入れられる: 追加リポジトリにあって、まだ入っていない物です。", _panelText);
+                EditorGUILayout.LabelField("プロジェクトに入っているツールを、自動で見つけてここに並べます。\n\n・付いている: 押すと、そのノードへ移ります。「…」が付いた物は、ほかにも付けられる物があります。\n・付けられる: ブロックをつかんで外へ出すと、ノードになります。スイッチを入れた物が、アバターに付きます。\n・入っているだけ: 付ける物がないツールです（シェーダーや、メニューから使う物など）。外へ出すと、そのツールのメニューがブロックになります。\n・人気のツール: まだ入っていない物を、ダウンロード数の多い順に並べます。\n・ALCOM で入れられる: 追加リポジトリにあって、まだ入っていない物です。", _panelText);
                 if (!RigBoardDesk.HasManager) EditorGUILayout.HelpBox("ALCOM（または VCC）の一覧が、この PC に見つかりません。", MessageType.Info);
                 EditorGUILayout.Space();
                 DrawCatalogUpdate();
@@ -230,8 +234,6 @@ namespace RigBoard
         {
             if (tool.Parts.Count == 0) return;
             EditorGUILayout.LabelField("部品を付ける", EditorStyles.boldLabel);
-            var picked = Selection.activeGameObject;
-            if (picked != null && (EditorUtility.IsPersistent(picked) || !picked.transform.IsChildOf(_avatar.transform))) picked = null;
             var shown = tool.Parts.Where(p => tool.Parts.Count <= 8 || _deskFind.Length == 0 || p.Title.IndexOf(_deskFind, System.StringComparison.OrdinalIgnoreCase) >= 0 || p.Type.Name.IndexOf(_deskFind, System.StringComparison.OrdinalIgnoreCase) >= 0).ToList();
             if (tool.Parts.Count > 8 && tool.Prefabs.Count <= 8) _deskFind = EditorGUILayout.TextField("名前で探す", _deskFind);
             using (new EditorGUI.DisabledScope(EditorApplication.isPlayingOrWillChangePlaymode))
@@ -239,14 +241,32 @@ namespace RigBoard
                 foreach (var part in shown.Where(p => p.Root))
                     if (GUILayout.Button(new GUIContent("付ける: " + part.Title, part.Type.Name + "（アバター本体に付けます）"), GUILayout.Height(24f))) _deferred += () => PlacePart(part, _avatar.gameObject);
                 if (shown.All(p => p.Root)) return;
-                _deskPlace = EditorGUILayout.Popup("付ける場所", _deskPlace, new[] { "新しい入れ物", "選んでいる物（" + (picked != null ? picked.name.Replace('/', '／') : "なし") + "）", "アバター本体" });
-                using (new EditorGUI.DisabledScope(_deskPlace == 1 && picked == null))
+                using (new EditorGUI.DisabledScope(!DrawPlace()))
                     foreach (var part in shown.Where(p => !p.Root).Take(MaxPrefabs))
-                        if (GUILayout.Button(new GUIContent("付ける: " + part.Title, part.Type.Name), GUILayout.Height(24f))) _deferred += () => PlacePart(part, _deskPlace == 0 ? null : _deskPlace == 1 ? picked : _avatar.gameObject);
+                        if (GUILayout.Button(new GUIContent("付ける: " + part.Title, part.Type.Name), GUILayout.Height(24f))) _deferred += () => PlacePart(part, PlaceAt());
             }
         }
 
-        private void PlacePart(DeskPart part, GameObject at)
+        /// <summary>ヒエラルキーで選んでいる、アバターの中の物</summary>
+        private GameObject PickedObject()
+        {
+            var picked = Selection.activeGameObject;
+            return picked != null && !EditorUtility.IsPersistent(picked) && picked.transform.IsChildOf(_avatar.transform) ? picked : null;
+        }
+
+        /// <summary>付ける場所の欄。その場所に付けられるなら true</summary>
+        private bool DrawPlace()
+        {
+            var picked = PickedObject();
+            _deskPlace = EditorGUILayout.Popup("付ける場所", _deskPlace, new[] { "新しい入れ物", "選んでいる物（" + (picked != null ? picked.name.Replace('/', '／') : "なし") + "）", "アバター本体" });
+            return _deskPlace != 1 || picked != null;
+        }
+
+        /// <summary>部品を付ける場所。null なら新しい入れ物</summary>
+        private GameObject PlaceAt() => _deskPlace == 0 ? null : _deskPlace == 1 ? PickedObject() : _avatar.gameObject;
+
+        /// <param name="stay">画面を動かさない（取り出したノードから付けたとき）</param>
+        private void PlacePart(DeskPart part, GameObject at, bool stay = false)
         {
             var made = RigBoardCatalog.Place(part, _avatar.gameObject, at, out var error);
             Tell(error);
@@ -254,7 +274,9 @@ namespace RigBoard
             AskRebuildPlay();
             Rebuild();
             var node = _tools.Find(t => t.Parts.Contains(made))?.Id;
-            if (node != null) GoTo(node);
+            if (node == null) return;
+            if (stay) TrySelect(node, null);
+            else GoTo(node);
         }
 
         private static void DrawLink(string link)
@@ -271,6 +293,7 @@ namespace RigBoard
             else if (!string.IsNullOrEmpty(tool.Description)) EditorGUILayout.LabelField(tool.Description, _panelText);
             DrawAdvice(guide);
             EditorGUILayout.Space();
+            DrawPickButton(tool);
             DrawHow(guide);
             var g = DeskGimmick(tool);
             if (g != null)
@@ -296,7 +319,7 @@ namespace RigBoard
             DrawLink(tool.Link);
         }
 
-        private void PlaceTool(string path)
+        private void PlaceTool(string path, bool stay = false)
         {
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
             if (prefab == null)
@@ -310,7 +333,9 @@ namespace RigBoard
             Tell(null);
             Rebuild();
             var at = _tools.Find(t => t.Object == made)?.Id ?? (_wear.Items.Any(i => i.Object == made) ? "wear" : null);
-            if (at != null) GoTo(at);
+            if (at == null) return;
+            if (stay && at != "wear") TrySelect(at, null);
+            else GoTo(at);
         }
 
         private void DrawDeskOffer(DeskOffer offer)
